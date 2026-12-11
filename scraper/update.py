@@ -300,8 +300,8 @@ def _inspire_conf_query(q, seen):
             kw = " ".join(k.get("value", "") for k in md.get("keywords", []))
             text = " ".join([title, desc, kw, " ".join(a for a in md.get("acronyms", []))])
             tps = topics_for(text)
-            if "Gravitation and Cosmology" in cats:
-                tps = tps or ["general"]
+            if not tps and "Gravitation and Cosmology" in cats and GRAVITY_RE.search(title):
+                tps = ["general"]
             elif not tps:
                 continue  # astrophysics meeting with none of the user's topics
             addr = (md.get("addresses") or [{}])[0]
@@ -351,6 +351,8 @@ def _inspire_jobs_query(q, seen):
             if not title:
                 continue
             ranks = md.get("ranks") or []
+            if re.search(r"^master'?s (?:in|program)|degree program|\bBS, MS\b", title, re.I):
+                continue  # degree programmes, not positions
             if "PHD" not in ranks and "MASTER" not in ranks and "UNDERGRADUATE" not in ranks:
                 continue
             desc = strip_html(md.get("description", ""))
@@ -582,6 +584,8 @@ def is_expired(it: dict, today: dt.date) -> bool:
 
 
 EVENT_TYPES = {"conference", "workshop", "school"}
+GENERIC_POSITION = set("phd ph d position studentship opportunity opportunitie funded fully program programme call application "
+                       "master msc m sc internship intern student summer research year".split())
 STOP = set("the a an of on in at for and to from with by its new 1st 2nd 3rd th st nd rd".split())
 
 
@@ -609,12 +613,24 @@ def dates_close(a, b, days=7) -> bool:
 
 def same_event(a: dict, b: dict) -> bool:
     """Loose match for the same event listed under slightly different titles."""
-    if a.get("type") not in EVENT_TYPES or b.get("type") not in EVENT_TYPES:
-        return False
-    if not dates_close(a.get("start"), b.get("start")):
+    if a.get("type") in EVENT_TYPES and b.get("type") in EVENT_TYPES:
+        if not dates_close(a.get("start"), b.get("start")):
+            return False
+    elif a.get("type") == b.get("type"):
+        # positions: only when both give the same deadline
+        if not a.get("deadline") or a.get("deadline") != b.get("deadline"):
+            return False
+    else:
         return False
     wa, wb = sig_words(a.get("title", "")), sig_words(b.get("title", ""))
     sa, sb = set(wa), set(wb)
+    if a.get("type") not in EVENT_TYPES:
+        sa, sb = sa - GENERIC_POSITION, sb - GENERIC_POSITION
+        same_place = (a.get("location") or "").strip().lower() == (b.get("location") or "").strip().lower() != ""
+        if min(len(sa), len(sb)) < (2 if same_place else 3):
+            return False
+        return (len(sa & sb) / min(len(sa), len(sb)) >= 0.75
+                and (same_place or len(sa & sb) / len(sa | sb) >= 0.5))
     if min(len(sa), len(sb)) < 3:
         return False
     if len(sa & sb) / min(len(sa), len(sb)) >= 0.75 or len(sa & sb) / len(sa | sb) >= 0.6:

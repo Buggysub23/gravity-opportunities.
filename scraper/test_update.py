@@ -151,6 +151,13 @@ class Cleanup(unittest.TestCase):
                                       ev("Gravitational waves summer school", "2027-09-01", "school")))
         self.assertFalse(U.same_event(ev("PhD positions in gravitational physics", None, "phd"),
                                       ev("PhD position in gravitational physics", None, "phd")))
+        ph = lambda t, d: {"type": "phd", "title": t, "deadline": d, "location": "Prague"}
+        self.assertTrue(U.same_event(ph("PhD positions in theory and observations (astrophysics, cosmology, gravity)", "2027-01-15"),
+                                     ph("PhD positions in theory and observations", "2027-01-15")))
+        self.assertFalse(U.same_event(ph("PhD positions in theory and observations", "2027-01-15"),
+                                      ph("PhD positions in theory and observations", "2027-03-01")))
+        self.assertFalse(U.same_event({"type": "phd", "title": "PhD positions in Theoretical Particle Physics", "deadline": "2027-01-31"},
+                                      {"type": "phd", "title": "KSETA Europe: PhD positions in theoretical and experimental (astro-)particle physics and enabling technologies", "deadline": "2027-01-31"}))
 
 
 class EndToEnd(unittest.TestCase):
