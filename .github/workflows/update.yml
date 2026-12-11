@@ -1,0 +1,38 @@
+name: Update listings
+
+on:
+  schedule:
+    - cron: "30 0 * * *"   # every day at 00:30 UTC (6:00 AM in India)
+  workflow_dispatch: {}     # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-listings
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run offline tests
+        run: python -m unittest discover -s scraper
+      - name: Fetch sources and rebuild data/listings.json
+        run: python scraper/update.py
+      - name: Save the new listings
+        run: |
+          git config user.name "listings-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/listings.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Daily listings update $(date -u +%Y-%m-%d)"
+            git push
+          fi

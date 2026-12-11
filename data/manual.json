@@ -1,0 +1,533 @@
+{
+ "_about": "Hand-checked entries. The daily script merges these with what it finds, and they are never overwritten by it. Add or edit entries here by hand. Dates are YYYY-MM-DD; use null when unknown.",
+ "checked_on": "2026-12-11",
+ "items": [
+  {
+   "type": "conference",
+   "title": "Testing Gravity 2027 (6th edition)",
+   "host": "Simon Fraser University",
+   "location": "SFU Harbour Centre, Vancouver",
+   "country": "Canada",
+   "region": "North America",
+   "start": "2027-01-27",
+   "end": "2027-01-30",
+   "deadline": "2027-01-22",
+   "deadline_note": "Registration and abstracts close (abstracts sent before 30 Nov 2026 were given full consideration)",
+   "eligibility": "Open to all; student fee CAD 300 after 30 Nov. One-day school on 27 Jan.",
+   "topics": [
+    "gw",
+    "bh",
+    "modgrav",
+    "dark"
+   ],
+   "url": "https://www.sfu.ca/physics/cosmology/TestingGravity2027/"
+  },
+  {
+   "type": "conference",
+   "title": "Gravity 2027: RESCEU Symposium on Quantum Aspects of Gravity",
+   "host": "RESCEU, University of Tokyo",
+   "location": "Hongo Campus, Tokyo",
+   "country": "Japan",
+   "region": "Asia",
+   "start": "2027-02-15",
+   "end": "2027-02-19",
+   "deadline": "2026-12-31",
+   "deadline_note": "Registration for participation only (talk and visa-support registration has closed)",
+   "eligibility": "Open registration; payment due 15 Jan 2027.",
+   "topics": [
+    "early",
+    "general"
+   ],
+   "url": "https://www.resceu.s.u-tokyo.ac.jp/symposium/gravity2027/index.html"
+  },
+  {
+   "type": "school",
+   "title": "Gravitational Waves at the Fin del Mundo (4th GW School + conference)",
+   "host": "Universidad Central",
+   "location": "La Serena",
+   "country": "Chile",
+   "region": "Latin America",
+   "start": "2027-01-11",
+   "end": "2027-01-22",
+   "deadline": null,
+   "deadline_note": "School 11 to 15 Jan, conference 18 to 22 Jan. See the registration page.",
+   "eligibility": "Aimed at training Latin American students; organisers warn of fake 'sponsorship' emails.",
+   "topics": [
+    "gw",
+    "bh"
+   ],
+   "url": "https://indico.global/event/17396/"
+  },
+  {
+   "type": "workshop",
+   "title": "MAGIC27: Matter, Astrophysics, Gravitation, Ions and Cosmology",
+   "host": "MAGIC organisers",
+   "location": "Praia do Rosa, Imbituba",
+   "country": "Brazil",
+   "region": "Latin America",
+   "start": "2027-04-12",
+   "end": "2027-04-15",
+   "deadline": null,
+   "deadline_note": "Registration and abstracts open; no closing date posted",
+   "eligibility": "Student fee USD 50 for non-Brazilians.",
+   "topics": [
+    "modgrav",
+    "bh",
+    "dark",
+    "gw",
+    "collapse"
+   ],
+   "url": "https://indico.global/event/18561/overview"
+  },
+  {
+   "type": "workshop",
+   "title": "My Favourite Dark Matter Model II",
+   "host": "Universidade dos Açores",
+   "location": "Angra do Heroísmo, Terceira, Azores",
+   "country": "Portugal",
+   "region": "Europe",
+   "start": "2027-03-22",
+   "end": "2027-03-25",
+   "deadline": "2027-01-31",
+   "deadline_note": "Abstract submission",
+   "eligibility": "Fee EUR 150 for students until 1 Mar 2027.",
+   "topics": [
+    "dark",
+    "modgrav"
+   ],
+   "url": "https://indico.cern.ch/event/1747734/"
+  },
+  {
+   "type": "conference",
+   "title": "COSMO-27 (30th COSMO conference)",
+   "host": "National Taiwan University",
+   "location": "Taipei",
+   "country": "Taiwan",
+   "region": "Asia",
+   "start": "2027-07-19",
+   "end": "2027-07-23",
+   "deadline": null,
+   "deadline_note": "See Important Dates on the event page",
+   "eligibility": "Open registration.",
+   "topics": [
+    "early",
+    "dark",
+    "gw"
+   ],
+   "url": "https://indico.cern.ch/event/1720411/overview"
+  },
+  {
+   "type": "conference",
+   "title": "6th World Summit on Exploring the Dark Side of the Universe (EDSU 2027)",
+   "host": "University of the Antilles",
+   "location": "Pointe-à-Pitre, Guadeloupe",
+   "country": "France (Guadeloupe)",
+   "region": "Latin America",
+   "start": "2027-05-10",
+   "end": "2027-05-14",
+   "deadline": null,
+   "deadline_note": "Call for abstracts open; no closing date posted",
+   "eligibility": "Open registration.",
+   "topics": [
+    "dark",
+    "early",
+    "gw"
+   ],
+   "url": "https://indico.cern.ch/event/1561485/overview"
+  },
+  {
+   "type": "conference",
+   "title": "NEHOP 2027: New Horizons on Primordial Black Hole Physics",
+   "host": "University of Patras",
+   "location": "Patras",
+   "country": "Greece",
+   "region": "Europe",
+   "start": "2027-06-14",
+   "end": "2027-06-18",
+   "deadline": null,
+   "deadline_note": "Registration and abstracts open; no closing date posted",
+   "eligibility": "Mostly short talks by young researchers.",
+   "topics": [
+    "bh",
+    "dark",
+    "early",
+    "gw"
+   ],
+   "url": "https://indico.global/event/17503/"
+  },
+  {
+   "type": "workshop",
+   "title": "Synergies for Black-Hole Binaries: from perturbative techniques to strong-field gravity",
+   "host": "Galileo Galilei Institute (GGI)",
+   "location": "Florence",
+   "country": "Italy",
+   "region": "Europe",
+   "start": "2027-05-10",
+   "end": "2027-06-18",
+   "deadline": "2027-01-31",
+   "deadline_note": "Applications for the focus weeks and the conference week (31 May to 4 Jun); date from the organisers' announcement",
+   "eligibility": "Researchers on black-hole binaries; six-week programme.",
+   "topics": [
+    "waveform",
+    "bh",
+    "gw"
+   ],
+   "url": "https://www.ggi.infn.it/single-workshop.php?id=574"
+  },
+  {
+   "type": "school",
+   "title": "The School on Gravity: From Commotion to Locomotion",
+   "host": "Center of Gravity, Niels Bohr Institute",
+   "location": "Copenhagen",
+   "country": "Denmark",
+   "region": "Europe",
+   "start": "2027-06-21",
+   "end": "2027-06-25",
+   "deadline": "2027-02-01",
+   "deadline_note": "Registration",
+   "eligibility": "Bachelor's to faculty. One PDF: 2-page CV, short motivation, advisor's support letter.",
+   "topics": [
+    "gw",
+    "bh",
+    "waveform"
+   ],
+   "url": "https://the-center-of-gravity.com/features/the-school-on-gravity-from-commotion-to-locomotion-2027/registration/"
+  },
+  {
+   "type": "conference",
+   "title": "17th Amaldi Conference on Gravitational Waves",
+   "host": "German Center for Astrophysics (DZA)",
+   "location": "Görlitz",
+   "country": "Germany",
+   "region": "Europe",
+   "start": "2027-06-21",
+   "end": "2027-06-26",
+   "deadline": null,
+   "deadline_note": "Website and abstract details due in the second circular",
+   "eligibility": "Open conference.",
+   "topics": [
+    "gw",
+    "tests",
+    "bh"
+   ],
+   "url": "https://www.lisamission.org/17th-amaldi-conference-on-gravitational-waves-june-21-26th-2027-in-gorlitz-germany/"
+  },
+  {
+   "type": "school",
+   "title": "Les Houches / MaNiTou Summer School: Gravitational Wave Physics and Astronomy",
+   "host": "École de Physique des Houches",
+   "location": "Les Houches",
+   "country": "France",
+   "region": "Europe",
+   "start": "2027-07-04",
+   "end": "2027-07-30",
+   "deadline": null,
+   "deadline_note": "Pre-registration dates not yet announced",
+   "eligibility": "Priority to PhD and Master's students; 55 places; CV with transcript and one reference letter. Fee EUR 2,200 incl. board.",
+   "topics": [
+    "gw",
+    "tests",
+    "bh"
+   ],
+   "url": "https://indico.in2p3.fr/event/39154/"
+  },
+  {
+   "type": "school",
+   "title": "Simulating Extreme Spacetimes with SpEC and SpECTRE II (summer school)",
+   "host": "ICERM, Brown University",
+   "location": "Providence, RI",
+   "country": "USA",
+   "region": "North America",
+   "start": "2027-07-19",
+   "end": "2027-07-23",
+   "deadline": "2027-02-28",
+   "deadline_note": "Application",
+   "eligibility": "Grad students (with advisor statement), postdocs, faculty. Some travel funding.",
+   "topics": [
+    "waveform",
+    "bh",
+    "gw"
+   ],
+   "url": "https://icerm.brown.edu/program/topical_workshop/tw-27-ses2"
+  },
+  {
+   "type": "conference",
+   "title": "GW170817: The Merger Heard and Seen Around the World, 10 Years Later",
+   "host": "Institute for Nuclear Theory, University of Washington",
+   "location": "Seattle, WA",
+   "country": "USA",
+   "region": "North America",
+   "start": "2027-08-16",
+   "end": "2027-08-20",
+   "deadline": "2027-02-28",
+   "deadline_note": "Application, for priority consideration",
+   "eligibility": "Contributed talks favour early-career speakers.",
+   "topics": [
+    "gw",
+    "collapse",
+    "tests"
+   ],
+   "url": "https://www.int.washington.edu/programs-and-workshops/int-28"
+  },
+  {
+   "type": "conference",
+   "title": "Black Holes III (Black Holes Inside and Out)",
+   "host": "Sapienza University of Rome",
+   "location": "Rome",
+   "country": "Italy",
+   "region": "Europe",
+   "start": "2027-08-23",
+   "end": "2027-08-27",
+   "deadline": null,
+   "deadline_note": "See registration page",
+   "eligibility": "Open conference.",
+   "topics": [
+    "bh",
+    "tests",
+    "modgrav",
+    "gw"
+   ],
+   "url": "https://www.blackholes.science/index.html"
+  },
+  {
+   "type": "conference",
+   "title": "Cosmology 100 Years After Lemaître (IAU General Assembly Focus Meeting 6)",
+   "host": "IAU / Vatican Observatory",
+   "location": "Rome",
+   "country": "Italy",
+   "region": "Europe",
+   "start": "2027-08-11",
+   "end": "2027-08-12",
+   "deadline": "2027-01-15",
+   "deadline_note": "Abstracts and IAU travel grants (GA early registration to 5 Mar 2027)",
+   "eligibility": "IAU GA registration required.",
+   "topics": [
+    "dark",
+    "early"
+   ],
+   "url": "https://www.vaticanobservatory.va/en/iau-2027-fm6"
+  },
+  {
+   "type": "conference",
+   "title": "21st Iberian Cosmology Meeting (IberiCos 2027)",
+   "host": "Instituto Superior Técnico",
+   "location": "Lisbon",
+   "country": "Portugal",
+   "region": "Europe",
+   "start": "2027-04-14",
+   "end": "2027-04-16",
+   "deadline": "2027-01-31",
+   "deadline_note": "Abstracts (registration open until 15 Mar 2027)",
+   "eligibility": "Fee EUR 70.",
+   "topics": [
+    "dark",
+    "early",
+    "modgrav"
+   ],
+   "url": "https://ibericos2027.tecnico.ulisboa.pt"
+  },
+  {
+   "type": "conference",
+   "title": "Quantum Gravity 2027",
+   "host": "Heidelberg University",
+   "location": "Heidelberg",
+   "country": "Germany",
+   "region": "Europe",
+   "start": "2027-09-13",
+   "end": "2027-09-17",
+   "deadline": null,
+   "deadline_note": "See registration page",
+   "eligibility": "Open conference.",
+   "topics": [
+    "general"
+   ],
+   "url": "https://www.thphys.uni-heidelberg.de/~qg2027/"
+  },
+  {
+   "type": "conference",
+   "title": "34th Texas Symposium on Relativistic Astrophysics",
+   "host": "OzGrav",
+   "location": "Melbourne",
+   "country": "Australia",
+   "region": "Oceania",
+   "start": "2027-12-13",
+   "end": "2027-12-17",
+   "deadline": null,
+   "deadline_note": "Expression of interest open; abstract dates to come",
+   "eligibility": "Open conference.",
+   "topics": [
+    "gw",
+    "bh",
+    "collapse",
+    "general"
+   ],
+   "url": "https://www.ozgrav.org/34th-texas-symposium/"
+  },
+  {
+   "type": "phd",
+   "title": "PhD studentship: Gravitational wave cosmology",
+   "host": "Queen Mary University of London",
+   "location": "London",
+   "country": "UK",
+   "region": "Europe",
+   "start": "2027-09-01",
+   "end": null,
+   "deadline": "2027-01-29",
+   "deadline_note": "Application, for a September 2027 start",
+   "eligibility": "STFC-funded, 3.5 years. Home and exceptional overseas applicants; needs an MSc/MRes and IELTS 6.5.",
+   "topics": [
+    "gw",
+    "early",
+    "modgrav"
+   ],
+   "url": "https://www.qmul.ac.uk/spcs/astro/teaching/phd-programme/available-projects/gravitational-wave-cosmology/index.html"
+  },
+  {
+   "type": "phd",
+   "title": "Funded PhD positions in gravitational-wave science (U²GRC)",
+   "host": "UMass Dartmouth and University of Rhode Island",
+   "location": "Dartmouth, MA and Kingston, RI",
+   "country": "USA",
+   "region": "North America",
+   "start": null,
+   "end": null,
+   "deadline": "2027-02-01",
+   "deadline_note": "For the best chance of funding; contact the faculty first",
+   "eligibility": "GW data analysis, surrogate waveform models, numerical relativity, black-hole perturbation theory.",
+   "topics": [
+    "waveform",
+    "gw",
+    "bh"
+   ],
+   "url": "https://web.uri.edu/gravity/phd-openings/"
+  },
+  {
+   "type": "phd",
+   "title": "PhD positions in theory and observations (astrophysics, cosmology, gravity)",
+   "host": "Charles University and Czech Academy of Sciences",
+   "location": "Prague",
+   "country": "Czechia",
+   "region": "Europe",
+   "start": "2027-09-01",
+   "end": null,
+   "deadline": "2027-01-15",
+   "deadline_note": "Online application form opens 15 Dec 2026; date from the group's announcement",
+   "eligibility": "Any nationality; stipend plus grants; symbolic tuition for foreign students.",
+   "topics": [
+    "general",
+    "dark",
+    "early"
+   ],
+   "url": "https://www.mff.cuni.cz/en/physicsphd/f1/program-overview",
+   "source": "https://hyperspace.uni-frankfurt.de/2026/12/11/phd-positions-in-theory-and-observations-prague-czechia/"
+  },
+  {
+   "type": "phd",
+   "title": "PhD positions in gravitational physics (GRIT group)",
+   "host": "Lisbon (see announcement)",
+   "location": "Lisbon",
+   "country": "Portugal",
+   "region": "Europe",
+   "start": null,
+   "end": null,
+   "deadline": "2027-01-11",
+   "deadline_note": "Email the group (subject GRIT-PhD-2027); date from the group's announcement",
+   "eligibility": "Small number of applicants supported.",
+   "topics": [
+    "gw",
+    "bh",
+    "tests"
+   ],
+   "url": "https://hyperspace.uni-frankfurt.de/2026/11/19/phd-positions-in-gravitational-physics-lisbon-portugal/"
+  },
+  {
+   "type": "phd",
+   "title": "PhD position in particle and gravitational physics",
+   "host": "University of Southampton",
+   "location": "Southampton",
+   "country": "UK",
+   "region": "Europe",
+   "start": null,
+   "end": null,
+   "deadline": "2027-01-04",
+   "deadline_note": "Date from the group's announcement",
+   "eligibility": "Four years, UK fees and stipend; physics or maths background.",
+   "topics": [
+    "general",
+    "dark"
+   ],
+   "url": "https://hyperspace.uni-frankfurt.de/2026/11/13/phd-position-in-particle-and-gravitational-physics-southampton-uk/"
+  },
+  {
+   "type": "internship",
+   "title": "ICTS S. N. Bhatt Memorial Excellence Fellowship 2027 (summer research)",
+   "host": "ICTS-TIFR",
+   "location": "Bengaluru",
+   "country": "India",
+   "region": "Asia",
+   "start": null,
+   "end": null,
+   "deadline": "2026-12-15",
+   "deadline_note": "Application by 5 PM IST; referee letters by 31 Dec",
+   "eligibility": "Roughly mid-May to mid-July. Undergraduates; Master's students not in their final year by May 2027; Indian and foreign nationals.",
+   "topics": [
+    "general",
+    "gw",
+    "early"
+   ],
+   "url": "https://www.icts.res.in/opportunities/snbhatt2027"
+  },
+  {
+   "type": "internship",
+   "title": "LIGO-India Caltech SURF 2027",
+   "host": "LIGO Laboratory, Caltech (via LIGO-India)",
+   "location": "Pasadena, CA",
+   "country": "USA",
+   "region": "North America",
+   "start": "2027-06-15",
+   "end": "2027-08-20",
+   "deadline": "2027-01-05",
+   "deadline_note": "Application form; reference letters by 10 Jan",
+   "eligibility": "Undergraduates at Indian institutions; experimental physics and engineering.",
+   "topics": [
+    "gw"
+   ],
+   "url": "https://www.gw.iucaa.in/ligo-surf-program/"
+  },
+  {
+   "type": "internship",
+   "title": "Summer Research Internships in Gravitational-Wave Astronomy",
+   "host": "Gravity Exploration Institute, Cardiff University",
+   "location": "Cardiff",
+   "country": "UK",
+   "region": "Europe",
+   "start": null,
+   "end": null,
+   "deadline": "2027-02-01",
+   "deadline_note": "1 February each year",
+   "eligibility": "Undergraduates finishing year 2, 3 or 4, worldwide; 4 to 8 weeks with allowance.",
+   "topics": [
+    "gw",
+    "waveform"
+   ],
+   "url": "https://www.cardiff.ac.uk/physics-astronomy/research/research-opportunities/summer-research-internships-in-gravitational-wave-astronomy"
+  },
+  {
+   "type": "internship",
+   "title": "Student internships in gravitational-wave searches (interferometers and pulsars)",
+   "host": "Max Planck Institute for Gravitational Physics (AEI)",
+   "location": "Hannover",
+   "country": "Germany",
+   "region": "Europe",
+   "start": null,
+   "end": null,
+   "deadline": "2027-03-01",
+   "deadline_note": "1 March each year",
+   "eligibility": "Undergraduates who have not finished their degree; support on request.",
+   "topics": [
+    "gw"
+   ],
+   "url": "https://www.aei.mpg.de/43630/student-internships-in-gravitational-wave-searches-and-observations"
+  }
+ ]
+}

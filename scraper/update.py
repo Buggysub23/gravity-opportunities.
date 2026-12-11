@@ -1,0 +1,513 @@
+#!/usr/bin/env python3
+"""Daily updater for the gravity & cosmology opportunities site.
+
+Reads a fixed list of public sources, keeps items that match the topics,
+merges them with data/manual.json (hand-checked entries, never overwritten),
+removes duplicates and expired items, and writes data/listings.json.
+
+Standard library only, so GitHub Actions needs no installs.
+Run:  python3 scraper/update.py            (from the repository root)
+"""
+from __future__ import annotations
+
+import datetime as dt
+import html
+import json
+import re
+import sys
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+MANUAL = DATA / "manual.json"
+OUT = DATA / "listings.json"
+
+UA = "gravity-opportunities-bot/1.0 (GitHub Actions; daily listing refresh)"
+TIMEOUT = 40
+NO_DEADLINE_KEEP_DAYS = 120  # an item with no deadline and no dates is dropped this long after it was first seen
+
+# ---------------------------------------------------------------- topics
+TOPICS = {
+    "gw": r"gravitational[- ]wave|\bGWs?\b|LIGO|Virgo|KAGRA|LISA|pulsar timing|PTA\b|Einstein Telescope|Cosmic Explorer|multi-?messenger|interferomet",
+    "tests": r"tests? of (general relativity|GR|gravity)|testing gravity|strong[- ]field|beyond (general relativity|GR)|equivalence principle|ringdown|black[- ]hole spectroscopy|no[- ]hair",
+    "waveform": r"waveform|numerical relativity|self[- ]force|post[- ]Newtonian|post[- ]Minkowskian|effective[- ]one[- ]body|\bEOB\b|surrogate|systematics|perturbation theory|scattering amplitudes?|SpEC|SpECTRE|Einstein Toolkit",
+    "early": r"early[- ]universe|inflation|primordial|reheating|baryogenesis|cosmic microwave|\bCMB\b|phase transition|cosmic strings?|big bang|quantum cosmology|pre-?CMB",
+    "modgrav": r"modified gravity|alternative (theories of )?gravity|scalar[- ]tensor|f\(R\)|Horndeski|massive gravity|extended gravity|teleparallel|Einstein-Gauss|beyond[- ]GR",
+    "bh": r"black[- ]holes?|\bBHs?\b|event horizon|compact (objects?|binar)|neutron stars?|binary (black|neutron)|EMRI|extreme[- ]mass[- ]ratio",
+    "dark": r"dark (energy|matter|sector|side)|cosmological constant|\bDESI\b|Euclid|LSST|Rubin|large[- ]scale structure|Hubble tension|cosmological tension|weak lensing|axion|WIMP",
+    "collapse": r"gravitational collapse|core[- ]collapse|supernova|critical collapse|stellar collapse|kilonova|neutron[- ]star merger|merger remnant",
+}
+TOPIC_RE = {k: re.compile(v, re.I) for k, v in TOPICS.items()}
+GRAVITY_RE = re.compile(r"gravit|relativ|cosmolog|black[- ]hole|spacetime|einstein|astroparticle", re.I)
+
+
+def topics_for(text: str) -> list[str]:
+    return [k for k, rx in TOPIC_RE.items() if rx.search(text or "")]
+
+
+# ---------------------------------------------------------------- regions
+REGION_BY_COUNTRY = {}
+for region, names in {
+    "Europe": "Germany France Italy Spain Portugal UK United Kingdom England Scotland Wales Ireland Netherlands Belgium Switzerland Austria Denmark Sweden Norway Finland Iceland Poland Czechia Czech Republic Slovakia Slovenia Hungary Greece Romania Bulgaria Croatia Serbia Estonia Latvia Lithuania Luxembourg Malta Cyprus Ukraine Russia Turkey Montenegro Bosnia Albania Georgia Armenia",
+    "Asia": "India China Japan Korea South Korea Taiwan Singapore Hong Kong Israel Iran Pakistan Bangladesh Sri Lanka Nepal Vietnam Thailand Malaysia Indonesia Philippines Saudi Arabia UAE United Arab Emirates Qatar Kazakhstan Uzbekistan Mongolia",
+    "North America": "USA US United States Canada Mexico",
+    "Latin America": "Brazil Chile Argentina Colombia Peru Uruguay Ecuador Bolivia Venezuela Cuba Costa Rica Guadeloupe Puerto Rico Paraguay",
+    "Oceania": "Australia New Zealand",
+    "Africa": "South Africa Egypt Morocco Nigeria Kenya Ghana Ethiopia Tunisia Algeria Rwanda Senegal Mauritius Namibia",
+}.items():
+    # multi-word names first
+    for n in re.findall(r"United Kingdom|United States|South Korea|Hong Kong|Sri Lanka|Saudi Arabia|United Arab Emirates|Czech Republic|New Zealand|South Africa|Costa Rica|Puerto Rico|\S+", names):
+        REGION_BY_COUNTRY[n.lower()] = region
+INSPIRE_REGION = {"Europe": "Europe", "Asia": "Asia", "North America": "North America",
+                  "South America": "Latin America", "Australasia": "Oceania", "Africa": "Africa", "Middle East": "Asia"}
+
+
+def region_for(country: str | None) -> str | None:
+    if not country:
+        return None
+    c = country.strip().lower()
+    if c in REGION_BY_COUNTRY:
+        return REGION_BY_COUNTRY[c]
+    for name, reg in REGION_BY_COUNTRY.items():
+        if len(name) > 3 and name in c:
+            return reg
+    return None
+
+
+# ---------------------------------------------------------------- dates
+MONTHS = {m.lower(): i for i, m in enumerate(
+    ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], 1)}
+MONTHS.update({k[:3]: v for k, v in list(MONTHS.items())})
+MONTHS["sept"] = 9
+MON = r"(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?"
+D = r"(\d{1,2})(?:st|nd|rd|th)?"
+Y = r"(20\d\d)"
+SEP = r"\s*(?:-|–|—|to|until|till)\s*"
+
+DATE_PATTERNS = [
+    (re.compile(Y + r"-(\d{2})-(\d{2})"), lambda m: (int(m[1]), int(m[2]), int(m[3]))),
+    (re.compile(MON + r"\s+" + D + r",?\s+" + Y, re.I), lambda m: (int(m[3]), MONTHS[m[1].lower()[:3]], int(m[2]))),
+    (re.compile(D + r"\s+(?:of\s+)?" + MON + r",?\s+" + Y, re.I), lambda m: (int(m[3]), MONTHS[m[2].lower()[:3]], int(m[1]))),
+]
+
+
+def mkdate(y, mo, d):
+    try:
+        return dt.date(y, mo, d)
+    except ValueError:
+        return None
+
+
+def find_dates(text: str):
+    """All (position, date) pairs found in text."""
+    out = []
+    for rx, conv in DATE_PATTERNS:
+        for m in rx.finditer(text):
+            try:
+                y, mo, d = conv(m)
+            except (KeyError, ValueError):
+                continue
+            dd = mkdate(y, mo, d)
+            if dd:
+                out.append((m.start(), dd))
+    return sorted(out, key=lambda t: t[0])
+
+
+RANGE_PATTERNS = [
+    # 21-25 June 2027 / 21 – 25 June, 2027
+    (re.compile(D + SEP + D + r"\s+" + MON + r",?\s+" + Y, re.I), lambda m: ((int(m[4]), MONTHS[m[3].lower()[:3]], int(m[1])), (int(m[4]), MONTHS[m[3].lower()[:3]], int(m[2])))),
+    # June 21-25, 2027 / June 21-26th 2027
+    (re.compile(MON + r"\s+" + D + SEP + D + r",?\s+" + Y, re.I), lambda m: ((int(m[4]), MONTHS[m[1].lower()[:3]], int(m[2])), (int(m[4]), MONTHS[m[1].lower()[:3]], int(m[3])))),
+    # 10 May to 18 June 2027 / 10 May - 18 June, 2027
+    (re.compile(D + r"\s+" + MON + SEP + D + r"\s+" + MON + r",?\s+" + Y, re.I), lambda m: ((int(m[5]), MONTHS[m[2].lower()[:3]], int(m[1])), (int(m[5]), MONTHS[m[4].lower()[:3]], int(m[3])))),
+    # May 10 – June 18, 2027 / January 31 to February 5, 2027
+    (re.compile(MON + r"\s+" + D + SEP + MON + r"\s+" + D + r",?\s+" + Y, re.I), lambda m: ((int(m[5]), MONTHS[m[1].lower()[:3]], int(m[2])), (int(m[5]), MONTHS[m[3].lower()[:3]], int(m[4])))),
+]
+
+
+def find_range(text: str):
+    best = None
+    for rx, conv in RANGE_PATTERNS:
+        for m in rx.finditer(text):
+            try:
+                a, b = conv(m)
+            except (KeyError, ValueError):
+                continue
+            s, e = mkdate(*a), mkdate(*b)
+            if s and e and s <= e and (e - s).days < 200:
+                if best is None or m.start() < best[0]:
+                    best = (m.start(), s, e)
+    return (best[1], best[2]) if best else (None, None)
+
+
+DEADLINE_KW = re.compile(r"deadline|apply (?:by|before|until)|applications? (?:close|closes|are due|is due|must be received|should be (?:sent|submitted))|due (?:by|on)|closes? on|submit[^.]{0,40}by|registration (?:closes|deadline)|abstract[^.]{0,30}(?:deadline|by|until)|no later than|before", re.I)
+
+
+def find_deadline(text: str):
+    dates = find_dates(text)
+    if not dates:
+        return None
+    for m in DEADLINE_KW.finditer(text):
+        for pos, d in dates:
+            if m.start() - 10 <= pos <= m.end() + 120:
+                return d
+    return None
+
+
+def iso(d):
+    return d.isoformat() if d else None
+
+
+def strip_html(s: str) -> str:
+    s = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", s or "", flags=re.S | re.I)
+    s = re.sub(r"<br\s*/?>|</p>|</li>", "\n", s, flags=re.I)
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = html.unescape(s)
+    return re.sub(r"[ \t\r\f\v]+", " ", s).strip()
+
+
+def short(s: str, n: int = 220) -> str:
+    s = re.sub(r"\s+", " ", s or "").strip()
+    return s if len(s) <= n else s[: n - 1].rsplit(" ", 1)[0] + "…"
+
+
+# ---------------------------------------------------------------- http
+def get(url: str) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json, application/rss+xml, text/xml, */*"})
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        return r.read()
+
+
+def get_json(url: str):
+    return json.loads(get(url).decode("utf-8"))
+
+
+# ---------------------------------------------------------------- url normalisation / ids
+def norm_url(u: str | None) -> str:
+    if not u:
+        return ""
+    u = u.strip()
+    if u.startswith("www."):
+        u = "https://" + u
+    p = urllib.parse.urlsplit(u)
+    host = p.netloc.lower().removeprefix("www.")
+    q = urllib.parse.urlencode([(k, v) for k, v in urllib.parse.parse_qsl(p.query) if not k.lower().startswith("utm_")])
+    path = re.sub(r"/(index\.(html?|php))?$", "", p.path)
+    return f"{host}{path}" + (f"?{q}" if q else "")
+
+
+def norm_title(t: str) -> str:
+    t = re.sub(r"\b20\d\d\b", "", t.lower())
+    return re.sub(r"[^a-z0-9]+", " ", t).strip()
+
+
+def safe_https(u: str | None) -> str | None:
+    if not u:
+        return None
+    u = u.strip()
+    if u.startswith("www."):
+        u = "https://" + u
+    if u.startswith("http://"):
+        u = "https://" + u[7:]
+    return u if u.startswith("https://") else None
+
+
+# ---------------------------------------------------------------- sources
+def src_inspire_conferences(today: dt.date):
+    """INSPIRE-HEP conference database (JSON API)."""
+    q = (f'opening_date:>{today.isoformat()} and (inspire_categories.term:"Gravitation and Cosmology" '
+         f'or inspire_categories.term:"Astrophysics")')
+    url = "https://inspirehep.net/api/conferences?" + urllib.parse.urlencode({"q": q, "sort": "dateasc", "size": 250})
+    items, pages = [], 0
+    while url and pages < 6:
+        data = get_json(url)
+        pages += 1
+        for hit in data["hits"]["hits"]:
+            md = hit.get("metadata", {})
+            title = (md.get("titles") or [{}])[0].get("title", "").strip()
+            if not title:
+                continue
+            cats = [c.get("term", "") for c in md.get("inspire_categories", [])]
+            desc = strip_html((md.get("short_description") or {}).get("value", ""))
+            kw = " ".join(k.get("value", "") for k in md.get("keywords", []))
+            text = " ".join([title, desc, kw, " ".join(a for a in md.get("acronyms", []))])
+            tps = topics_for(text)
+            if "Gravitation and Cosmology" in cats:
+                tps = tps or ["general"]
+            elif not tps:
+                continue  # astrophysics meeting with none of the user's topics
+            addr = (md.get("addresses") or [{}])[0]
+            city = ", ".join(addr.get("cities") or [])
+            country = addr.get("country") or ""
+            online = bool(re.search(r"online|virtual", f"{city} {title} {kw}", re.I))
+            cn = md.get("control_number")
+            official = safe_https(((md.get("urls") or [{}])[0]).get("value"))
+            inspire_page = f"https://inspirehep.net/conferences/{cn}"
+            kind = "school" if re.search(r"\bschool\b", title, re.I) else "workshop" if re.search(r"workshop|program(me)?\b", title, re.I) else "conference"
+            items.append({
+                "type": kind, "title": title, "host": "", "location": city or ("Online" if online else ""),
+                "country": country, "region": "Online" if online and not country else region_for(country),
+                "start": md.get("opening_date"), "end": md.get("closing_date"), "deadline": None,
+                "deadline_note": "Check the event page for registration and abstract dates",
+                "eligibility": short(desc, 200), "topics": tps,
+                "url": official or inspire_page, "source": inspire_page,
+            })
+        url = (data.get("links") or {}).get("next")
+    return items
+
+
+def src_inspire_jobs(today: dt.date):
+    """INSPIRE-HEP jobs (PhD, master's and undergraduate positions in gr-qc / astro-ph)."""
+    q = ("status:open and (ranks:PHD or ranks:MASTER or ranks:UNDERGRADUATE) "
+         "and (arxiv_categories:gr-qc or arxiv_categories:astro-ph)")
+    url = "https://inspirehep.net/api/jobs?" + urllib.parse.urlencode({"q": q, "sort": "mostrecent", "size": 250})
+    items, pages = [], 0
+    while url and pages < 4:
+        data = get_json(url)
+        pages += 1
+        for hit in data["hits"]["hits"]:
+            md = hit.get("metadata", {})
+            title = (md.get("position") or "").strip()
+            if not title:
+                continue
+            ranks = md.get("ranks") or []
+            if "PHD" not in ranks and "MASTER" not in ranks and "UNDERGRADUATE" not in ranks:
+                continue
+            desc = strip_html(md.get("description", ""))
+            cats = md.get("arxiv_categories") or []
+            tps = topics_for(title + " " + desc)
+            if not tps:
+                if "gr-qc" in cats and GRAVITY_RE.search(title + " " + desc):
+                    tps = ["general"]
+                else:
+                    continue
+            insts = ", ".join(i.get("value", "") for i in md.get("institutions", []))
+            regions = md.get("regions") or []
+            cn = md.get("control_number")
+            page = f"https://inspirehep.net/jobs/{cn}"
+            official = safe_https(((md.get("urls") or [{}])[0]).get("value"))
+            kind = "phd" if "PHD" in ranks else "internship"
+            items.append({
+                "type": kind, "title": title, "host": insts, "location": insts,
+                "country": "", "region": INSPIRE_REGION.get(regions[0], regions[0]) if regions else None,
+                "start": None, "end": None, "deadline": md.get("deadline_date"),
+                "deadline_note": "Application deadline listed on INSPIRE",
+                "eligibility": short(desc, 220), "topics": tps,
+                "url": official or page, "source": page,
+            })
+        url = (data.get("links") or {}).get("next")
+    return items
+
+
+NS = {"content": "http://purl.org/rss/1.0/modules/content/"}
+
+
+def parse_rss(raw: bytes):
+    root = ET.fromstring(raw)
+    for it in root.iter("item"):
+        yield {
+            "title": html.unescape((it.findtext("title") or "").strip()),
+            "link": (it.findtext("link") or "").strip(),
+            "pubDate": it.findtext("pubDate") or "",
+            "categories": [c.text or "" for c in it.findall("category")],
+            "html": it.findtext("content:encoded", default="", namespaces=NS) or it.findtext("description") or "",
+        }
+
+
+SKIP_LINK = re.compile(r"twitter\.com|x\.com/|facebook|linkedin|hyperspace\.uni-frankfurt|lisamission\.org|wp-login|mailto:|share", re.I)
+GOOD_ANCHOR = re.compile(r"website|web ?page|more info|details|apply|application|registration|register|here|homepage|indico|announcement", re.I)
+
+
+def official_link(body_html: str) -> str | None:
+    links = re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', body_html or "", flags=re.S | re.I)
+    cands = [(safe_https(html.unescape(h)), strip_html(t)) for h, t in links]
+    cands = [(h, t) for h, t in cands if h and not SKIP_LINK.search(h)]
+    for h, t in cands:
+        if GOOD_ANCHOR.search(t):
+            return h
+    if cands:
+        return cands[0][0]
+    m = re.search(r"\b(?:https?://|www\.)[^\s<>\"')]+", strip_html(body_html))
+    if m:
+        u = safe_https(m.group(0).rstrip(".,;"))
+        if u and not SKIP_LINK.search(u):
+            return u
+    return None
+
+
+def split_place(title: str):
+    """'Event name, City, Country' -> (name, city, country)."""
+    parts = [p.strip() for p in title.split(",")]
+    if len(parts) >= 3 and region_for(parts[-1]):
+        return ", ".join(parts[:-2]), parts[-2], parts[-1]
+    if len(parts) >= 2 and region_for(parts[-1]):
+        return ", ".join(parts[:-1]), "", parts[-1]
+    return title, "", ""
+
+
+def pub_date(s: str):
+    try:
+        return dt.datetime.strptime(s.strip()[:25].strip(), "%a, %d %b %Y %H:%M:%S").date()
+    except ValueError:
+        return None
+
+
+def rss_items(feed_url: str, kind_default: str):
+    out = []
+    for it in parse_rss(get(feed_url)):
+        text = strip_html(it["html"])
+        name, city, country = split_place(it["title"])
+        start, end = find_range(it["title"] + " . " + text)
+        deadline = find_deadline(text)
+        if kind_default == "phd":
+            kind = "phd"
+        elif re.search(r"\bschool\b", name, re.I):
+            kind = "school"
+        elif re.search(r"workshop|program(me)?\b|focus week", name, re.I):
+            kind = "workshop"
+        else:
+            kind = "conference"
+        if kind_default != "phd" and re.search(r"postdoc|faculty|professor|lecturer|tenure|fellowships?\b", name, re.I):
+            continue
+        tps = topics_for(it["title"] + " " + text) or ["general"]
+        out.append({
+            "type": kind, "title": name, "host": "", "location": city, "country": country,
+            "region": region_for(country), "start": iso(start), "end": iso(end), "deadline": iso(deadline),
+            "deadline_note": "Deadline read automatically from the announcement; check the page" if deadline else "No deadline found in the announcement; check the page",
+            "eligibility": short(text, 220), "topics": tps,
+            "url": official_link(it["html"]) or it["link"], "source": it["link"],
+            "_posted": iso(pub_date(it["pubDate"])),
+        })
+    return out
+
+
+def src_hyperspace_conferences(today):
+    return rss_items("https://hyperspace.uni-frankfurt.de/category/conferences/feed/", "event")
+
+
+def src_hyperspace_phd(today):
+    return rss_items("https://hyperspace.uni-frankfurt.de/tag/phd/feed/", "phd")
+
+
+def src_lisa_conferences(today):
+    items = rss_items("https://www.lisamission.org/category/news/conferences/feed/", "event")
+    for it in items:  # titles look like "Name, June 21-26th 2027 in Görlitz, Germany"
+        loc = re.search(r"\b(?:in|at)\s+(.+)$", it["location"] or "")
+        if loc:
+            it["location"] = loc.group(1).strip()
+        m = re.search(r"\b(?:in|at)\s+([^,]+(?:,\s*[^,]+)?)\s*$", it["title"])
+        if m and not it["location"]:
+            place = m.group(1)
+            bits = [b.strip() for b in place.split(",")]
+            it["location"] = bits[0]
+            if len(bits) > 1 and region_for(bits[-1]):
+                it["country"], it["region"] = bits[-1], region_for(bits[-1])
+        it["title"] = re.sub(r"[,\s–-]*(?:" + MON + r"|\d{1,2}(?:st|nd|rd|th)?\s+" + MON + r").*$", "", it["title"], flags=re.I).strip(" ,–-") or it["title"]
+    return items
+
+
+SOURCES = [
+    ("INSPIRE conferences", "https://inspirehep.net/conferences", src_inspire_conferences),
+    ("INSPIRE jobs (PhD, master's, undergraduate)", "https://inspirehep.net/jobs", src_inspire_jobs),
+    ("Hyperspace conferences (GR community board)", "https://hyperspace.uni-frankfurt.de/category/conferences/", src_hyperspace_conferences),
+    ("Hyperspace PhD positions", "https://hyperspace.uni-frankfurt.de/tag/phd/", src_hyperspace_phd),
+    ("LISA Consortium conference news", "https://www.lisamission.org/category/news/conferences/", src_lisa_conferences),
+]
+
+
+# ---------------------------------------------------------------- merge
+def is_expired(it: dict, today: dt.date) -> bool:
+    def d(k):
+        v = it.get(k)
+        try:
+            return dt.date.fromisoformat(v) if v else None
+        except ValueError:
+            return None
+    dl, st, en = d("deadline"), d("start"), d("end")
+    if dl and dl < today:
+        return True
+    if st and st < today and it.get("type") != "phd":
+        return True
+    if en and en < today:
+        return True
+    if not (dl or st or en):
+        seen = d("first_seen") or d("_posted")
+        if seen and (today - seen).days > NO_DEADLINE_KEEP_DAYS:
+            return True
+    return False
+
+
+def merge(manual: list, scraped: list, previous: dict, today: dt.date):
+    by_url, by_title, out = {}, {}, []
+
+    def add(it, origin):
+        key_u = norm_url(it.get("url"))
+        key_t = norm_title(it.get("title", "")) + "|" + (it.get("start") or "")
+        if (key_u and key_u in by_url) or key_t in by_title:
+            return False
+        for k in ("url", "source"):
+            it[k] = safe_https(it.get(k)) if it.get(k) else None
+        if not it.get("url"):
+            return False
+        it["origin"] = origin
+        it["id"] = key_u or key_t
+        prev = previous.get(it["id"])
+        it["first_seen"] = (prev or {}).get("first_seen") or it.get("_posted") or today.isoformat()
+        it.pop("_posted", None)
+        if is_expired(it, today):
+            return False
+        if key_u:
+            by_url[key_u] = it
+        by_title[key_t] = it
+        out.append(it)
+        return True
+
+    for it in manual:
+        add(dict(it), "manual")
+    for it in scraped:
+        add(dict(it), "auto")
+    return out
+
+
+def main(argv=None):
+    today = dt.date.today()
+    manual = json.loads(MANUAL.read_text("utf-8"))["items"]
+    prev_doc = json.loads(OUT.read_text("utf-8")) if OUT.exists() else {"items": [], "sources": []}
+    previous = {it["id"]: it for it in prev_doc.get("items", []) if it.get("id")}
+
+    scraped, status = [], []
+    for name, home, fn in SOURCES:
+        try:
+            got = fn(today)
+            for g in got:
+                g["source_name"] = name
+            scraped.extend(got)
+            status.append({"name": name, "url": home, "ok": True, "found": len(got)})
+            print(f"[ok]   {name}: {len(got)} items")
+        except Exception as e:  # keep yesterday's items from a source that failed today
+            kept = [dict(it) for it in prev_doc.get("items", []) if it.get("source_name") == name]
+            scraped.extend(kept)
+            status.append({"name": name, "url": home, "ok": False, "found": 0, "kept_from_before": len(kept), "error": f"{type(e).__name__}: {e}"[:200]})
+            print(f"[FAIL] {name}: {e} (kept {len(kept)} from the last run)", file=sys.stderr)
+
+    items = merge(manual, scraped, previous, today)
+    items.sort(key=lambda it: (it.get("deadline") or "9999", it.get("start") or "9999", it["title"].lower()))
+    doc = {
+        "updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "count": len(items),
+        "sources": status,
+        "items": items,
+    }
+    OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    counts = {}
+    for it in items:
+        counts[it["type"]] = counts.get(it["type"], 0) + 1
+    print(f"wrote {len(items)} items: {counts}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,139 @@
+"""Offline tests for update.py. Run: python3 -m unittest discover scraper"""
+import datetime as dt
+import json
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+import update as U
+
+FX = Path(__file__).parent / "fixtures"
+TODAY = dt.date(2026, 12, 11)
+
+FEEDS = {
+    "inspirehep.net/api/conferences": "inspire_conf.json",
+    "inspirehep.net/api/jobs": "inspire_jobs.json",
+    "hyperspace.uni-frankfurt.de/category/conferences/feed": "hyperspace_conf.xml",
+    "hyperspace.uni-frankfurt.de/tag/phd/feed": "hyperspace_phd.xml",
+    "lisamission.org/category/news/conferences/feed": "lisa_conf.xml",
+}
+
+
+def fake_get(url):
+    for k, f in FEEDS.items():
+        if k in url:
+            return (FX / f).read_bytes()
+    raise OSError("no fixture for " + url)
+
+
+class Dates(unittest.TestCase):
+    def test_single(self):
+        self.assertEqual(U.find_dates("until the deadline on January 15 2027")[0][1], dt.date(2027, 1, 15))
+        self.assertEqual(U.find_dates("by 4th January, 2027")[0][1], dt.date(2027, 1, 4))
+        self.assertEqual(U.find_dates("on 1 Sept 2027")[0][1], dt.date(2027, 9, 1))
+        self.assertEqual(U.find_dates("2027-02-28")[0][1], dt.date(2027, 2, 28))
+
+    def test_ranges(self):
+        self.assertEqual(U.find_range("June 21-26th 2027 in Görlitz"), (dt.date(2027, 6, 21), dt.date(2027, 6, 26)))
+        self.assertEqual(U.find_range("from 10 May to 18 June 2027"), (dt.date(2027, 5, 10), dt.date(2027, 6, 18)))
+        self.assertEqual(U.find_range("May 10 – June 18, 2027"), (dt.date(2027, 5, 10), dt.date(2027, 6, 18)))
+        self.assertEqual(U.find_range("21–25 June 2027"), (dt.date(2027, 6, 21), dt.date(2027, 6, 25)))
+        self.assertEqual(U.find_range("January 31 to February 5, 2027"), (dt.date(2027, 1, 31), dt.date(2027, 2, 5)))
+
+    def test_deadline(self):
+        self.assertEqual(U.find_deadline("Workshop June 21-25, 2027. Registration deadline: February 1, 2027."), dt.date(2027, 2, 1))
+        self.assertEqual(U.find_deadline("Applications for both close on 31 January 2027."), dt.date(2027, 1, 31))
+        self.assertIsNone(U.find_deadline("Held on 3 March 2027."))
+
+
+class Sources(unittest.TestCase):
+    def setUp(self):
+        self._get = U.get
+        U.get = fake_get
+
+    def tearDown(self):
+        U.get = self._get
+
+    def test_inspire_conferences(self):
+        items = U.src_inspire_conferences(TODAY)
+        self.assertEqual(len(items), 1)  # solar meeting dropped
+        it = items[0]
+        self.assertEqual(it["type"], "workshop")
+        self.assertIn("waveform", it["topics"])
+        self.assertEqual(it["region"], "Asia")
+        self.assertEqual(it["url"], "https://example.org/wf2027")
+
+    def test_inspire_jobs(self):
+        items = U.src_inspire_jobs(TODAY)
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["type"], "phd")
+        self.assertEqual(items[0]["deadline"], "2027-01-31")
+        self.assertIn("early", items[0]["topics"])
+        self.assertEqual(items[0]["url"], "https://inspirehep.net/jobs/3237208")
+
+    def test_hyperspace_phd(self):
+        items = U.src_hyperspace_phd(TODAY)
+        prague = items[0]
+        self.assertEqual(prague["deadline"], "2027-01-15")
+        self.assertEqual(prague["country"], "Czechia")
+        self.assertEqual(prague["region"], "Europe")
+        self.assertEqual(prague["url"], "https://www.mff.cuni.cz/en/physicsphd/f1/program-overview")
+        self.assertEqual(items[1]["deadline"], "2027-01-04")
+
+    def test_hyperspace_conf(self):
+        items = U.src_hyperspace_conferences(TODAY)
+        self.assertEqual(len(items), 2)  # postdoc ad skipped
+        syn, school = items
+        self.assertEqual((syn["start"], syn["end"], syn["deadline"]), ("2027-05-10", "2027-06-18", "2027-01-31"))
+        self.assertEqual(syn["url"], "https://www.ggi.infn.it/single-workshop.php?id=574")
+        self.assertEqual(school["type"], "school")
+        self.assertEqual((school["start"], school["deadline"]), ("2027-06-21", "2027-02-01"))
+
+    def test_lisa(self):
+        items = U.src_lisa_conferences(TODAY)
+        amaldi = items[0]
+        self.assertEqual(amaldi["title"], "17th Amaldi Conference on Gravitational Waves")
+        self.assertEqual((amaldi["start"], amaldi["end"]), ("2027-06-21", "2027-06-26"))
+        self.assertEqual(amaldi["location"], "Görlitz")
+        self.assertEqual(amaldi["country"], "Germany")
+
+
+class EndToEnd(unittest.TestCase):
+    def test_main(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            (tmp / "data").mkdir()
+            shutil.copy(Path(__file__).parent.parent / "data" / "manual.json", tmp / "data" / "manual.json")
+            old = (U.get, U.MANUAL, U.OUT)
+            U.get, U.MANUAL, U.OUT = fake_get, tmp / "data" / "manual.json", tmp / "data" / "listings.json"
+            real_date = U.dt.date
+
+            class FixedDate(real_date):
+                @classmethod
+                def today(cls):
+                    return TODAY
+            U.dt.date = FixedDate
+            try:
+                U.main()
+                doc = json.loads(U.OUT.read_text())
+            finally:
+                U.dt.date = real_date
+                U.get, U.MANUAL, U.OUT = old
+            items = doc["items"]
+            urls = [i["url"] for i in items]
+            self.assertEqual(len(urls), len(set(U.norm_url(u) for u in urls)), "duplicate URLs")
+            titles = [i["title"] for i in items]
+            self.assertFalse(any("closed already" in t for t in titles), "expired item kept")
+            # GGI programme appears once (manual wins over the two feeds)
+            self.assertEqual(sum("Synergies" in t for t in titles), 1)
+            self.assertEqual(next(i for i in items if "Synergies" in i["title"])["origin"], "manual")
+            self.assertTrue(all(s["ok"] for s in doc["sources"]))
+            deadlines = [i["deadline"] or "9999" for i in items]
+            self.assertEqual(deadlines, sorted(deadlines))
+        finally:
+            shutil.rmtree(tmp)
+
+
+if __name__ == "__main__":
+    unittest.main()

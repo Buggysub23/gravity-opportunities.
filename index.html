@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity & cosmology opportunities</title>
+<meta name="description" content="Open conferences, workshops, schools, internships and PhD positions worldwide in gravitational waves, tests of GR, waveform systematics, early-Universe cosmology, modified gravity, black holes, dark energy and dark matter, and gravitational collapse. Updated every day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="strip">
+  <div class="strip-in">
+    <div class="ttl">
+      <h1>Gravity &amp; cosmology opportunities</h1>
+      <p class="lede">Conferences, workshops, schools, internships and PhD positions worldwide, nearest deadline first. Refreshed every morning.</p>
+      <p class="meta" id="meta">Loading listings…</p>
+    </div>
+    <svg class="chirp" viewBox="0 0 520 160" role="img" aria-label="A gravitational-wave chirp: the wave speeds up and grows until merger">
+      <defs>
+        <linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset=".85" stop-color="#fff" stop-opacity="1"/></linearGradient>
+      </defs>
+      <line x1="0" y1="80" x2="520" y2="80" stroke="#fff" stroke-opacity=".18"/>
+      <path id="wave" fill="none" stroke="url(#fade)" stroke-width="2.4" stroke-linejoin="round"/>
+      <g fill="#fff" fill-opacity=".9" font-family="Inter, sans-serif" font-size="12">
+        <text x="6" y="150">inspiral</text><text x="400" y="150">merger</text><text x="470" y="150">ringdown</text>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<section class="controls band-tight" aria-label="Filters">
+  <div class="row">
+    <label class="search"><span class="vh">Search</span>
+      <input id="q" type="search" placeholder="Search title, host, place, topic…" autocomplete="off">
+    </label>
+    <label class="sel"><span>Topic</span><select id="topic"></select></label>
+    <label class="sel"><span>Region</span><select id="region"></select></label>
+    <label class="sel"><span>Deadline</span>
+      <select id="within">
+        <option value="">Any time</option><option value="14">Within 2 weeks</option>
+        <option value="31">Within a month</option><option value="92">Within 3 months</option>
+      </select>
+    </label>
+    <label class="sel"><span>Sort</span>
+      <select id="sort">
+        <option value="deadline">Nearest deadline</option><option value="start">Event date</option><option value="new">Newly added</option>
+      </select>
+    </label>
+  </div>
+  <div class="row chips" id="types" role="group" aria-label="Type"></div>
+  <div class="row small">
+    <label class="chk"><input type="checkbox" id="nodl" checked> Include items with no fixed deadline</label>
+    <span id="count" aria-live="polite"></span>
+    <button id="reset" type="button" class="link">Clear filters</button>
+  </div>
+</section>
+
+<main class="band-tight">
+  <ol id="list" class="list"></ol>
+  <p id="empty" class="empty" hidden>Nothing matches these filters. Try clearing them.</p>
+</main>
+
+<footer class="foot band-tight">
+  <h2>Where these come from</h2>
+  <p>Hand-checked entries are kept in <code>data/manual.json</code>. A script runs every morning and adds open items from the sources below, keeps only the topics this site covers, removes duplicates, and hides anything whose deadline or start date has passed. Dates read automatically from announcements can be wrong, so always confirm on the official page before applying.</p>
+  <ul id="sources" class="sources"></ul>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
