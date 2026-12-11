@@ -634,6 +634,8 @@ def src_lisa_conferences(today):
 
 # jobs.ac.uk publishes RSS feeds per subject area for syndication; the first address that works is used.
 JOBSAC_FEEDS = ["https://www.jobs.ac.uk/feeds/subject-areas/physics-and-astronomy",
+                "https://www.jobs.ac.uk/feeds/subject-areas/physical-and-environmental-sciences/physics-and-astronomy",
+                "https://www.jobs.ac.uk/feeds/subject-areas/physical-and-environmental-sciences",
                 "https://www.jobs.ac.uk/feeds/subject-areas/physics"]
 POSITION_RE = re.compile(r"\bph\.?d\b|studentship|doctoral|scholarship|\bDTP\b|\bCDT\b|internship|summer (?:student|placement|research)", re.I)
 
@@ -748,7 +750,12 @@ def indico_source(ics_url, city, country, hours):
         if not utc_in(hours):
             raise Skipped(f"read only during the hours the site asks robots to visit ({hours[0]:02d}:00 to {hours[1]:02d}:00 UTC)")
         out = []
-        for ev in parse_ics(polite_get(ics_url)):
+        raw = polite_get(ics_url)
+        evs = list(parse_ics(raw))
+        src.stats = {"events_in_calendar": len(evs),
+                     "upcoming": sum(1 for e in evs if (ics_date(e.get("DTSTART")) or dt.date.min) >= today),
+                     "looks_like_calendar": raw.lstrip()[:15].upper().startswith(b"BEGIN:VCALENDAR")}
+        for ev in evs:
             title = re.sub(r"\s*\((?:smr|SMR) \d+\)\s*$", "", ev.get("SUMMARY", "")).strip()
             if not title or not EVENT_WORD.search(title) or INTERNAL_WORD.search(title):
                 continue
@@ -983,7 +990,7 @@ def main(argv=None):
             for g in got:
                 g["source_name"] = name
             scraped.extend(got)
-            status.append({"name": name, "url": home, "ok": True, "found": len(got)})
+            status.append({"name": name, "url": home, "ok": True, "found": len(got), **getattr(fn, "stats", {})})
             print(f"[ok]   {name}: {len(got)} items")
         except Skipped as e:  # deliberately not read today: keep what we had
             kept = [dict(it) for it in prev_doc.get("items", []) if it.get("source_name") == name]
