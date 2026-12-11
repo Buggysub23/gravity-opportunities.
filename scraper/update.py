@@ -706,6 +706,13 @@ def parse_ics(raw: bytes):
         yield ev
 
 
+def ics_dt(v: str):
+    m = re.match(r"(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2}))?", v or "")
+    if not m:
+        return None
+    return dt.datetime(int(m[1]), int(m[2]), int(m[3]), int(m[4] or 0), int(m[5] or 0))
+
+
 def ics_date(v: str):
     m = re.match(r"(\d{4})(\d{2})(\d{2})", v or "")
     return dt.date(int(m[1]), int(m[2]), int(m[3])) if m else None
@@ -755,19 +762,27 @@ def indico_source(ics_url, city, country, hours):
         src.stats = {"events_in_calendar": len(evs),
                      "upcoming": sum(1 for e in evs if (ics_date(e.get("DTSTART")) or dt.date.min) >= today),
                      "looks_like_calendar": raw.lstrip()[:15].upper().startswith(b"BEGIN:VCALENDAR")}
+        why = src.stats.setdefault("dropped", {})
+        drop = lambda k: why.__setitem__(k, why.get(k, 0) + 1)
+        host = urllib.parse.urlsplit(ics_url).netloc
         for ev in evs:
             title = re.sub(r"\s*\((?:smr|SMR) \d+\)\s*$", "", ev.get("SUMMARY", "")).strip()
-            if not title or not EVENT_WORD.search(title) or INTERNAL_WORD.search(title):
-                continue
+            sdt, edt = ics_dt(ev.get("DTSTART")), ics_dt(ev.get("DTEND"))
+            start, end = (sdt.date() if sdt else None), (edt.date() if edt else None)
+            if not title or not start or start < today or start > today + dt.timedelta(days=550):
+                drop("past or undated"); continue
+            long_event = bool(sdt and edt and (edt - sdt) >= dt.timedelta(hours=20))
+            if INTERNAL_WORD.search(title) or not (EVENT_WORD.search(title) or long_event):
+                drop("seminar or internal meeting"); continue
             desc = strip_html(ev.get("DESCRIPTION", ""))
             if not (topics_for(title) or (GRAVITY_RE.search(title) and not HEP_RE.search(title))):
-                continue
-            start, end = ics_date(ev.get("DTSTART")), ics_date(ev.get("DTEND"))
-            if not start or start < today or start > today + dt.timedelta(days=550):
-                continue
+                drop("off topic"); continue
             link = safe_https(ev.get("URL"))
             if not link:
-                continue
+                m = re.match(r"indico-event-(\d+)@", ev.get("UID", ""))
+                link = f"https://{host}/event/{m[1]}/" if m else None
+            if not link:
+                drop("no link"); continue
             kind = "school" if re.search(r"\bschool\b|college", title, re.I) else "workshop" if re.search(r"workshop|program|focus week|retreat", title, re.I) else "conference"
             place = ev.get("LOCATION", "").strip()
             name, pcity, pcountry = split_place(place) if place else ("", "", "")
