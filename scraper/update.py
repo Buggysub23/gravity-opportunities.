@@ -39,7 +39,7 @@ NO_DEADLINE_KEEP_DAYS = 120  # an item with no deadline and no dates is dropped 
 TOPICS = {
     "gw": r"gravitational[- ]wave|\bGWs?\b|LIGO|Virgo|KAGRA|LISA|pulsar timing|PTA\b|Einstein Telescope|\bET (?:Symposium|Workshop|Science|Collaboration Meeting)|Cosmic Explorer|interferomet",
     "tests": r"tests? of (general relativity|GR|gravity)|testing gravity|strong[- ]field|beyond (general relativity|GR)|equivalence principle|ringdown|black[- ]hole spectroscopy|no[- ]hair",
-    "waveform": r"waveform|numerical relativity|self[- ]force|post[- ]Newtonian|post[- ]Minkowskian|effective[- ]one[- ]body|\bEOB\b|surrogate|systematics|perturbation theory|scattering amplitudes?|SpEC|SpECTRE|Einstein Toolkit",
+    "waveform": r"waveform|numerical relativity|self[- ]force|post[- ]Newtonian|post[- ]Minkowskian|effective[- ]one[- ]body|\bEOB\b|surrogate|systematics|perturbation theory|scattering amplitudes?|\bSpEC\b|SpECTRE|Einstein Toolkit",
     "early": r"early[- ]universe|inflation|primordial|reheating|baryogenesis|cosmic microwave|\bCMB\b|phase transition|cosmic strings?|big bang|quantum cosmology|pre-?CMB",
     "modgrav": r"modified gravity|alternative (theories of )?gravity|scalar[- ]tensor|f\(R\)|Horndeski|massive gravity|extended gravity|teleparallel|Einstein-Gauss|beyond[- ]GR",
     "bh": r"black[- ]holes?|\bBHs?\b|event horizon|binary black|EMRI|extreme[- ]mass[- ]ratio",
@@ -633,6 +633,7 @@ def src_lisa_conferences(today):
 
 
 # jobs.ac.uk publishes RSS feeds per subject area for syndication; the first address that works is used.
+# Not in SOURCES yet: none of these addresses answered on the first test run (HTTP 404).
 JOBSAC_FEEDS = ["https://www.jobs.ac.uk/feeds/subject-areas/physics-and-astronomy",
                 "https://www.jobs.ac.uk/feeds/subject-areas/physical-and-environmental-sciences/physics-and-astronomy",
                 "https://www.jobs.ac.uk/feeds/subject-areas/physical-and-environmental-sciences",
@@ -722,7 +723,7 @@ EVENT_WORD = re.compile(r"conference|workshop|school|symposium|program(?:me)?\b|
                         r"\bdays\b|meeting on|annual meeting|colloquium on|focus week|retreat", re.I)
 INTERNAL_WORD = re.compile(r"seminar|journal club|group meeting|telecon|\bcall\b|committee|review|weekly|bi-?weekly|internal|"
                            r"collaboration|plenary|general assembly|board|council|kick-?off|steering|working group|\bWG\b|"
-                           r"task force|commissioning|run planning|test event|sandbox|visit\b|\bweek\b(?! ?school)", re.I)
+                           r"task force|commissioning|run planning|test event|sandbox|visit\b|retreat|group (?:day|meeting)|\bweek\b(?! ?school)", re.I)
 
 # Public Indico servers of institutes active in these topics. Each one's category calendar export (.ics)
 # lists the public upcoming events of that category and its subcategories; no login or key is used.
@@ -734,11 +735,8 @@ INDICO = [
     ("Nikhef (Indico)", "https://indico.nikhef.nl/category/0/events.ics", "Amsterdam", "Netherlands", None),
     ("Nordita (Indico)", "https://indico.fysik.su.se/category/0/events.ics", "Stockholm", "Sweden", None),
     ("GSSI L'Aquila (Indico)", "https://indico.gssi.it/category/0/events.ics", "L'Aquila", "Italy", None),
-    ("SISSA Trieste (Indico)", "https://indico.sissa.it/category/0/events.ics", "Trieste", "Italy", None),
     ("Niels Bohr Institute (Indico)", "https://indico.nbi.ku.dk/category/0/events.ics", "Copenhagen", "Denmark", None),
     ("Kavli IPMU (Indico)", "https://indico.ipmu.jp/category/0/events.ics", "Kashiwa", "Japan", None),
-    ("IFIC Valencia (Indico)", "https://indico.ific.uv.es/category/0/events.ics", "Valencia", "Spain", None),
-    ("DESY (Indico)", "https://indico.desy.de/category/0/events.ics", "Hamburg", "Germany", None),
     ("IN2P3 France (Indico)", "https://indico.in2p3.fr/category/0/events.ics", "", "France", None),
     ("CNRS mathematics (Indico)", "https://indico.math.cnrs.fr/category/0/events.ics", "", "France", None),
 ]
@@ -814,7 +812,6 @@ SOURCES = [
     ("Hyperspace conferences (GR community board)", "https://hyperspace.uni-frankfurt.de/category/conferences/", src_hyperspace_conferences),
     ("Hyperspace PhD positions", "https://hyperspace.uni-frankfurt.de/tag/phd/", src_hyperspace_phd),
     ("LISA Consortium conference news", "https://www.lisamission.org/category/news/conferences/", src_lisa_conferences),
-    ("jobs.ac.uk physics studentships", "https://www.jobs.ac.uk/", src_jobsac),
 ] + [(name, ics.rsplit("/", 1)[0] + "/", indico_source(ics, city, ctry, hours)) for name, ics, city, ctry, hours in INDICO]
 
 
@@ -849,6 +846,7 @@ STOP = set("the a an of on in at for and to from with by its new 1st 2nd 3rd th 
 def sig_words(title: str) -> list:
     t = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode().lower()
     t = re.sub(r"\b(?:19|20)\d\d\b", " ", t)
+    t = re.sub(r"\b(gw|grb|frb)\s+(\d{6})", r"\1\2", t)
     out = []
     for w in re.findall(r"[a-z0-9]+", t):
         if w in STOP:
@@ -888,6 +886,8 @@ def same_event(a: dict, b: dict) -> bool:
             return False
         return (len(sa & sb) / min(len(sa), len(sb)) >= 0.75
                 and (same_place or len(sa & sb) / len(sa | sb) >= 0.5))
+    if a.get("start") and b.get("start") and any(re.fullmatch(r"[a-z]+\d{4,}[a-z]?", w) for w in sa & sb):
+        return True  # same dates and the same code name, e.g. GW170817
     if min(len(sa), len(sb)) < 3:
         return False
     if len(sa & sb) / min(len(sa), len(sb)) >= 0.75 or len(sa & sb) / len(sa | sb) >= 0.6:
