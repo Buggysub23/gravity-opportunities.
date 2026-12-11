@@ -117,14 +117,50 @@ class Sources(unittest.TestCase):
         self.assertEqual(amaldi["country"], "Germany")
 
 
+class Cleanup(unittest.TestCase):
+    def test_broken_rss_falls_back(self):
+        bad = (b'<rss><channel><item><title>PhD in GW &amp; BHs</title><link>https://x.org/a</link>'
+               b'<description><![CDATA[<p>Apply <b>here</p>]]></description></item>'
+               b'<item><title>Bad <i>tag</b></title><link>https://x.org/b</link></item></channel></rss>')
+        got = list(U.parse_rss(bad))
+        self.assertEqual([g["link"] for g in got], ["https://x.org/a", "https://x.org/b"])
+        self.assertEqual(got[0]["title"], "PhD in GW & BHs")
+
+    def test_lisa_titles(self):
+        self.assertEqual(U.lisa_title("2nd ET Workshop for Early Career Researchers, 15 to 19 February 2027, Amsterdam"),
+                         ("2nd ET Workshop for Early Career Researchers", "Amsterdam", ""))
+        name, city, _ = U.lisa_title("Meeting on three-body interactions in gravitational wave astrophysics, March 12 2027 in London")
+        self.assertEqual((name, city), ("Meeting on three-body interactions in gravitational wave astrophysics", "London"))
+
+    def test_places(self):
+        self.assertEqual(U.split_place("Open Quantum Universe, University Park, PA, USA"),
+                         ("Open Quantum Universe", "University Park, PA", "USA"))
+        self.assertEqual(U.tidy_title("34th Texas Symposium on Relativistic Astrophysics in Melbourne", ""),
+                         ("34th Texas Symposium on Relativistic Astrophysics", "Melbourne"))
+
+    def test_same_event(self):
+        ev = lambda t, s=None, k="conference": {"type": k, "title": t, "start": s}
+        self.assertTrue(U.same_event(ev("The School on Gravity: From Commotion to Locomotion", "2027-06-21", "school"),
+                                     ev("School on Gravity: from commotion to locomotion", "2027-06-21", "school")))
+        self.assertTrue(U.same_event(ev("Cosmology 100 Years After Lemaître (IAU Focus Meeting 6)", "2027-08-11"),
+                                     ev("Cosmology 100 Years After Lemaitre's Expanding Universe")))
+        self.assertTrue(U.same_event(ev("Les Houches / MaNiTou Summer School: Gravitational Wave Physics and Astronomy", "2027-07-04", "school"),
+                                     ev("2027 Summer School on Gravitational Waves, Les Houches", "2027-07-05", "school")))
+        self.assertFalse(U.same_event(ev("Black Holes III", "2027-08-23"), ev("XIX Black Holes Workshop", None, "workshop")))
+        self.assertFalse(U.same_event(ev("Gravitational waves summer school", "2027-06-01", "school"),
+                                      ev("Gravitational waves summer school", "2027-09-01", "school")))
+        self.assertFalse(U.same_event(ev("PhD positions in gravitational physics", None, "phd"),
+                                      ev("PhD position in gravitational physics", None, "phd")))
+
+
 class EndToEnd(unittest.TestCase):
     def test_main(self):
         tmp = Path(tempfile.mkdtemp())
         try:
             (tmp / "data").mkdir()
             shutil.copy(Path(__file__).parent.parent / "data" / "manual.json", tmp / "data" / "manual.json")
-            old = (U.get, U.MANUAL, U.OUT)
-            U.get, U.MANUAL, U.OUT = fake_get, tmp / "data" / "manual.json", tmp / "data" / "listings.json"
+            old = (U.get, U.MANUAL, U.OUT, U.FEED)
+            U.get, U.MANUAL, U.OUT, U.FEED = fake_get, tmp / "data" / "manual.json", tmp / "data" / "listings.json", tmp / "feed.xml"
             real_date = U.dt.date
 
             class FixedDate(real_date):
@@ -135,9 +171,13 @@ class EndToEnd(unittest.TestCase):
             try:
                 U.main()
                 doc = json.loads(U.OUT.read_text())
+                feed = U.ET.fromstring(U.FEED.read_bytes())
             finally:
                 U.dt.date = real_date
-                U.get, U.MANUAL, U.OUT = old
+                U.get, U.MANUAL, U.OUT, U.FEED = old
+            feed_items = feed.findall("./channel/item")
+            self.assertTrue(feed_items)
+            self.assertTrue(all(i.findtext("link").startswith("https://") for i in feed_items))
             items = doc["items"]
             urls = [i["url"] for i in items]
             self.assertEqual(len(urls), len(set(U.norm_url(u) for u in urls)), "duplicate URLs")

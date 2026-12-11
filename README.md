@@ -13,6 +13,7 @@ Each listing shows the deadline, format (in person, online or hybrid), fee, fund
 | `index.html`, `assets/` | The website (plain HTML, CSS and JavaScript). |
 | `data/manual.json` | Hand-checked entries. Edit this file to add or fix an entry; the daily job never overwrites it. |
 | `data/listings.json` | The list the website shows. The daily job rewrites it. |
+| `feed.xml` | RSS feed of the newest listings. The daily job rewrites it. |
 | `scraper/update.py` | The daily job: reads the sources, keeps matching topics, removes duplicates and expired items. Python standard library only. |
 | `scraper/test_update.py`, `scraper/fixtures/` | Offline tests that run before every update. |
 | `.github/workflows/update.yml` | Runs the job every day at 00:30 UTC, whenever `data/manual.json` or the script changes, and by hand. |
@@ -28,6 +29,10 @@ Each listing shows the deadline, format (in person, online or hybrid), fee, fund
 6. **Open your site.** The address is `https://YOUR-GITHUB-USERNAME.github.io/REPOSITORY-NAME/` (it is also shown on the Settings → Pages screen). The first time can take a few minutes to appear.
 
 From then on it updates every morning by itself.
+
+## Subscribing to new listings
+
+The site also has an RSS feed at `https://YOUR-GITHUB-USERNAME.github.io/REPOSITORY-NAME/feed.xml` (there is a **Subscribe** link at the top of the page). To get new listings in a reader app, open Feedly or Inoreader, choose **Follow** or **Add feed**, and paste that address.
 
 ## Where the daily listings come from
 

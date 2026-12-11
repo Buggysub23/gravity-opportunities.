@@ -84,6 +84,8 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .theme button{font:inherit;font-size:13px;min-height:36px;padding:4px 12px;background:transparent;color:#fff;border:0;cursor:pointer}
 .theme button+button{border-left:1px solid rgba(255,255,255,.5)}
 .theme button[aria-pressed=true]{background:#fff;color:var(--cobalt)}
+.subscribe{display:inline-block;margin:14px 0 0 12px;color:#fff;font-size:13px;text-decoration:underline;text-underline-offset:3px;min-height:36px;line-height:36px}
+@media (max-width:600px){.subscribe{margin-left:0;display:block}}
 .topicchips button{font-size:13px;min-height:36px}
 .topicchips button[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
 .soon{padding-bottom:0}

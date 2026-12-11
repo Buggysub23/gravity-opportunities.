@@ -8,6 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="New listings" href="feed.xml">
 </head>
 <body>
 <header class="strip">
@@ -19,6 +20,7 @@
       <div class="theme" role="group" aria-label="Colour theme">
         <button type="button" data-theme="auto">Auto</button><button type="button" data-theme="light">Light</button><button type="button" data-theme="dark">Dark</button>
       </div>
+      <a class="subscribe" href="feed.xml">Subscribe to new listings (RSS)</a>
     </div>
     <svg class="chirp" viewBox="0 0 520 160" role="img" aria-label="A gravitational-wave chirp: the wave speeds up and grows until merger">
       <defs>
@@ -81,6 +83,7 @@
   <h2>Where these come from</h2>
   <p>Each listing shows the deadline, the format, the fee, any funding, and who can apply, exactly as the official page states them; "not stated" means the page doesn't say. "In person" means a venue is given and no online option is mentioned. The <b>New</b> label marks listings added since your last visit; this is remembered only in your own browser. "Add to calendar" saves the deadline as a calendar file with a reminder a week before.</p>
   <p>Hand-checked entries are kept in <code>data/manual.json</code>. A script runs every morning and adds open items from the sources below, keeps only the topics this site covers, removes duplicates, and hides anything whose deadline or start date has passed. Dates read automatically from announcements can be wrong, so always confirm on the official page before applying.</p>
+  <p><b>Get new listings in a reader app.</b> Copy the <a href="feed.xml">feed address</a> and add it in a feed reader such as Feedly or Inoreader (look for "Follow" or "Add feed"). New listings then show up there each day.</p>
   <ul id="sources" class="sources"></ul>
 </footer>
 

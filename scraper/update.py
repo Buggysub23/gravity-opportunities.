@@ -13,17 +13,22 @@ from __future__ import annotations
 import datetime as dt
 import html
 import json
+import os
 import re
 import sys
+import unicodedata
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from email.utils import format_datetime
+from xml.sax.saxutils import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 MANUAL = DATA / "manual.json"
 OUT = DATA / "listings.json"
+FEED = ROOT / "feed.xml"
 
 UA = "gravity-opportunities-bot/1.0 (GitHub Actions; daily listing refresh)"
 TIMEOUT = 40
@@ -197,7 +202,7 @@ def detect_format(text: str):
 def detect_fee(text: str):
     t = text or ""
     if FREE_RE.search(t):
-        return "Free (no fee stated in the announcement)"
+        return "Free, according to the announcement"
     for m in FEE_RE.finditer(t):
         if AMOUNT_RE.search(m.group(0)):
             return short(m.group(0).strip(" ,;:"), 140)
@@ -268,8 +273,15 @@ def safe_https(u: str | None) -> str | None:
 # ---------------------------------------------------------------- sources
 def src_inspire_conferences(today: dt.date):
     """INSPIRE-HEP conference database (JSON API)."""
-    q = (f'opening_date:>{today.isoformat()} and (inspire_categories.term:"Gravitation and Cosmology" '
-         f'or inspire_categories.term:"Astrophysics")')
+    # INSPIRE's search returns nothing for grouped "or" queries, so ask once per category.
+    items, seen = [], set()
+    for cat in ("Gravitation and Cosmology", "Astrophysics"):
+        q = f'opening_date:>{today.isoformat()} and inspire_categories.term:"{cat}"'
+        items.extend(_inspire_conf_query(q, seen))
+    return items
+
+
+def _inspire_conf_query(q, seen):
     url = "https://inspirehep.net/api/conferences?" + urllib.parse.urlencode({"q": q, "sort": "dateasc", "size": 250})
     items, pages = [], 0
     while url and pages < 6:
@@ -277,6 +289,9 @@ def src_inspire_conferences(today: dt.date):
         pages += 1
         for hit in data["hits"]["hits"]:
             md = hit.get("metadata", {})
+            if md.get("control_number") in seen:
+                continue
+            seen.add(md.get("control_number"))
             title = (md.get("titles") or [{}])[0].get("title", "").strip()
             if not title:
                 continue
@@ -313,15 +328,25 @@ def src_inspire_conferences(today: dt.date):
 
 def src_inspire_jobs(today: dt.date):
     """INSPIRE-HEP jobs (PhD, master's and undergraduate positions in gr-qc / astro-ph)."""
-    q = ("status:open and (ranks:PHD or ranks:MASTER or ranks:UNDERGRADUATE) "
-         "and (arxiv_categories:gr-qc or arxiv_categories:astro-ph)")
+    # One simple query per rank and category, because grouped "or" queries return nothing.
+    items, seen = [], set()
+    for rank in ("PHD", "MASTER", "UNDERGRADUATE"):
+        for cat in ("gr-qc", "astro-ph"):
+            items.extend(_inspire_jobs_query(f"status:open and ranks:{rank} and arxiv_categories:{cat}", seen))
+    return items
+
+
+def _inspire_jobs_query(q, seen):
     url = "https://inspirehep.net/api/jobs?" + urllib.parse.urlencode({"q": q, "sort": "mostrecent", "size": 250})
     items, pages = [], 0
-    while url and pages < 4:
+    while url and pages < 2:
         data = get_json(url)
         pages += 1
         for hit in data["hits"]["hits"]:
             md = hit.get("metadata", {})
+            if md.get("control_number") in seen:
+                continue
+            seen.add(md.get("control_number"))
             title = (md.get("position") or "").strip()
             if not title:
                 continue
@@ -360,8 +385,36 @@ def src_inspire_jobs(today: dt.date):
 NS = {"content": "http://purl.org/rss/1.0/modules/content/"}
 
 
+def _rss_field(block: str, tag: str) -> str:
+    m = re.search(rf"<{tag}\b[^>]*>(.*?)</{tag}>", block, flags=re.S | re.I)
+    if not m:
+        return ""
+    v = m.group(1).strip()
+    c = re.fullmatch(r"<!\[CDATA\[(.*)\]\]>", v, flags=re.S)
+    return c.group(1) if c else html.unescape(v)
+
+
+def parse_rss_loose(raw: bytes):
+    """Fallback for feeds with broken XML: read each <item> with simple patterns."""
+    text = raw.decode("utf-8", "replace")
+    for block in re.findall(r"<item\b[^>]*>(.*?)</item>", text, flags=re.S | re.I):
+        cats = [re.sub(r"^<!\[CDATA\[(.*)\]\]>$", r"\1", c.strip(), flags=re.S)
+                for c in re.findall(r"<category\b[^>]*>(.*?)</category>", block, flags=re.S | re.I)]
+        yield {
+            "title": html.unescape(strip_html(_rss_field(block, "title"))).strip(),
+            "link": _rss_field(block, "link").strip(),
+            "pubDate": _rss_field(block, "pubDate"),
+            "categories": cats,
+            "html": _rss_field(block, "content:encoded") or _rss_field(block, "description"),
+        }
+
+
 def parse_rss(raw: bytes):
-    root = ET.fromstring(raw)
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError:
+        yield from parse_rss_loose(raw)
+        return
     for it in root.iter("item"):
         yield {
             "title": html.unescape((it.findtext("title") or "").strip()),
@@ -396,11 +449,22 @@ def official_link(body_html: str) -> str | None:
 def split_place(title: str):
     """'Event name, City, Country' -> (name, city, country)."""
     parts = [p.strip() for p in title.split(",")]
+    if len(parts) >= 4 and region_for(parts[-1]) and re.fullmatch(r"[A-Z]{2}", parts[-2]):
+        return ", ".join(parts[:-3]), f"{parts[-3]}, {parts[-2]}", parts[-1]
     if len(parts) >= 3 and region_for(parts[-1]):
         return ", ".join(parts[:-2]), parts[-2], parts[-1]
     if len(parts) >= 2 and region_for(parts[-1]):
         return ", ".join(parts[:-1]), "", parts[-1]
     return title, "", ""
+
+
+def tidy_title(name: str, city: str):
+    """Move a trailing 'in City' into the location and drop dangling date fragments."""
+    name = re.sub(r"[,\s]+\d{1,2}(?:st|nd|rd|th)?\s*(?:to|-|–)?\s*$", "", name).strip(" ,–-") or name
+    m = re.match(r"^(.{15,}?)\s+in\s+([A-Z][^,]*)$", name)
+    if m and not city and not re.search(rf"(?<![A-Za-z]){MON}(?![a-z])", m.group(2)):
+        name, city = m.group(1), m.group(2).strip()
+    return name, city
 
 
 def pub_date(s: str):
@@ -415,6 +479,7 @@ def rss_items(feed_url: str, kind_default: str):
     for it in parse_rss(get(feed_url)):
         text = strip_html(it["html"])
         name, city, country = split_place(it["title"])
+        name, city = tidy_title(name, city)
         start, end = find_range(it["title"] + " . " + text)
         deadline = find_deadline(text)
         if kind_default == "phd":
@@ -436,7 +501,7 @@ def rss_items(feed_url: str, kind_default: str):
             "format": None if kind == "phd" else detect_format(text), "fee": detect_fee(text),
             "funding": detect_funding(text), "masters": detect_who(text)[0], "international": detect_who(text)[1],
             "url": official_link(it["html"]) or it["link"], "source": it["link"],
-            "_posted": iso(pub_date(it["pubDate"])),
+            "_posted": iso(pub_date(it["pubDate"])), "_raw_title": it["title"],
         })
     return out
 
@@ -449,20 +514,39 @@ def src_hyperspace_phd(today):
     return rss_items("https://hyperspace.uni-frankfurt.de/tag/phd/feed/", "phd")
 
 
+LISA_DATE = re.compile(
+    rf"(?:\b\d{{1,2}}(?:st|nd|rd|th)?\s*(?:to|-|–)\s*\d{{1,2}}(?:st|nd|rd|th)?\s+{MON}(?![a-z])"
+    rf"|\b\d{{1,2}}(?:st|nd|rd|th)?\s+{MON}(?![a-z])|(?<![A-Za-z]){MON}(?![a-z])\s*\d)", re.I)
+
+
+def lisa_title(raw: str):
+    """'Name, June 21-26th 2027 in Görlitz, Germany' -> ('Name', 'Görlitz', 'Germany')."""
+    m = LISA_DATE.search(raw)
+    if not m:
+        name, city, country = split_place(raw)
+        name, city = tidy_title(name, city)
+        return name, city, country
+    name = raw[:m.start()].strip(" ,–-:") or raw
+    tail = raw[m.start():]
+    loc = re.search(r"\b(?:in|at)\s+(.+)$", tail)
+    place = loc.group(1) if loc else tail.rsplit(",", 1)[-1] if "," in tail else ""
+    place = place.strip(" ,.")
+    if re.search(r"\d", place):
+        place = ""
+    bits = [b.strip() for b in place.split(",") if b.strip()]
+    country = ""
+    if len(bits) > 1 and region_for(bits[-1]):
+        country = bits.pop()
+    return name, ", ".join(bits), country
+
+
 def src_lisa_conferences(today):
     items = rss_items("https://www.lisamission.org/category/news/conferences/feed/", "event")
-    for it in items:  # titles look like "Name, June 21-26th 2027 in Görlitz, Germany"
-        loc = re.search(r"\b(?:in|at)\s+(.+)$", it["location"] or "")
-        if loc:
-            it["location"] = loc.group(1).strip()
-        m = re.search(r"\b(?:in|at)\s+([^,]+(?:,\s*[^,]+)?)\s*$", it["title"])
-        if m and not it["location"]:
-            place = m.group(1)
-            bits = [b.strip() for b in place.split(",")]
-            it["location"] = bits[0]
-            if len(bits) > 1 and region_for(bits[-1]):
-                it["country"], it["region"] = bits[-1], region_for(bits[-1])
-        it["title"] = re.sub(r"[,\s–-]*(?:" + MON + r"|\d{1,2}(?:st|nd|rd|th)?\s+" + MON + r").*$", "", it["title"], flags=re.I).strip(" ,–-") or it["title"]
+    for it in items:
+        name, city, country = lisa_title(it.pop("_raw_title"))
+        it["title"], it["location"] = name, city
+        if country:
+            it["country"], it["region"] = country, region_for(country)
     return items
 
 
@@ -497,6 +581,47 @@ def is_expired(it: dict, today: dt.date) -> bool:
     return False
 
 
+EVENT_TYPES = {"conference", "workshop", "school"}
+STOP = set("the a an of on in at for and to from with by its new 1st 2nd 3rd th st nd rd".split())
+
+
+def sig_words(title: str) -> list:
+    t = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode().lower()
+    t = re.sub(r"\b(?:19|20)\d\d\b", " ", t)
+    out = []
+    for w in re.findall(r"[a-z0-9]+", t):
+        if w in STOP:
+            continue
+        if len(w) > 3 and w.endswith("s") and not w.endswith("ss"):
+            w = w[:-1]
+        out.append(w)
+    return out
+
+
+def dates_close(a, b, days=7) -> bool:
+    if not a or not b:
+        return True
+    try:
+        return abs((dt.date.fromisoformat(a) - dt.date.fromisoformat(b)).days) <= days
+    except ValueError:
+        return True
+
+
+def same_event(a: dict, b: dict) -> bool:
+    """Loose match for the same event listed under slightly different titles."""
+    if a.get("type") not in EVENT_TYPES or b.get("type") not in EVENT_TYPES:
+        return False
+    if not dates_close(a.get("start"), b.get("start")):
+        return False
+    wa, wb = sig_words(a.get("title", "")), sig_words(b.get("title", ""))
+    sa, sb = set(wa), set(wb)
+    if min(len(sa), len(sb)) < 3:
+        return False
+    if len(sa & sb) / min(len(sa), len(sb)) >= 0.75 or len(sa & sb) / len(sa | sb) >= 0.6:
+        return True
+    return len(wa) >= 4 and len(wb) >= 4 and wa[:4] == wb[:4]
+
+
 def merge(manual: list, scraped: list, previous: dict, today: dt.date):
     by_url, by_title, out = {}, {}, []
 
@@ -504,6 +629,8 @@ def merge(manual: list, scraped: list, previous: dict, today: dt.date):
         key_u = norm_url(it.get("url"))
         key_t = norm_title(it.get("title", "")) + "|" + (it.get("start") or "")
         if (key_u and key_u in by_url) or key_t in by_title:
+            return False
+        if any(same_event(it, o) for o in out):
             return False
         for k in ("url", "source"):
             it[k] = safe_https(it.get(k)) if it.get(k) else None
@@ -514,6 +641,7 @@ def merge(manual: list, scraped: list, previous: dict, today: dt.date):
         prev = previous.get(it["id"])
         it["first_seen"] = (prev or {}).get("first_seen") or it.get("_posted") or today.isoformat()
         it.pop("_posted", None)
+        it.pop("_raw_title", None)
         if is_expired(it, today):
             return False
         if key_u:
@@ -527,6 +655,62 @@ def merge(manual: list, scraped: list, previous: dict, today: dt.date):
     for it in scraped:
         add(dict(it), "auto")
     return out
+
+
+TYPE_LABEL = {"conference": "Conference", "workshop": "Workshop", "school": "School",
+              "phd": "PhD position", "internship": "Internship"}
+
+
+def site_url() -> str:
+    """Address of the GitHub Pages site, worked out from the repository the workflow runs in."""
+    repo = os.environ.get("GITHUB_REPOSITORY", "")
+    if "/" in repo:
+        owner, name = repo.split("/", 1)
+        if name.lower() == f"{owner.lower()}.github.io":
+            return f"https://{owner.lower()}.github.io/"
+        return f"https://{owner.lower()}.github.io/{urllib.parse.quote(name)}/"
+    return os.environ.get("SITE_URL", "https://example.invalid/")
+
+
+def build_feed(items: list, now: dt.datetime, limit: int = 60) -> str:
+    """RSS 2.0 feed of the newest listings. Every value is XML-escaped."""
+    site = site_url()
+    newest = sorted(items, key=lambda it: (it.get("first_seen") or "", it.get("title", "")), reverse=True)[:limit]
+    out = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+           "<channel>",
+           "<title>Gravity &amp; cosmology opportunities</title>",
+           f"<link>{escape(site)}</link>",
+           f'<atom:link href="{escape(site + "feed.xml", {chr(34): "&quot;"})}" rel="self" type="application/rss+xml"/>',
+           "<description>New conferences, workshops, schools, PhD positions and internships in gravitational waves, "
+           "tests of GR, cosmology, black holes and related topics. Updated daily.</description>",
+           "<language>en</language>",
+           f"<lastBuildDate>{format_datetime(now)}</lastBuildDate>"]
+    for it in newest:
+        url = safe_https(it.get("url"))
+        if not url:
+            continue
+        place = ", ".join(x for x in (it.get("location"), it.get("country")) if x) or "Location not stated"
+        when = " to ".join(x for x in (it.get("start"), it.get("end")) if x) or "Dates not stated"
+        bits = [TYPE_LABEL.get(it.get("type"), "Listing"), place, when,
+                "Deadline: " + (it.get("deadline") or "not stated")]
+        if it.get("format"):
+            bits.append("Format: " + it["format"])
+        if it.get("fee"):
+            bits.append("Fee: " + it["fee"])
+        try:
+            seen = dt.datetime.combine(dt.date.fromisoformat(it.get("first_seen") or ""), dt.time(0, 0), dt.timezone.utc)
+        except ValueError:
+            seen = now
+        out += ["<item>",
+                f"<title>{escape(TYPE_LABEL.get(it.get('type'), 'Listing') + ': ' + it.get('title', ''))}</title>",
+                f"<link>{escape(url)}</link>",
+                f'<guid isPermaLink="false">{escape(it.get("id") or url)}</guid>',
+                f"<pubDate>{format_datetime(seen)}</pubDate>",
+                f"<description>{escape(' · '.join(bits))}</description>",
+                "</item>"]
+    out += ["</channel>", "</rss>", ""]
+    return "\n".join(out)
 
 
 def main(argv=None):
@@ -559,6 +743,7 @@ def main(argv=None):
         "items": items,
     }
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    FEED.write_text(build_feed(items, dt.datetime.now(dt.timezone.utc)), "utf-8")
     counts = {}
     for it in items:
         counts[it["type"]] = counts.get(it["type"], 0) + 1
