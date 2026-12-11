@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-11T13:06:59Z",
- "count": 96,
+ "updated": "2026-12-11T13:08:40Z",
+ "count": 110,
  "sources": [
   {
    "name": "INSPIRE conferences",
@@ -54,42 +54,67 @@
    "found": 0,
    "events_in_calendar": 14,
    "upcoming": 9,
-   "looks_like_calendar": true
+   "looks_like_calendar": true,
+   "dropped": {
+    "past or undated": 5,
+    "seminar or internal meeting": 9
+   }
   },
   {
    "name": "Perimeter Institute (Indico)",
    "url": "https://events.perimeterinstitute.ca/category/0/",
    "ok": true,
-   "found": 0,
+   "found": 1,
    "events_in_calendar": 167,
    "upcoming": 85,
-   "looks_like_calendar": true
+   "looks_like_calendar": true,
+   "dropped": {
+    "past or undated": 82,
+    "seminar or internal meeting": 80,
+    "off topic": 4
+   }
   },
   {
    "name": "Nikhef (Indico)",
    "url": "https://indico.nikhef.nl/category/0/",
-   "ok": false,
+   "ok": true,
    "found": 0,
-   "kept_from_before": 0,
-   "error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
+   "events_in_calendar": 36,
+   "upcoming": 22,
+   "looks_like_calendar": true,
+   "dropped": {
+    "past or undated": 14,
+    "off topic": 8,
+    "seminar or internal meeting": 14
+   }
   },
   {
    "name": "Nordita (Indico)",
    "url": "https://indico.fysik.su.se/category/0/",
    "ok": true,
-   "found": 0,
+   "found": 3,
    "events_in_calendar": 107,
    "upcoming": 64,
-   "looks_like_calendar": true
+   "looks_like_calendar": true,
+   "dropped": {
+    "past or undated": 43,
+    "seminar or internal meeting": 53,
+    "off topic": 8
+   }
   },
   {
    "name": "GSSI L'Aquila (Indico)",
    "url": "https://indico.gssi.it/category/0/",
    "ok": true,
-   "found": 0,
+   "found": 2,
    "events_in_calendar": 45,
    "upcoming": 35,
-   "looks_like_calendar": true
+   "looks_like_calendar": true,
+   "dropped": {
+    "past or undated": 10,
+    "seminar or internal meeting": 15,
+    "off topic": 18
+   }
   },
   {
    "name": "SISSA Trieste (Indico)",
@@ -103,10 +128,15 @@
    "name": "Niels Bohr Institute (Indico)",
    "url": "https://indico.nbi.ku.dk/category/0/",
    "ok": true,
-   "found": 0,
+   "found": 2,
    "events_in_calendar": 10,
    "upcoming": 5,
-   "looks_like_calendar": true
+   "looks_like_calendar": true,
+   "dropped": {
+    "past or undated": 5,
+    "seminar or internal meeting": 1,
+    "off topic": 2
+   }
   },
   {
    "name": "Kavli IPMU (Indico)",
@@ -115,7 +145,12 @@
    "found": 0,
    "events_in_calendar": 7,
    "upcoming": 4,
-   "looks_like_calendar": true
+   "looks_like_calendar": true,
+   "dropped": {
+    "past or undated": 3,
+    "seminar or internal meeting": 2,
+    "off topic": 2
+   }
   },
   {
    "name": "IFIC Valencia (Indico)",
@@ -136,19 +171,29 @@
    "name": "IN2P3 France (Indico)",
    "url": "https://indico.in2p3.fr/category/0/",
    "ok": true,
-   "found": 2,
+   "found": 7,
    "events_in_calendar": 298,
    "upcoming": 178,
-   "looks_like_calendar": true
+   "looks_like_calendar": true,
+   "dropped": {
+    "past or undated": 122,
+    "seminar or internal meeting": 138,
+    "off topic": 31
+   }
   },
   {
    "name": "CNRS mathematics (Indico)",
    "url": "https://indico.math.cnrs.fr/category/0/",
    "ok": true,
-   "found": 1,
+   "found": 3,
    "events_in_calendar": 804,
    "upcoming": 511,
-   "looks_like_calendar": true
+   "looks_like_calendar": true,
+   "dropped": {
+    "past or undated": 296,
+    "seminar or internal meeting": 456,
+    "off topic": 49
+   }
   }
  ],
  "items": [
@@ -1184,6 +1229,36 @@
   },
   {
    "type": "conference",
+   "title": "Cosmic Rays in the Multi-Messenger Era",
+   "host": "",
+   "location": "APC Laboratory (Paris)",
+   "country": "France",
+   "region": "Europe",
+   "start": "2026-12-14",
+   "end": "2026-12-16",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and application dates",
+   "eligibility": "The 'Cosmic Rays in the Multi-Messenger Era' conference aims to bring together the scientific communities working on high-energy cosmic rays, from an experimental point of view as well as from a theoretical and…",
+   "topics": [
+    "waveform",
+    "mma"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": true,
+   "url": "https://indico.in2p3.fr/event/39812/",
+   "source": "https://indico.in2p3.fr/event/39812/",
+   "source_name": "IN2P3 France (Indico)",
+   "origin": "auto",
+   "id": "indico.in2p3.fr/event/39812",
+   "funded": false,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "type": "conference",
    "title": "Dark Side of the Universe 2026",
    "host": "",
    "location": "Bangkok",
@@ -1336,6 +1411,35 @@
   },
   {
    "type": "conference",
+   "title": "Prospectives Techniques du LPCA: en route vers l'infini et au-delà !",
+   "host": "",
+   "location": "Royat",
+   "country": "France",
+   "region": "Europe",
+   "start": "2027-01-06",
+   "end": "2027-01-07",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and application dates",
+   "eligibility": "Le LPCA propose 2 journées de travail dédiées à ses prospectives techniques. Elles font suite à celles de l'Institut organisée en 2026 (mot de passe PROSPECTIVES2026):…",
+   "topics": [
+    "waveform"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://indico.in2p3.fr/event/41143/",
+   "source": "https://indico.in2p3.fr/event/41143/",
+   "source_name": "IN2P3 France (Indico)",
+   "origin": "auto",
+   "id": "indico.in2p3.fr/event/41143",
+   "funded": false,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "type": "conference",
    "title": "249th meeting of the American Astronomical Society",
    "host": "",
    "location": "Salt Lake City",
@@ -1454,6 +1558,35 @@
    "first_seen": "2026-12-11"
   },
   {
+   "type": "conference",
+   "title": "Euclid-DESI data synergies",
+   "host": "",
+   "location": "Lumen (Lumen, Gif-sur-Yvette)",
+   "country": "France",
+   "region": "Europe",
+   "start": "2027-01-21",
+   "end": "2027-01-22",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and application dates",
+   "eligibility": "The goal of this workshop is to combine and integrate the cosmological results of Euclid and DESI, particularly with the DESI DR2 full-shape results, which will be available by then. Both surveys provide highly…",
+   "topics": [
+    "dark"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://indico.in2p3.fr/event/40887/",
+   "source": "https://indico.in2p3.fr/event/40887/",
+   "source_name": "IN2P3 France (Indico)",
+   "origin": "auto",
+   "id": "indico.in2p3.fr/event/40887",
+   "funded": false,
+   "first_seen": "2026-12-11"
+  },
+  {
    "type": "workshop",
    "title": "Saas Fee Advanced Doctoral Workshop 2027",
    "host": "",
@@ -1539,6 +1672,39 @@
    "id": "meeting27.gevolution-code.net",
    "funded": false,
    "first_seen": "2026-11-12"
+  },
+  {
+   "type": "conference",
+   "title": "Strong gravity à la lyonnaise",
+   "host": "",
+   "location": "",
+   "country": "France",
+   "region": "Europe",
+   "start": "2027-02-03",
+   "end": "2027-02-04",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and application dates",
+   "eligibility": "Speakers: Anna Chrysostomou, Aldo Deandrea (IP2I - Université Lyon 1), Zakaria Belkhadria (IP2I, Université Claude Bernard Lyon 1) Could black holes reveal where General Relativity reaches its limits? This two-day…",
+   "topics": [
+    "gw",
+    "tests",
+    "waveform",
+    "modgrav",
+    "bh"
+   ],
+   "format": null,
+   "fee": "Free, according to the announcement",
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://indico.in2p3.fr/event/41562/",
+   "source": "https://indico.in2p3.fr/event/41562/",
+   "source_name": "IN2P3 France (Indico)",
+   "origin": "auto",
+   "id": "indico.in2p3.fr/event/41562",
+   "funded": true,
+   "first_seen": "2026-12-11"
   },
   {
    "type": "school",
@@ -1718,6 +1884,35 @@
    "first_seen": "2026-12-11"
   },
   {
+   "type": "conference",
+   "title": "Data, inference, and catalogs for stochastic signals in LISA",
+   "host": "",
+   "location": "L'Aquila",
+   "country": "Italy",
+   "region": "Europe",
+   "start": "2027-02-22",
+   "end": "2027-02-26",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and application dates",
+   "eligibility": "The meeting gathers researchers working on stochastic signals in LISA Distributed Data Processing Center coordination units, including the unresolved Galactic foreground, astrophysical and cosmological…",
+   "topics": [
+    "gw"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://indico.gssi.it/event/1076/",
+   "source": "https://indico.gssi.it/event/1076/",
+   "source_name": "GSSI L'Aquila (Indico)",
+   "origin": "auto",
+   "id": "indico.gssi.it/event/1076",
+   "funded": false,
+   "first_seen": "2026-12-11"
+  },
+  {
    "type": "school",
    "title": "GGI PhD School on Theoretical Aspects of Astroparticle Physics, Cosmology and Gravitation 2027",
    "host": "",
@@ -1781,6 +1976,35 @@
    "first_seen": "2026-12-11"
   },
   {
+   "type": "conference",
+   "title": "SHORT COURSE: Topics in General Relativity",
+   "host": "",
+   "location": "GSSI",
+   "country": "Italy",
+   "region": "Europe",
+   "start": "2027-04-05",
+   "end": "2027-06-30",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and application dates",
+   "eligibility": "Speakers: Gabriele Benomio (Gran Sasso Science Institute) LecturerGabriele Benomio gabriele.benomio@gssi.itTimetable and workloadLectures: 16 hoursCourse Descriptiont.b.a.Course requirementt.b.a.Referencest.b.a.…",
+   "topics": [
+    "general"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://indico.gssi.it/event/1064/",
+   "source": "https://indico.gssi.it/event/1064/",
+   "source_name": "GSSI L'Aquila (Indico)",
+   "origin": "auto",
+   "id": "indico.gssi.it/event/1064",
+   "funded": false,
+   "first_seen": "2026-12-11"
+  },
+  {
    "type": "workshop",
    "title": "MAGIC27: Matter, Astrophysics, Gravitation, Ions and Cosmology",
    "host": "MAGIC organisers",
@@ -1839,6 +2063,36 @@
    "origin": "manual",
    "id": "indico.cern.ch/event/1561485/overview",
    "students": false,
+   "funded": false,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "type": "conference",
+   "title": "New insights into neutron star mergers from the first decade: HEAVYMETAL VIII",
+   "host": "",
+   "location": "Brook Lodge",
+   "country": "Denmark",
+   "region": "Europe",
+   "start": "2027-05-16",
+   "end": "2027-05-21",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and application dates",
+   "eligibility": "Speakers: Darach Watson (Niels Bohr Institute, University of Copenhagen), Padraig Dunne (University College Dublin) https://indico.nbi.ku.dk/event/2279/",
+   "topics": [
+    "ns",
+    "collapse"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://indico.nbi.ku.dk/event/2279/",
+   "source": "https://indico.nbi.ku.dk/event/2279/",
+   "source_name": "Niels Bohr Institute (Indico)",
+   "origin": "auto",
+   "id": "indico.nbi.ku.dk/event/2279",
    "funded": false,
    "first_seen": "2026-12-11"
   },
@@ -2146,6 +2400,36 @@
   },
   {
    "type": "conference",
+   "title": "Spectral Methods for Control and Inverse Problems",
+   "host": "",
+   "location": "Amphi Schwartz (IMT)",
+   "country": "France",
+   "region": "Europe",
+   "start": "2027-06-14",
+   "end": "2027-06-18",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and application dates",
+   "eligibility": "Speakers: Julien Royer (Université Paul Sabatier - Toulouse 3), Jeremi Darde This workshop is part of a CIMI semester on Control Theory. Spectral theory, control theory and inverse problems, though often treated as…",
+   "topics": [
+    "gw",
+    "waveform"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://indico.math.cnrs.fr/event/16765/",
+   "source": "https://indico.math.cnrs.fr/event/16765/",
+   "source_name": "CNRS mathematics (Indico)",
+   "origin": "auto",
+   "id": "indico.math.cnrs.fr/event/16765",
+   "funded": false,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "type": "conference",
    "title": "17th Amaldi Conference on Gravitational Waves",
    "host": "German Center for Astrophysics (DZA)",
    "location": "Görlitz",
@@ -2171,6 +2455,64 @@
    "origin": "manual",
    "id": "lisamission.org/17th-amaldi-conference-on-gravitational-waves-june-21-26th-2027-in-gorlitz-germany",
    "students": false,
+   "funded": false,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "type": "conference",
+   "title": "Enumerative and arithmetic aspects of logarithmic geometry",
+   "host": "",
+   "location": "",
+   "country": "France",
+   "region": "Europe",
+   "start": "2027-06-21",
+   "end": "2027-06-25",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and application dates",
+   "eligibility": "This conference focuses on the interactions between logarithmic geometry and its enumerative and arithmetic aspects, with applications to p-adic Hodge theory, motivic fundamental groups and Gromov–Witten invariants.…",
+   "topics": [
+    "waveform"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://indico.math.cnrs.fr/event/17698/",
+   "source": "https://indico.math.cnrs.fr/event/17698/",
+   "source_name": "CNRS mathematics (Indico)",
+   "origin": "auto",
+   "id": "indico.math.cnrs.fr/event/17698",
+   "funded": false,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "type": "conference",
+   "title": "5th MuMeNTA: Multimessenger and Numerical Techniques in Astrophysics",
+   "host": "",
+   "location": "",
+   "country": "France",
+   "region": "Europe",
+   "start": "2027-06-27",
+   "end": "2027-07-01",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and application dates",
+   "eligibility": "MuMeNTA is an annual international conference to discuss recent advancements in numerical modeling of astrophysical sources and their multi-messenger emission.The three-day conference will include short contributed…",
+   "topics": [
+    "mma"
+   ],
+   "format": "in person",
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://indico.in2p3.fr/event/41530/",
+   "source": "https://indico.in2p3.fr/event/41530/",
+   "source_name": "IN2P3 France (Indico)",
+   "origin": "auto",
+   "id": "indico.in2p3.fr/event/41530",
    "funded": false,
    "first_seen": "2026-12-11"
   },
@@ -2303,6 +2645,37 @@
   },
   {
    "type": "conference",
+   "title": "Cosmic Magnetic Fields: Primordial vs. Astrophysical Origins",
+   "host": "",
+   "location": "Stockholm",
+   "country": "Sweden",
+   "region": "Europe",
+   "start": "2027-08-02",
+   "end": "2027-08-20",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and application dates",
+   "eligibility": "Speakers: Manuel Meyer, Axel Brandenburg (Stockholm University, Nordita), Oindrila Ghosh Venue Nordita, Stockholm, Sweden Scope This is a 3-week-long topical program on cosmic magnetic fields, in particular, the origin…",
+   "topics": [
+    "gw",
+    "waveform",
+    "early"
+   ],
+   "format": "in person",
+   "fee": null,
+   "funding": "Travel support There will be limited funding available for travel support.",
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://indico.fysik.su.se/event/9716/",
+   "source": "https://indico.fysik.su.se/event/9716/",
+   "source_name": "Nordita (Indico)",
+   "origin": "auto",
+   "id": "indico.fysik.su.se/event/9716",
+   "funded": true,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "type": "conference",
    "title": "International Congress on Mathematical Physics",
    "host": "",
    "location": "Da Nang",
@@ -2367,6 +2740,38 @@
    "first_seen": "2026-12-11"
   },
   {
+   "type": "conference",
+   "title": "Ten years of GW 170817",
+   "host": "",
+   "location": "Copenhagen",
+   "country": "Denmark",
+   "region": "Europe",
+   "start": "2027-08-15",
+   "end": "2027-08-20",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and application dates",
+   "eligibility": "Speakers: Darach Watson (Niels Bohr Institute, University of Copenhagen) The seventeenth of August 2027 is ten years since GW/GRB170817 and AT2017gfo — the first, and so far only, neutron-star merger observed in both…",
+   "topics": [
+    "gw",
+    "mma",
+    "ns",
+    "collapse"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://indico.nbi.ku.dk/event/2288/",
+   "source": "https://indico.nbi.ku.dk/event/2288/",
+   "source_name": "Niels Bohr Institute (Indico)",
+   "origin": "auto",
+   "id": "indico.nbi.ku.dk/event/2288",
+   "funded": false,
+   "first_seen": "2026-12-11"
+  },
+  {
    "type": "workshop",
    "title": "MITP Scientific Program: \"Bridging the Gap Between Black Holes, Holography and the Swampland\"",
    "host": "",
@@ -2425,6 +2830,35 @@
    "origin": "manual",
    "id": "blackholes.science",
    "students": false,
+   "funded": false,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "type": "conference",
+   "title": "Quantum Gravity in Closed Universes",
+   "host": "",
+   "location": "Stockholm",
+   "country": "Sweden",
+   "region": "Europe",
+   "start": "2027-08-23",
+   "end": "2027-09-03",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and application dates",
+   "eligibility": "Speakers: Saskia Demulder, Evita Verheijden (Stockholm University), Pawel Caputa (Stockholm University), Watse Sybesma (Nordita) Venue Nordita, Stockholm, Sweden Scope Understanding quantum gravity in closed universes…",
+   "topics": [
+    "dark"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://indico.fysik.su.se/event/9719/",
+   "source": "https://indico.fysik.su.se/event/9719/",
+   "source_name": "Nordita (Indico)",
+   "origin": "auto",
+   "id": "indico.fysik.su.se/event/9719",
    "funded": false,
    "first_seen": "2026-12-11"
   },
@@ -2640,6 +3074,42 @@
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "kitp.ucsb.edu/activities/pathintegrals-c27",
+   "funded": false,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "type": "conference",
+   "title": "Strong Gravity at the Frontiers of Observation and Computation",
+   "host": "",
+   "location": "Waterloo",
+   "country": "Canada",
+   "region": "North America",
+   "start": "2027-11-01",
+   "end": "2027-11-05",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and application dates",
+   "eligibility": "The rapidly growing number of gravitational-wave observations within LIGO-Virgo-KAGRA collaboration is enabling increasingly precise probes of the strong-field and nonlinear regime of gravity, while drawing attention…",
+   "topics": [
+    "gw",
+    "tests",
+    "waveform",
+    "modgrav",
+    "bh",
+    "nr",
+    "ns",
+    "collapse"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://events.perimeterinstitute.ca/event/2745/",
+   "source": "https://events.perimeterinstitute.ca/event/2745/",
+   "source_name": "Perimeter Institute (Indico)",
+   "origin": "auto",
+   "id": "events.perimeterinstitute.ca/event/2745",
    "funded": false,
    "first_seen": "2026-12-11"
   },
