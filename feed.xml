@@ -6,7 +6,7 @@
 <atom:link href="https://buggysub23.github.io/gravity-opportunities./feed.xml" rel="self" type="application/rss+xml"/>
 <description>New conferences, workshops, schools, PhD positions and internships in gravitational waves, tests of GR, cosmology, black holes and related topics. Updated daily.</description>
 <language>en</language>
-<lastBuildDate>Fri, 11 Dec 2026 12:59:15 +0000</lastBuildDate>
+<lastBuildDate>Fri, 11 Dec 2026 13:04:59 +0000</lastBuildDate>
 <item>
 <title>Workshop: XIX Black Holes Workshop</title>
 <link>https://indico.lip.pt/event/2241/</link>
@@ -41,6 +41,13 @@
 <guid isPermaLink="false">ggi.infn.it/single-workshop.php?id=574</guid>
 <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
 <description>Workshop · Florence, Italy · 2027-05-10 to 2027-06-18 · Deadline: 2027-01-31 · Format: in person</description>
+</item>
+<item>
+<title>School: Summer School - Control of PDEs: Theoretical and Numerical Aspects</title>
+<link>https://indico.math.cnrs.fr/event/16764/</link>
+<guid isPermaLink="false">indico.math.cnrs.fr/event/16764</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+<description>School · Amphi Schwartz (IMT), France · 2027-06-07 to 2027-06-11 · Deadline: not stated</description>
 </item>
 <item>
 <title>Internship: Summer Research Internships in Gravitational-Wave Astronomy</title>
@@ -400,6 +407,13 @@
 <description>Conference · Santander, Spain · 2027-05-31 to 2027-06-04 · Deadline: not stated</description>
 </item>
 <item>
+<title>Workshop: Cosmology Group Retreat 2027</title>
+<link>https://indico.in2p3.fr/event/40653/</link>
+<guid isPermaLink="false">indico.in2p3.fr/event/40653</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+<description>Workshop · France · 2027-06-14 to 2027-06-16 · Deadline: not stated · Format: in person</description>
+</item>
+<item>
 <title>Conference: Cosmology 100 Years After Lemaître (IAU General Assembly Focus Meeting 6)</title>
 <link>https://www.vaticanobservatory.va/en/iau-2027-fm6</link>
 <guid isPermaLink="false">vaticanobservatory.va/en/iau-2027-fm6</guid>
@@ -412,20 +426,6 @@
 <guid isPermaLink="false">indico.mit.edu/event/2316/overview</guid>
 <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
 <description>Conference · Sousse, Tunisia · 2027-08-01 to 2027-08-06 · Deadline: not stated</description>
-</item>
-<item>
-<title>Conference: COSMO-27 (30th COSMO conference)</title>
-<link>https://indico.cern.ch/event/1720411/overview</link>
-<guid isPermaLink="false">indico.cern.ch/event/1720411/overview</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Conference · Taipei, Taiwan · 2027-07-19 to 2027-07-23 · Deadline: 2027-03-19 · Format: in person · Fee: USD 150; students USD 100 until 19 Mar 2027, then USD 200 / 125</description>
-</item>
-<item>
-<title>Conference: Black Holes III (Black Holes Inside and Out)</title>
-<link>https://www.blackholes.science/index.html</link>
-<guid isPermaLink="false">blackholes.science</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Conference · Rome, Italy · 2027-08-23 to 2027-08-27 · Deadline: not stated · Format: in person</description>
 </item>
 </channel>
 </rss>

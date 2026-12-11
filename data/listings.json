@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-11T12:59:15Z",
- "count": 94,
+ "updated": "2026-12-11T13:04:59Z",
+ "count": 96,
  "sources": [
   {
    "name": "INSPIRE conferences",
@@ -31,6 +31,100 @@
    "url": "https://www.lisamission.org/category/news/conferences/",
    "ok": true,
    "found": 10
+  },
+  {
+   "name": "jobs.ac.uk physics studentships",
+   "url": "https://www.jobs.ac.uk/",
+   "ok": false,
+   "found": 0,
+   "kept_from_before": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "ICTP Trieste (Indico)",
+   "url": "https://indico.ictp.it/category/2l131/",
+   "ok": null,
+   "found": 0,
+   "note": "not read on this run: read only during the hours the site asks robots to visit (20:00 to 08:00 UTC); kept 0 from before"
+  },
+  {
+   "name": "EGO / Virgo / Einstein Telescope (Indico)",
+   "url": "https://indico.ego-gw.it/category/0/",
+   "ok": true,
+   "found": 0
+  },
+  {
+   "name": "Perimeter Institute (Indico)",
+   "url": "https://events.perimeterinstitute.ca/category/0/",
+   "ok": true,
+   "found": 0
+  },
+  {
+   "name": "Nikhef (Indico)",
+   "url": "https://indico.nikhef.nl/category/0/",
+   "ok": false,
+   "found": 0,
+   "kept_from_before": 0,
+   "error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
+  },
+  {
+   "name": "Nordita (Indico)",
+   "url": "https://indico.fysik.su.se/category/0/",
+   "ok": true,
+   "found": 0
+  },
+  {
+   "name": "GSSI L'Aquila (Indico)",
+   "url": "https://indico.gssi.it/category/0/",
+   "ok": true,
+   "found": 0
+  },
+  {
+   "name": "SISSA Trieste (Indico)",
+   "url": "https://indico.sissa.it/category/0/",
+   "ok": false,
+   "found": 0,
+   "kept_from_before": 0,
+   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1081)>"
+  },
+  {
+   "name": "Niels Bohr Institute (Indico)",
+   "url": "https://indico.nbi.ku.dk/category/0/",
+   "ok": true,
+   "found": 0
+  },
+  {
+   "name": "Kavli IPMU (Indico)",
+   "url": "https://indico.ipmu.jp/category/0/",
+   "ok": true,
+   "found": 0
+  },
+  {
+   "name": "IFIC Valencia (Indico)",
+   "url": "https://indico.ific.uv.es/category/0/",
+   "ok": false,
+   "found": 0,
+   "kept_from_before": 0,
+   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+  },
+  {
+   "name": "DESY (Indico)",
+   "url": "https://indico.desy.de/category/0/",
+   "ok": null,
+   "found": 0,
+   "note": "not read on this run: the site's robots.txt does not allow this address; kept 0 from before"
+  },
+  {
+   "name": "IN2P3 France (Indico)",
+   "url": "https://indico.in2p3.fr/category/0/",
+   "ok": true,
+   "found": 2
+  },
+  {
+   "name": "CNRS mathematics (Indico)",
+   "url": "https://indico.math.cnrs.fr/category/0/",
+   "ok": true,
+   "found": 1
   }
  ],
  "items": [
@@ -774,7 +868,8 @@
    "topics": [
     "waveform",
     "gw",
-    "bh"
+    "bh",
+    "nr"
    ],
    "url": "https://web.uri.edu/gravity/phd-openings/",
    "format": null,
@@ -834,7 +929,8 @@
    "topics": [
     "waveform",
     "bh",
-    "gw"
+    "gw",
+    "nr"
    ],
    "url": "https://icerm.brown.edu/program/topical_workshop/tw-27-ses2",
    "format": "in person",
@@ -924,7 +1020,8 @@
    "deadline_note": "1 March each year",
    "eligibility": "Undergraduates who have not finished their degree; support on request.",
    "topics": [
-    "gw"
+    "gw",
+    "ns"
    ],
    "url": "https://www.aei.mpg.de/43630/student-internships-in-gravitational-wave-searches-and-observations",
    "format": "in person",
@@ -1196,7 +1293,8 @@
    "topics": [
     "gw",
     "waveform",
-    "dark"
+    "dark",
+    "mma"
    ],
    "format": null,
    "fee": null,
@@ -1641,7 +1739,8 @@
     "gw",
     "early",
     "bh",
-    "dark"
+    "dark",
+    "mma"
    ],
    "format": null,
    "fee": null,
@@ -1904,6 +2003,36 @@
   },
   {
    "type": "school",
+   "title": "Summer School - Control of PDEs: Theoretical and Numerical Aspects",
+   "host": "",
+   "location": "Amphi Schwartz (IMT)",
+   "country": "France",
+   "region": "Europe",
+   "start": "2027-06-07",
+   "end": "2027-06-11",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and application dates",
+   "eligibility": "Speakers: Judith Vancostenoble (Univsersité paul sabatier Toulouse 3), Paul Alphonse (IMT - Université de Toulouse) Presentation This school, which is part of a CIMI semester on Control Theory, is dedicated to the…",
+   "topics": [
+    "gw",
+    "waveform"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": true,
+   "url": "https://indico.math.cnrs.fr/event/16764/",
+   "source": "https://indico.math.cnrs.fr/event/16764/",
+   "source_name": "CNRS mathematics (Indico)",
+   "origin": "auto",
+   "id": "indico.math.cnrs.fr/event/16764",
+   "funded": false,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "type": "school",
    "title": "2027 Michigan Cosmology Summer School",
    "host": "",
    "location": "Ann Arbor",
@@ -1928,6 +2057,35 @@
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "huterer.github.io/cosmology-school-2027",
+   "funded": false,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "type": "workshop",
+   "title": "Cosmology Group Retreat 2027",
+   "host": "",
+   "location": "",
+   "country": "France",
+   "region": "Europe",
+   "start": "2027-06-14",
+   "end": "2027-06-16",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and application dates",
+   "eligibility": "The 2027 Cosmology Group Retreat will take place on June 14-16, 2027, at the Station d’Écologie Forestière de Fontainebleau. The retreat will be an opportunity to step away from our usual schedule and spend a few days…",
+   "topics": [
+    "general"
+   ],
+   "format": "in person",
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://indico.in2p3.fr/event/40653/",
+   "source": "https://indico.in2p3.fr/event/40653/",
+   "source_name": "IN2P3 France (Indico)",
+   "origin": "auto",
+   "id": "indico.in2p3.fr/event/40653",
    "funded": false,
    "first_seen": "2026-12-11"
   },
@@ -2072,6 +2230,8 @@
     "modgrav",
     "bh",
     "dark",
+    "mma",
+    "ns",
     "collapse"
    ],
    "format": null,
@@ -2163,7 +2323,10 @@
     "waveform",
     "early",
     "bh",
-    "dark"
+    "dark",
+    "pta",
+    "mma",
+    "ns"
    ],
    "format": null,
    "fee": null,
@@ -2373,7 +2536,7 @@
    "deadline_note": "Check the event page for registration and abstract dates",
    "eligibility": "The key objective of this workshop is to discuss and develop a research agenda on interconnecting software tools for real-time multi-messenger astronomy. This international workshop provides a forum…",
    "topics": [
-    "gw"
+    "mma"
    ],
    "format": null,
    "fee": null,
@@ -2407,7 +2570,10 @@
     "early",
     "modgrav",
     "bh",
-    "dark"
+    "dark",
+    "nr",
+    "mma",
+    "ns"
    ],
    "format": null,
    "fee": null,
@@ -2500,7 +2666,8 @@
     "gw",
     "tests",
     "waveform",
-    "bh"
+    "bh",
+    "nr"
    ],
    "format": "online",
    "fee": null,
@@ -2532,7 +2699,8 @@
     "gw",
     "tests",
     "waveform",
-    "bh"
+    "bh",
+    "nr"
    ],
    "format": "online",
    "fee": null,
@@ -2773,8 +2941,8 @@
    "deadline_note": "No deadline found in the announcement; check the page",
    "eligibility": "The Max Planck Institute for Gravitational Physics (Albert Einstein Institute, AEI) in Potsdam invites applications for several fully funded PhD positions in the International Max Planck Research School (IMPRS)…",
    "topics": [
-    "gw",
-    "bh"
+    "mma",
+    "ns"
    ],
    "format": null,
    "fee": null,
