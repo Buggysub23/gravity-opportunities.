@@ -6,20 +6,13 @@
 <atom:link href="https://buggysub23.github.io/gravity-opportunities./feed.xml" rel="self" type="application/rss+xml"/>
 <description>New conferences, workshops, schools, PhD positions and internships in gravitational waves, tests of GR, cosmology, black holes and related topics. Updated daily.</description>
 <language>en</language>
-<lastBuildDate>Fri, 11 Dec 2026 12:46:11 +0000</lastBuildDate>
+<lastBuildDate>Fri, 11 Dec 2026 12:48:00 +0000</lastBuildDate>
 <item>
 <title>Conference: mm Universe 2027</title>
 <link>https://lpsc-indico.in2p3.fr/event/4364/</link>
 <guid isPermaLink="false">lpsc-indico.in2p3.fr/event/4364</guid>
 <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
 <description>Conference · Grenoble, France · 2027-06-07 to 2027-06-11 · Deadline: not stated</description>
-</item>
-<item>
-<title>Conference: XXXIII International Symposium on Lepton Photon Interactions at High Energies</title>
-<link>https://indico.cern.ch/event/1756235</link>
-<guid isPermaLink="false">indico.cern.ch/event/1756235</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Conference · Shanghai, China · 2027-08-29 to 2027-09-03 · Deadline: not stated</description>
 </item>
 <item>
 <title>Conference: XXVII DAE-BRNS HIGH ENERGY PHYSICS SYMPOSIUM 2026</title>
@@ -57,13 +50,6 @@
 <description>School · Copenhagen, Denmark · 2027-06-21 to 2027-06-25 · Deadline: 2027-02-01 · Format: in person</description>
 </item>
 <item>
-<title>Conference: The 60th Fermilab Users and Affiliates Meeting</title>
-<link>https://inspirehep.net/conferences/3196705</link>
-<guid isPermaLink="false">inspirehep.net/conferences/3196705</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Conference · Batavia, United States · 2027-06-21 to 2027-06-25 · Deadline: not stated</description>
-</item>
-<item>
 <title>Conference: Testing Gravity 2027 (6th edition)</title>
 <link>https://www.sfu.ca/physics/cosmology/TestingGravity2027/</link>
 <guid isPermaLink="false">sfu.ca/physics/cosmology/TestingGravity2027</guid>
@@ -76,6 +62,13 @@
 <guid isPermaLink="false">inspirehep.net/conferences/3201330</guid>
 <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
 <description>Conference · Madison, United States · 2027-07-12 to 2027-07-16 · Deadline: not stated</description>
+</item>
+<item>
+<title>Conference: Synergies in non-equilibrium QFT: from heavy ions to the cosmos</title>
+<link>https://indico.cern.ch/event/1728745/</link>
+<guid isPermaLink="false">indico.cern.ch/event/1728745</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+<description>Conference · Lausanne, Switzerland · 2027-06-28 to 2027-07-16 · Deadline: not stated</description>
 </item>
 <item>
 <title>Workshop: Synergies for Black-Hole Binaries: from perturbative techniques to strong-field gravity</title>
@@ -99,20 +92,6 @@
 <description>Internship · Hannover, Germany · Dates not stated · Deadline: 2027-03-01 · Format: in person</description>
 </item>
 <item>
-<title>Conference: Spåtind 2027 - Nordic Conference on Particle Physics</title>
-<link>https://indico.cern.ch/event/1640820/</link>
-<guid isPermaLink="false">indico.cern.ch/event/1640820</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Conference · Skeikampen, Norway · 2027-01-02 to 2027-01-07 · Deadline: not stated</description>
-</item>
-<item>
-<title>School: Spring School on Superstring Theory and Related Topics</title>
-<link>https://indico.ictp.it/event/11419</link>
-<guid isPermaLink="false">indico.ictp.it/event/11419</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>School · Trieste, Italy · 2027-04-05 to 2027-04-09 · Deadline: not stated</description>
-</item>
-<item>
 <title>School: Simulating Extreme Spacetimes with SpEC and SpECTRE II (summer school)</title>
 <link>https://icerm.brown.edu/program/topical_workshop/tw-27-ses2</link>
 <guid isPermaLink="false">icerm.brown.edu/program/topical_workshop/tw-27-ses2</guid>
@@ -125,13 +104,6 @@
 <guid isPermaLink="false">saasfee2027.ch</guid>
 <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
 <description>Workshop · Saas Fee, Switzerland · 2027-01-24 to 2027-01-29 · Deadline: not stated</description>
-</item>
-<item>
-<title>Workshop: SM&amp;FT 2026 – The XX Workshop on Statistical Mechanics and Nonperturbative Field Theory</title>
-<link>https://agenda.infn.it/event/49926</link>
-<guid isPermaLink="false">agenda.infn.it/event/49926</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Workshop · Bari, Italy · 2026-12-16 to 2026-12-18 · Deadline: not stated</description>
 </item>
 <item>
 <title>Conference: SIDM Donostia 2027: Dark Matter Dynamics Across Cosmic Epochs</title>
@@ -188,13 +160,6 @@
 <guid isPermaLink="false">mff.cuni.cz/en/physicsphd/f1/program-overview</guid>
 <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
 <description>PhD position · Prague, Czechia · 2027-09-01 · Deadline: 2027-01-15</description>
-</item>
-<item>
-<title>PhD position: PhD positions in theory and observations</title>
-<link>https://hyperspace.uni-frankfurt.de/2026/12/11/phd-positions-in-theory-and-observations-prague-czechia/</link>
-<guid isPermaLink="false">hyperspace.uni-frankfurt.de/2026/12/11/phd-positions-in-theory-and-observations-prague-czechia</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>PhD position · Prague, Czechia · Dates not stated · Deadline: 2027-01-15</description>
 </item>
 <item>
 <title>PhD position: PhD positions in gravitational physics (GRIT group)</title>
@@ -316,13 +281,6 @@
 <description>Conference · Mainz, Germany · 2027-01-18 to 2027-01-22 · Deadline: not stated</description>
 </item>
 <item>
-<title>Internship: Master's in Mathematical Physics</title>
-<link>https://spectrum.troy.edu/crc/Masters%20In%20Math_Phys.html</link>
-<guid isPermaLink="false">spectrum.troy.edu/crc/Masters%20In%20Math_Phys.html</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Internship · Troy U. · Dates not stated · Deadline: 2027-01-01</description>
-</item>
-<item>
 <title>Workshop: MITP Topical Workshop: "The Emerging Nanohertz Gravitational-Wave Sky: From Massive Black Holes to New Physics"</title>
 <link>https://indico.mitp.uni-mainz.de/event/491/</link>
 <guid isPermaLink="false">indico.mitp.uni-mainz.de/event/491</guid>
@@ -421,11 +379,53 @@
 <description>Workshop · Tokyo, Japan · 2026-12-14 to 2026-12-15 · Deadline: not stated · Fee: Free, according to the announcement</description>
 </item>
 <item>
-<title>School: International School on Synergies in non-equilibrium QFT: from heavy ions to the cosmos</title>
-<link>https://indico.cern.ch/event/1728745/</link>
-<guid isPermaLink="false">indico.cern.ch/event/1728745</guid>
+<title>Internship: ICTS S. N. Bhatt Memorial Excellence Fellowship 2027 (summer research)</title>
+<link>https://www.icts.res.in/opportunities/snbhatt2027</link>
+<guid isPermaLink="false">icts.res.in/opportunities/snbhatt2027</guid>
 <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>School · Lausanne, Switzerland · 2027-06-20 to 2027-06-25 · Deadline: not stated</description>
+<description>Internship · Bengaluru, India · Dates not stated · Deadline: 2026-12-15 · Format: in person</description>
+</item>
+<item>
+<title>Conference: Himal2027: International Conference on Particle Physics and Cosmology</title>
+<link>https://indico.cern.ch/event/1752966/</link>
+<guid isPermaLink="false">indico.cern.ch/event/1752966</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+<description>Conference · Kathmandu, Nepal · 2027-05-09 to 2027-05-15 · Deadline: not stated</description>
+</item>
+<item>
+<title>PhD position: High energy physics Ph.D. and/or M.Sc. positions</title>
+<link>https://inspirehep.net/jobs/2765629</link>
+<guid isPermaLink="false">inspirehep.net/jobs/2765629</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+<description>PhD position · Ariel U. Ctr., Samaria · Dates not stated · Deadline: 2027-01-01</description>
+</item>
+<item>
+<title>Conference: Gravity 2027: RESCEU Symposium on Quantum Aspects of Gravity</title>
+<link>https://www.resceu.s.u-tokyo.ac.jp/symposium/gravity2027/index.html</link>
+<guid isPermaLink="false">resceu.s.u-tokyo.ac.jp/symposium/gravity2027</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+<description>Conference · Hongo Campus, Tokyo, Japan · 2027-02-15 to 2027-02-19 · Deadline: 2026-12-31 · Format: in person · Fee: Amount not stated; payment due 15 Jan 2027</description>
+</item>
+<item>
+<title>School: Gravitational Waves at the Fin del Mundo (4th GW School + conference)</title>
+<link>https://indico.global/event/17396/</link>
+<guid isPermaLink="false">indico.global/event/17396</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+<description>School · La Serena, Chile · 2027-01-11 to 2027-01-22 · Deadline: not stated · Format: in person</description>
+</item>
+<item>
+<title>Conference: GW170817: The Merger Heard and Seen Around the World, 10 Years Later</title>
+<link>https://www.int.washington.edu/programs-and-workshops/int-28</link>
+<guid isPermaLink="false">int.washington.edu/programs-and-workshops/int-28</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+<description>Conference · Seattle, WA, USA · 2027-08-16 to 2027-08-20 · Deadline: 2027-02-28</description>
+</item>
+<item>
+<title>School: GGI PhD School on Theoretical Aspects of Astroparticle Physics, Cosmology and Gravitation 2027</title>
+<link>https://agenda.infn.it/event/54324</link>
+<guid isPermaLink="false">agenda.infn.it/event/54324</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+<description>School · Florence, Italy · 2027-03-01 to 2027-03-12 · Deadline: not stated</description>
 </item>
 </channel>
 </rss>
