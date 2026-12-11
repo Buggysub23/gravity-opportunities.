@@ -19,6 +19,7 @@ FEEDS = {
     "lisamission.org/category/news/conferences/feed": "lisa_conf.xml",
     "jobs.ac.uk/feeds/subject-areas/physics-and-astronomy": "jobsac.xml",
     "indico.ictp.it/category/2l131/events.ics": "ictp.ics",
+    "hyperspace.uni-frankfurt.de/2026/11/20/": "hyperspace_post.html",
 }
 
 
@@ -104,6 +105,14 @@ class Sources(unittest.TestCase):
         self.assertEqual(prague["region"], "Europe")
         self.assertEqual(prague["url"], "https://www.mff.cuni.cz/en/physicsphd/f1/program-overview")
         self.assertEqual(items[1]["deadline"], "2027-01-04")
+
+    def test_hyperspace_deadline_from_post_page(self):
+        # The feed leaves the deadline out; it is read from the announcement's own page.
+        items = U.src_hyperspace_phd(TODAY)
+        aei = [i for i in items if i["location"] == "Potsdam"][0]
+        self.assertEqual(aei["deadline"], "2027-01-04")
+        self.assertEqual(aei["url"], "https://www.example.org/phd-call")
+        self.assertEqual(U.deadline_from_post("<p><b>Deadline:</b> 2027-02-15</p>"), dt.date(2027, 2, 15))
 
     def test_hyperspace_conf(self):
         items = U.src_hyperspace_conferences(TODAY)

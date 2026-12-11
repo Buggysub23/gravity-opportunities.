@@ -507,7 +507,7 @@ def parse_rss(raw: bytes):
 
 
 SKIP_LINK = re.compile(r"twitter\.com|x\.com/|facebook|linkedin|hyperspace\.uni-frankfurt|lisamission\.org|wp-login|mailto:|share", re.I)
-GOOD_ANCHOR = re.compile(r"website|web ?page|more info|details|apply|application|registration|register|here|homepage|indico|announcement", re.I)
+GOOD_ANCHOR = re.compile(r"website|web ?page|more info|details|apply|application|registration|register|here|homepage|indico|announcement|external", re.I)
 
 
 def official_link(body_html: str) -> str | None:
@@ -555,6 +555,34 @@ def pub_date(s: str):
         return None
 
 
+POST_DEADLINE = re.compile(r"Deadline:\s*(?:</[^>]+>\s*)?(\d{4}-\d{2}-\d{2})", re.I)
+POST_PAGE_LIMIT = 40
+_post_pages = {"fetched": 0}
+
+
+def post_page(link: str) -> str:
+    """The announcement's own page on the board, for details the feed leaves out.
+    Read at most POST_PAGE_LIMIT pages a run, only where robots.txt allows it."""
+    if not link.startswith("https://hyperspace.uni-frankfurt.de/") or _post_pages["fetched"] >= POST_PAGE_LIMIT:
+        return ""
+    _post_pages["fetched"] += 1
+    try:
+        return polite_get(link).decode("utf-8", "replace")
+    except (Skipped, OSError, ValueError):
+        return ""
+
+
+def deadline_from_post(page: str):
+    m = POST_DEADLINE.search(page or "")
+    if m:
+        try:
+            return dt.date.fromisoformat(m.group(1))
+        except ValueError:
+            pass
+    body = re.search(r"<article.*?</article>", page or "", flags=re.S | re.I)
+    return find_deadline(strip_html(body.group(0))) if body else None
+
+
 def rss_items(feed_url: str, kind_default: str):
     out = []
     for it in parse_rss(get(feed_url)):
@@ -563,6 +591,14 @@ def rss_items(feed_url: str, kind_default: str):
         name, city = tidy_title(name, city)
         start, end = find_range(it["title"] + " . " + text)
         deadline = find_deadline(text)
+        if not deadline or not official_link(it["html"]):
+            page = post_page(it["link"])
+            if page:
+                deadline = deadline or deadline_from_post(page)
+                if not official_link(it["html"]):
+                    body = re.search(r"<article.*?</article>", page, flags=re.S | re.I)
+                    if body:
+                        it["html"] += body.group(0)
         if kind_default == "phd":
             kind = "phd"
         elif re.search(r"\bschool\b", name, re.I):
