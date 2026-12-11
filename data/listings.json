@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-11T12:48:00Z",
- "count": 108,
+ "updated": "2026-12-11T12:59:15Z",
+ "count": 94,
  "sources": [
   {
    "name": "INSPIRE conferences",
    "url": "https://inspirehep.net/conferences",
    "ok": true,
-   "found": 54
+   "found": 44
   },
   {
    "name": "INSPIRE jobs (PhD, master's, undergraduate)",
    "url": "https://inspirehep.net/jobs",
    "ok": true,
-   "found": 17
+   "found": 13
   },
   {
    "name": "Hyperspace conferences (GR community board)",
@@ -51,7 +51,7 @@
    ],
    "format": null,
    "fee": null,
-   "funding": null,
+   "funding": "The salary will be based on the German public-sector salary scale TV-L E13, at the 2/3 level.",
    "masters": null,
    "international": null,
    "url": "https://www.hep.physik.uni-siegen.de/",
@@ -59,6 +59,8 @@
    "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
    "origin": "auto",
    "id": "hep.physik.uni-siegen.de",
+   "students": false,
+   "funded": true,
    "first_seen": "2026-12-11"
   },
   {
@@ -88,6 +90,8 @@
    "source": null,
    "origin": "manual",
    "id": "icts.res.in/opportunities/snbhatt2027",
+   "students": false,
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -111,7 +115,7 @@
    ],
    "format": null,
    "fee": null,
-   "funding": null,
+   "funding": "PhD students at the University of Copenhagen receive a competitive salary (including pension) and funds for travel and computing.",
    "masters": null,
    "international": null,
    "url": "https://academicjobsonline.org/ajo/jobs/32852",
@@ -119,6 +123,8 @@
    "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
    "origin": "auto",
    "id": "academicjobsonline.org/ajo/jobs/32852",
+   "students": false,
+   "funded": true,
    "first_seen": "2026-12-11"
   },
   {
@@ -141,7 +147,7 @@
    ],
    "format": null,
    "fee": null,
-   "funding": "ilities, active international collaborations, and dedicated support for participation in conferences and workshops",
+   "funding": "The selected candidate will benefit from access to state-of-the-art high-performance computing facilities, active international collaborations, and dedicated…",
    "masters": null,
    "international": null,
    "url": "https://academicjobsonline.org/ajo/jobs/33140",
@@ -149,6 +155,8 @@
    "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
    "origin": "auto",
    "id": "academicjobsonline.org/ajo/jobs/33140",
+   "students": false,
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -176,6 +184,8 @@
    "source": null,
    "origin": "manual",
    "id": "resceu.s.u-tokyo.ac.jp/symposium/gravity2027",
+   "students": false,
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -196,7 +206,7 @@
    ],
    "format": null,
    "fee": null,
-   "funding": "ramme between the University of Turin (UniTO) and the China Scholarship Council (CSC)",
+   "funding": "Expressions of interest are invited from prospective PhD students interested in pursuing research in dark matter phenomenology and astroparticle physics in…",
    "masters": null,
    "international": null,
    "url": "https://inspirehep.net/jobs/3204632",
@@ -204,6 +214,8 @@
    "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
    "origin": "auto",
    "id": "inspirehep.net/jobs/3204632",
+   "students": false,
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -224,7 +236,7 @@
    ],
    "format": null,
    "fee": null,
-   "funding": "Applications are invited for a fully funded four-year PhD studentship at the University of Sheffield, supervised by Dr Yu-Dai Tsai",
+   "funding": "Applications are invited for a fully funded four-year PhD studentship at the University of Sheffield, supervised by Dr Yu-Dai Tsai.",
    "masters": null,
    "international": "yes",
    "url": "https://inspirehep.net/jobs/3226834",
@@ -232,60 +244,8 @@
    "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
    "origin": "auto",
    "id": "inspirehep.net/jobs/3226834",
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "phd",
-   "title": "High energy physics Ph.D. and/or M.Sc. positions",
-   "host": "Ariel U. Ctr., Samaria",
-   "location": "Ariel U. Ctr., Samaria",
-   "country": "",
-   "region": "Asia",
-   "start": null,
-   "end": null,
-   "deadline": "2027-01-01",
-   "deadline_note": "Application deadline listed on INSPIRE",
-   "eligibility": "The Physics Department of Ariel University, Israel, invites applications for Ph.D. and and/or M.Sc . positions. The starting date is in 2026 year fall and this negotiable. The subjects of research are high energy QCD…",
-   "topics": [
-    "general"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": "yes",
-   "international": null,
-   "url": "https://inspirehep.net/jobs/2765629",
-   "source": "https://inspirehep.net/jobs/2765629",
-   "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
-   "origin": "auto",
-   "id": "inspirehep.net/jobs/2765629",
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "phd",
-   "title": "PhD positions in Theoretical and Mathematical Physics",
-   "host": "Durham U. (main)",
-   "location": "Durham U. (main)",
-   "country": "",
-   "region": "Europe",
-   "start": null,
-   "end": null,
-   "deadline": "2027-01-01",
-   "deadline_note": "Application deadline listed on INSPIRE",
-   "eligibility": "The Mathematical & Theoretical Physics (MTP) group at Durham University is inviting applications for PhD positions. The MTP group is a large and diverse group with interests across formal theory, including generalised…",
-   "topics": [
-    "waveform"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "url": "https://www.durham.ac.uk/departments/academic/mathematical-sciences/postgraduate-study/postgraduate-research-degrees/#d.en.3365523",
-   "source": "https://inspirehep.net/jobs/3219824",
-   "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
-   "origin": "auto",
-   "id": "durham.ac.uk/departments/academic/mathematical-sciences/postgraduate-study/postgraduate-research-degrees",
+   "students": false,
+   "funded": true,
    "first_seen": "2026-12-11"
   },
   {
@@ -315,6 +275,8 @@
    "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
    "origin": "auto",
    "id": "jobs.ac.uk/job/DTW162/phd-studentship-understanding-the-largest-structures-in-the-universe",
+   "students": false,
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -342,6 +304,8 @@
    "source": null,
    "origin": "manual",
    "id": "hyperspace.uni-frankfurt.de/2026/11/13/phd-position-in-particle-and-gravitational-physics-southampton-uk",
+   "students": false,
+   "funded": true,
    "first_seen": "2026-12-11"
   },
   {
@@ -369,6 +333,8 @@
    "source": null,
    "origin": "manual",
    "id": "gw.iucaa.in/ligo-surf-program",
+   "students": false,
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -397,6 +363,8 @@
    "source": null,
    "origin": "manual",
    "id": "hyperspace.uni-frankfurt.de/2026/11/19/phd-positions-in-gravitational-physics-lisbon-portugal",
+   "students": false,
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -424,6 +392,8 @@
    "source": null,
    "origin": "manual",
    "id": "vaticanobservatory.va/en/iau-2027-fm6",
+   "students": false,
+   "funded": true,
    "first_seen": "2026-12-11"
   },
   {
@@ -452,6 +422,8 @@
    "international": "yes",
    "origin": "manual",
    "id": "mff.cuni.cz/en/physicsphd/f1/program-overview",
+   "students": false,
+   "funded": true,
    "first_seen": "2026-12-11"
   },
   {
@@ -474,7 +446,7 @@
    ],
    "format": null,
    "fee": null,
-   "funding": "Financial support can be provided to suitable candidates; the funding package and starting date will be discussed ind",
+   "funding": "Financial support can be provided to suitable candidates; the funding package and starting date will be discussed individually.",
    "masters": null,
    "international": "yes",
    "url": "https://taladi.github.io/research/",
@@ -482,6 +454,8 @@
    "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
    "origin": "auto",
    "id": "taladi.github.io/research",
+   "students": false,
+   "funded": true,
    "first_seen": "2026-12-11"
   },
   {
@@ -503,7 +477,7 @@
    ],
    "format": null,
    "fee": null,
-   "funding": null,
+   "funding": "The gross salary ranges from CHF 51'000 to CHF 59'000 per annum.",
    "masters": null,
    "international": null,
    "url": "https://inspirehep.net/jobs/3237211",
@@ -511,6 +485,8 @@
    "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
    "origin": "auto",
    "id": "inspirehep.net/jobs/3237211",
+   "students": false,
+   "funded": true,
    "first_seen": "2026-12-11"
   },
   {
@@ -538,6 +514,8 @@
    "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
    "origin": "auto",
    "id": "aei.mpg.de/1527212/phd-positions-in-scattering-amplitudes-and-quantum-gravity?c=26171",
+   "students": false,
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -566,6 +544,8 @@
    "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
    "origin": "auto",
    "id": "academicjobsonline.org/ajo/jobs/33211",
+   "students": false,
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -595,6 +575,8 @@
    "source": null,
    "origin": "manual",
    "id": "sfu.ca/physics/cosmology/TestingGravity2027",
+   "students": true,
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -615,7 +597,7 @@
    ],
    "format": null,
    "fee": null,
-   "funding": "starting in September 2027 under the joint Queen Mary–China Scholarship Council (CSC) scheme",
+   "funding": "The Centre for Theoretical Physics and Astronomy at Queen Mary University of London invites applications for a PhD studentship starting in September 2027…",
    "masters": null,
    "international": null,
    "url": "https://www.qmul.ac.uk/spcs/phdresearch/china-scholarship-council-project/",
@@ -623,6 +605,8 @@
    "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
    "origin": "auto",
    "id": "qmul.ac.uk/spcs/phdresearch/china-scholarship-council-project",
+   "students": false,
+   "funded": true,
    "first_seen": "2026-12-11"
   },
   {
@@ -652,6 +636,8 @@
    "source": null,
    "origin": "manual",
    "id": "qmul.ac.uk/spcs/astro/teaching/phd-programme/available-projects/gravitational-wave-cosmology",
+   "students": false,
+   "funded": true,
    "first_seen": "2026-12-11"
   },
   {
@@ -679,6 +665,8 @@
    "source": null,
    "origin": "manual",
    "id": "indico.cern.ch/event/1747734",
+   "students": true,
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -707,6 +695,8 @@
    "source": null,
    "origin": "manual",
    "id": "ibericos2027.tecnico.ulisboa.pt",
+   "students": false,
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -735,61 +725,8 @@
    "source": null,
    "origin": "manual",
    "id": "ggi.infn.it/single-workshop.php?id=574",
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "phd",
-   "title": "KSETA Europe: PhD positions in theoretical and experimental (astro-)particle physics and enabling technologies",
-   "host": "KIT, Karlsruhe",
-   "location": "KIT, Karlsruhe",
-   "country": "",
-   "region": "Europe",
-   "start": null,
-   "end": null,
-   "deadline": "2027-01-31",
-   "deadline_note": "Application deadline listed on INSPIRE",
-   "eligibility": "The „Karlsruhe School of Elementary Particle and Astroparticle Physics: Science and Technology (KSETA)” is the Doctoral School of the KIT Center Elementary Particle and Astroparticle Physics (KCETA) at KIT (Germany).…",
-   "topics": [
-    "dark"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "url": "https://www.kseta.kit.edu",
-   "source": "https://inspirehep.net/jobs/3235787",
-   "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
-   "origin": "auto",
-   "id": "kseta.kit.edu",
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "phd",
-   "title": "PhD positions in Theoretical Particle Physics",
-   "host": "U. Sussex (main)",
-   "location": "U. Sussex (main)",
-   "country": "",
-   "region": "Europe",
-   "start": null,
-   "end": null,
-   "deadline": "2027-01-31",
-   "deadline_note": "Application deadline listed on INSPIRE",
-   "eligibility": "We invite applications for PhD positions in Theoretical Particle Physics at the University of Sussex, starting in September 2027. The Theoretical Particle Physics (TPP) group consists of Andrea Banfi, Xavier Calmet,…",
-   "topics": [
-    "gw",
-    "dark"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": "- Additional financial support is provided to cover short-term and long-term travel",
-   "masters": null,
-   "international": null,
-   "url": "https://inspirehep.net/jobs/3237208",
-   "source": "https://inspirehep.net/jobs/3237208",
-   "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
-   "origin": "auto",
-   "id": "inspirehep.net/jobs/3237208",
+   "students": false,
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -818,6 +755,8 @@
    "source": null,
    "origin": "manual",
    "id": "the-center-of-gravity.com/features/the-school-on-gravity-from-commotion-to-locomotion-2027/registration",
+   "students": false,
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -846,6 +785,8 @@
    "source": null,
    "origin": "manual",
    "id": "web.uri.edu/gravity/phd-openings",
+   "students": false,
+   "funded": true,
    "first_seen": "2026-12-11"
   },
   {
@@ -874,6 +815,8 @@
    "source": null,
    "origin": "manual",
    "id": "cardiff.ac.uk/physics-astronomy/research/research-opportunities/summer-research-internships-in-gravitational-wave-astronomy",
+   "students": false,
+   "funded": true,
    "first_seen": "2026-12-11"
   },
   {
@@ -903,6 +846,8 @@
    "source": null,
    "origin": "manual",
    "id": "icerm.brown.edu/program/topical_workshop/tw-27-ses2",
+   "students": true,
+   "funded": true,
    "first_seen": "2026-12-11"
   },
   {
@@ -931,6 +876,8 @@
    "source": null,
    "origin": "manual",
    "id": "int.washington.edu/programs-and-workshops/int-28",
+   "students": false,
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -952,7 +899,7 @@
    ],
    "format": null,
    "fee": null,
-   "funding": null,
+   "funding": "The gross monthly salary will amount to 3570,50 PLN (~3168 PLN net) for the first two years and then, after a positive mid-term evaluation, to 5500,50 PLN…",
    "masters": null,
    "international": null,
    "url": "https://inspirehep.net/jobs/3234297",
@@ -960,6 +907,8 @@
    "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
    "origin": "auto",
    "id": "inspirehep.net/jobs/3234297",
+   "students": false,
+   "funded": true,
    "first_seen": "2026-12-11"
   },
   {
@@ -987,6 +936,8 @@
    "source": null,
    "origin": "manual",
    "id": "aei.mpg.de/43630/student-internships-in-gravitational-wave-searches-and-observations",
+   "students": false,
+   "funded": true,
    "first_seen": "2026-12-11"
   },
   {
@@ -1015,6 +966,8 @@
    "source": null,
    "origin": "manual",
    "id": "indico.cern.ch/event/1720411/overview",
+   "students": true,
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -1038,11 +991,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://the-center-of-gravity.com/join-us/",
    "source": "https://hyperspace.uni-frankfurt.de/2026/09/28/the-center-of-gravity-exchange-of-researchers-working-on-gravitational-physics-2/",
    "source_name": "Hyperspace PhD positions",
    "origin": "auto",
    "id": "the-center-of-gravity.com/join-us",
+   "funded": false,
    "first_seen": "2026-09-28"
   },
   {
@@ -1066,11 +1021,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://www.emu.edu.tr/en/prospective-students/online-application/752]",
    "source": "https://hyperspace.uni-frankfurt.de/2026/02/21/call-for-applications-bs-ms-and-phd-physics-programs-eastern-mediterranean-university-emu-cyprus-europe/",
    "source_name": "Hyperspace PhD positions",
    "origin": "auto",
    "id": "emu.edu.tr/en/prospective-students/online-application/752]",
+   "funded": false,
    "first_seen": "2026-02-21"
   },
   {
@@ -1092,14 +1049,16 @@
    ],
    "format": null,
    "fee": null,
-   "funding": "and Aswan University, highlighting the strong institutional support for high-energy physics research in Egypt",
+   "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://indico.cern.ch/event/1609263/",
    "source": "https://inspirehep.net/conferences/3092451",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "indico.cern.ch/event/1609263",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -1125,11 +1084,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://indico.global/event/16194/",
    "source": "https://inspirehep.net/conferences/3161053",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "indico.global/event/16194",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -1152,11 +1113,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://www.oist.jp/conference/gravity-quantum-oist-2026",
    "source": "https://inspirehep.net/conferences/3200679",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "oist.jp/conference/gravity-quantum-oist-2026",
+   "funded": true,
    "first_seen": "2026-12-11"
   },
   {
@@ -1179,39 +1142,14 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://hyperspace.uni-frankfurt.de/2026/09/26/madrid-winter-workshop-on-gravitational-physics-madrid-spain/",
    "source": "https://hyperspace.uni-frankfurt.de/2026/09/26/madrid-winter-workshop-on-gravitational-physics-madrid-spain/",
    "source_name": "Hyperspace conferences (GR community board)",
    "origin": "auto",
    "id": "hyperspace.uni-frankfurt.de/2026/09/26/madrid-winter-workshop-on-gravitational-physics-madrid-spain",
+   "funded": true,
    "first_seen": "2026-09-26"
-  },
-  {
-   "type": "conference",
-   "title": "XXVII DAE-BRNS HIGH ENERGY PHYSICS SYMPOSIUM 2026",
-   "host": "",
-   "location": "Hyderabad",
-   "country": "India",
-   "region": "Asia",
-   "start": "2026-12-16",
-   "end": "2026-12-20",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and abstract dates",
-   "eligibility": "The DAE-BRNS High Energy Physics (DAE-BRNS-HEP) Symposium is an event held biennially in India. This year the symposium will be jointly organised by University of Hyderabad and IIT Hyderabad. The…",
-   "topics": [
-    "waveform"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "url": "https://inspirehep.net/conferences/3197159",
-   "source": "https://inspirehep.net/conferences/3197159",
-   "source_name": "INSPIRE conferences",
-   "origin": "auto",
-   "id": "inspirehep.net/conferences/3197159",
-   "first_seen": "2026-12-11"
   },
   {
    "type": "workshop",
@@ -1234,11 +1172,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://indico.lip.pt/event/2241/",
    "source": "https://inspirehep.net/conferences/3204312",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "indico.lip.pt/event/2241",
+   "funded": true,
    "first_seen": "2026-12-11"
   },
   {
@@ -1263,11 +1203,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://vietnam.in2p3.fr/2027/tmex/",
    "source": "https://inspirehep.net/conferences/3199757",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "vietnam.in2p3.fr/2027/tmex",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -1290,11 +1232,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://aas.org/meetings/aas249",
    "source": "https://www.lisamission.org/249th-meeting-of-the-american-astronomical-society-january-10-14-2027-salt-lake-city/",
    "source_name": "LISA Consortium conference news",
    "origin": "auto",
    "id": "aas.org/meetings/aas249",
+   "funded": false,
    "first_seen": "2026-11-24"
   },
   {
@@ -1322,6 +1266,8 @@
    "source": null,
    "origin": "manual",
    "id": "indico.global/event/17396",
+   "students": false,
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -1346,11 +1292,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://aspen27-primordial-galaxies.netlify.app",
    "source": "https://inspirehep.net/conferences/3196144",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "aspen27-primordial-galaxies.netlify.app",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -1374,11 +1322,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://indico.mitp.uni-mainz.de/event/472/",
    "source": "https://inspirehep.net/conferences/3182455",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "indico.mitp.uni-mainz.de/event/472",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -1401,11 +1351,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://saasfee2027.ch/",
    "source": "https://inspirehep.net/conferences/3195468",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "saasfee2027.ch",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -1428,11 +1380,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://hyperspace.uni-frankfurt.de/2026/11/30/2nd-international-conference-on-gravitation-and-cosmology-lahore-pakistan/",
    "source": "https://hyperspace.uni-frankfurt.de/2026/11/30/2nd-international-conference-on-gravitation-and-cosmology-lahore-pakistan/",
    "source_name": "Hyperspace conferences (GR community board)",
    "origin": "auto",
    "id": "hyperspace.uni-frankfurt.de/2026/11/30/2nd-international-conference-on-gravitation-and-cosmology-lahore-pakistan",
+   "funded": false,
    "first_seen": "2026-11-30"
   },
   {
@@ -1455,11 +1409,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://meeting27.gevolution-code.net",
    "source": "https://hyperspace.uni-frankfurt.de/2026/11/12/sixth-gevolution-users-meeting-prague-czechia/",
    "source_name": "Hyperspace conferences (GR community board)",
    "origin": "auto",
    "id": "meeting27.gevolution-code.net",
+   "funded": false,
    "first_seen": "2026-11-12"
   },
   {
@@ -1482,11 +1438,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://sites.google.com/view/5thiagrgschool/",
    "source": "https://inspirehep.net/conferences/3231489",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "sites.google.com/view/5thiagrgschool",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -1510,38 +1468,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://indico.ifae.es/event/2660/",
    "source": "https://inspirehep.net/conferences/3219255",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "indico.ifae.es/event/2660",
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "school",
-   "title": "Joint PhyStat & Terascale School of Statistics 2027",
-   "host": "",
-   "location": "Hamburg",
-   "country": "Germany",
-   "region": "Europe",
-   "start": "2027-02-08",
-   "end": "2027-02-16",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and abstract dates",
-   "eligibility": "The 2nd PhyStat School of Statistics organised jointly with the Terascale Alliance will take place on February 8-16 in Germany. The goal of the school is to give participants a thorough…",
-   "topics": [
-    "gw"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "url": "https://indico.cern.ch/event/1711200/",
-   "source": "https://inspirehep.net/conferences/3181226",
-   "source_name": "INSPIRE conferences",
-   "origin": "auto",
-   "id": "indico.cern.ch/event/1711200",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -1564,11 +1497,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://indico.global/event/18135/",
    "source": "https://inspirehep.net/conferences/3197140",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "indico.global/event/18135",
+   "funded": true,
    "first_seen": "2026-12-11"
   },
   {
@@ -1591,11 +1526,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://indico.ecap.work/event/242/",
    "source": "https://inspirehep.net/conferences/3209369",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "indico.ecap.work/event/242",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -1618,11 +1555,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://indico.ego-gw.it/e/etecw",
    "source": "https://www.lisamission.org/2nd-et-workshop-for-early-career-researchers-15-to-19-february-2027-amsterdam/",
    "source_name": "LISA Consortium conference news",
    "origin": "auto",
    "id": "indico.ego-gw.it/e/etecw",
+   "funded": false,
    "first_seen": "2026-11-11"
   },
   {
@@ -1647,11 +1586,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://indico.global/event/16857/",
    "source": "https://inspirehep.net/conferences/3205731",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "indico.global/event/16857",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -1675,46 +1616,20 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": true,
    "url": "https://agenda.infn.it/event/54324",
    "source": "https://inspirehep.net/conferences/3220916",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "agenda.infn.it/event/54324",
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "conference",
-   "title": "Worldlines and path integrals in QFT",
-   "host": "",
-   "location": "Les Houches",
-   "country": "France",
-   "region": "Europe",
-   "start": "2027-03-22",
-   "end": "2027-04-02",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and abstract dates",
-   "eligibility": "The \"Worldline@LesHouches\" workshop will unite global communities developing novel path integration techniques for application in quantum mechanics and field theory. It explores emerging connections…",
-   "topics": [
-    "gw",
-    "waveform"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "url": "https://indico.ph.tum.de/event/8044/",
-   "source": "https://inspirehep.net/conferences/3204649",
-   "source_name": "INSPIRE conferences",
-   "origin": "auto",
-   "id": "indico.ph.tum.de/event/8044",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
    "type": "conference",
    "title": "Quantum Fields to Cosmic Signatures: Probing Particle Production in the Early Universe",
    "host": "",
-   "location": "Boltzmannstr. 2, 85748 Garching",
+   "location": "Garching",
    "country": "Germany",
    "region": "Europe",
    "start": "2027-04-05",
@@ -1733,11 +1648,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://www.munich-iapbp.de/activities/activities-2027/particle-production",
    "source": "https://inspirehep.net/conferences/3162641",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "munich-iapbp.de/activities/activities-2027/particle-production",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -1768,33 +1685,8 @@
    "source": null,
    "origin": "manual",
    "id": "indico.global/event/18561/overview",
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "conference",
-   "title": "Himal2027: International Conference on Particle Physics and Cosmology",
-   "host": "",
-   "location": "Kathmandu",
-   "country": "Nepal",
-   "region": "Asia",
-   "start": "2027-05-09",
-   "end": "2027-05-15",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and abstract dates",
-   "eligibility": "HIMAL 2027 marks the inaugural edition of a new international conference series dedicated to advancing scientific exchange and collaboration in particle physics and cosmology hosted in Nepal.",
-   "topics": [
-    "general"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "url": "https://indico.cern.ch/event/1752966/",
-   "source": "https://inspirehep.net/conferences/3238176",
-   "source_name": "INSPIRE conferences",
-   "origin": "auto",
-   "id": "indico.cern.ch/event/1752966",
+   "students": true,
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -1823,6 +1715,8 @@
    "source": null,
    "origin": "manual",
    "id": "indico.cern.ch/event/1561485/overview",
+   "students": false,
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -1849,11 +1743,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://inspirehep.net/conferences/3213858",
    "source": "https://inspirehep.net/conferences/3213858",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "inspirehep.net/conferences/3213858",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -1876,11 +1772,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://indico.mitp.uni-mainz.de/event/480/",
    "source": "https://inspirehep.net/conferences/3216030",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "indico.mitp.uni-mainz.de/event/480",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -1903,11 +1801,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://indico.ibs.re.kr/event/1301",
    "source": "https://inspirehep.net/conferences/3157559",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "indico.ibs.re.kr/event/1301",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -1930,11 +1830,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://indico.ifca.es/e/DM2027",
    "source": "https://inspirehep.net/conferences/3188359",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "indico.ifca.es/e/DM2027",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -1960,38 +1862,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://indico.fysik.su.se/event/9859/",
    "source": "https://inspirehep.net/conferences/3226151",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "indico.fysik.su.se/event/9859",
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "conference",
-   "title": "mm Universe 2027",
-   "host": "",
-   "location": "Grenoble",
-   "country": "France",
-   "region": "Europe",
-   "start": "2027-06-07",
-   "end": "2027-06-11",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and abstract dates",
-   "eligibility": "The mm Universe 2027 conference will be hosted at the LPSC (Grenoble, France) June 7-11, 2027. This conference will bring together the international scientific community to discuss the latest…",
-   "topics": [
-    "early"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "url": "https://lpsc-indico.in2p3.fr/event/4364/",
-   "source": "https://inspirehep.net/conferences/3182725",
-   "source_name": "INSPIRE conferences",
-   "origin": "auto",
-   "id": "lpsc-indico.in2p3.fr/event/4364",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -2016,11 +1893,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://sidm-donostia-2027.dipc.org/",
    "source": "https://inspirehep.net/conferences/3215810",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "sidm-donostia-2027.dipc.org",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -2043,11 +1922,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": true,
    "url": "https://huterer.github.io/cosmology-school-2027/",
    "source": "https://inspirehep.net/conferences/3218684",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "huterer.github.io/cosmology-school-2027",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -2077,6 +1958,8 @@
    "source": null,
    "origin": "manual",
    "id": "indico.global/event/17503",
+   "students": false,
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -2105,35 +1988,8 @@
    "source": null,
    "origin": "manual",
    "id": "lisamission.org/17th-amaldi-conference-on-gravitational-waves-june-21-26th-2027-in-gorlitz-germany",
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "conference",
-   "title": "22nd International Conference on Low Temperature Detectors (LTD2027)",
-   "host": "",
-   "location": "Genova",
-   "country": "Italy",
-   "region": "Europe",
-   "start": "2027-06-27",
-   "end": "2027-07-02",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and abstract dates",
-   "eligibility": "The Low Temperature Detectors (LTD) Conference is the premier biennial scientific meeting bringing together experts from around the world to share and discuss the latest developments, results, and…",
-   "topics": [
-    "waveform",
-    "early",
-    "dark"
-   ],
-   "format": "in person",
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "url": "https://agenda.infn.it/e/ltd22",
-   "source": "https://inspirehep.net/conferences/3234302",
-   "source_name": "INSPIRE conferences",
-   "origin": "auto",
-   "id": "agenda.infn.it/e/ltd22",
+   "students": false,
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -2157,40 +2013,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://conference-indico.kek.jp/event/399/overview",
    "source": "https://inspirehep.net/conferences/3240803",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "conference-indico.kek.jp/event/399/overview",
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "conference",
-   "title": "Synergies in non-equilibrium QFT: from heavy ions to the cosmos",
-   "host": "",
-   "location": "Lausanne",
-   "country": "Switzerland",
-   "region": "Europe",
-   "start": "2027-06-28",
-   "end": "2027-07-16",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and abstract dates",
-   "eligibility": "The four-week programme, Synergies in non-equilibrium QFT: from heavy ions to the cosmos funded by the Bernoulli Center for Fundamental Studies at EPFL will take place in Lausanne and Les Diablerets…",
-   "topics": [
-    "gw",
-    "waveform",
-    "early"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "url": "https://indico.cern.ch/event/1728745/",
-   "source": "https://inspirehep.net/conferences/3216443",
-   "source_name": "INSPIRE conferences",
-   "origin": "auto",
-   "id": "indico.cern.ch/event/1728745",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -2220,33 +2049,8 @@
    "source": null,
    "origin": "manual",
    "id": "indico.in2p3.fr/event/39154",
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "conference",
-   "title": "CRISM V",
-   "host": "",
-   "location": "Grenoble",
-   "country": "France",
-   "region": "Europe",
-   "start": "2027-07-05",
-   "end": "2027-07-09",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and abstract dates",
-   "eligibility": "Building on the success of previous editions in Carnon (2009), Montpellier ( 2011 , 2014 ), and Grenoble ( 2018 ), this conference brings together leading experts to explore the frontiers of cosmic…",
-   "topics": [
-    "collapse"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "url": "https://crism2027.sciencesconf.org/",
-   "source": "https://inspirehep.net/conferences/3195485",
-   "source_name": "INSPIRE conferences",
-   "origin": "auto",
-   "id": "crism2027.sciencesconf.org",
+   "students": true,
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -2275,67 +2079,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://indico.cern.ch/event/1606005",
    "source": "https://inspirehep.net/conferences/3095737",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "indico.cern.ch/event/1606005",
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "conference",
-   "title": "TeV Particle Astrophysics 2027 (TeVPA 2027)",
-   "host": "",
-   "location": "Madison",
-   "country": "United States",
-   "region": "North America",
-   "start": "2027-07-12",
-   "end": "2027-07-16",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and abstract dates",
-   "eligibility": "TeVPA is an international conference focused on the field of particle astrophysics, covering exciting and timely topics such as cosmic ray physics, gamma-ray astronomy, neutrino astronomy,…",
-   "topics": [
-    "gw",
-    "waveform",
-    "dark"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "url": "https://inspirehep.net/conferences/3201330",
-   "source": "https://inspirehep.net/conferences/3201330",
-   "source_name": "INSPIRE conferences",
-   "origin": "auto",
-   "id": "inspirehep.net/conferences/3201330",
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "workshop",
-   "title": "MITP Scientific program: \"Non-equilibrium Systems in Cosmology and Astroparticle Physics: Methods and Applications\"",
-   "host": "",
-   "location": "Mainz",
-   "country": "Germany",
-   "region": "Europe",
-   "start": "2027-07-19",
-   "end": "2027-08-06",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and abstract dates",
-   "eligibility": "This three-week program will be devoted to the out-of-equilibrium universe, emphasizing both methodological aspects as well as applications. Applications are open…",
-   "topics": [
-    "waveform"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "url": "https://indico.mitp.uni-mainz.de/event/489/",
-   "source": "https://inspirehep.net/conferences/3216024",
-   "source_name": "INSPIRE conferences",
-   "origin": "auto",
-   "id": "indico.mitp.uni-mainz.de/event/489",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -2358,11 +2108,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://indico.mit.edu/event/2316/overview",
    "source": "https://inspirehep.net/conferences/3228592",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "indico.mit.edu/event/2316/overview",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -2385,11 +2137,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://hyperspace.uni-frankfurt.de/2026/10/30/international-congress-on-mathematical-physics-icmp/",
    "source": "https://hyperspace.uni-frankfurt.de/2026/10/30/international-congress-on-mathematical-physics-icmp/",
    "source_name": "Hyperspace conferences (GR community board)",
    "origin": "auto",
    "id": "hyperspace.uni-frankfurt.de/2026/10/30/international-congress-on-mathematical-physics-icmp",
+   "funded": false,
    "first_seen": "2026-10-30"
   },
   {
@@ -2416,11 +2170,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://indico.mitp.uni-mainz.de/event/491/",
    "source": "https://inspirehep.net/conferences/3216032",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "indico.mitp.uni-mainz.de/event/491",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -2444,11 +2200,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://indico.mitp.uni-mainz.de/event/493/",
    "source": "https://inspirehep.net/conferences/3216025",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "indico.mitp.uni-mainz.de/event/493",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -2479,6 +2237,8 @@
    "source": null,
    "origin": "manual",
    "id": "blackholes.science",
+   "students": false,
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -2501,11 +2261,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://taup2027.ph.tum.de",
    "source": "https://inspirehep.net/conferences/3234745",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "taup2027.ph.tum.de",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -2529,11 +2291,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://indico.cern.ch/event/1734082",
    "source": "https://inspirehep.net/conferences/3231607",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "indico.cern.ch/event/1734082",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -2561,6 +2325,8 @@
    "source": null,
    "origin": "manual",
    "id": "thphys.uni-heidelberg.de/~qg2027",
+   "students": false,
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -2585,11 +2351,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://indico.mitp.uni-mainz.de/event/498/",
    "source": "https://inspirehep.net/conferences/3216027",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "indico.mitp.uni-mainz.de/event/498",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -2612,11 +2380,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://multimessenger-astrophysics.com/",
    "source": "https://inspirehep.net/conferences/3209504",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "multimessenger-astrophysics.com",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -2644,11 +2414,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://astrophysics2027.pagesconferences.org/",
    "source": "https://inspirehep.net/conferences/3192175",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "astrophysics2027.pagesconferences.org",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -2672,11 +2444,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://www.kitp.ucsb.edu/activities/pathintegrals-c27",
    "source": "https://inspirehep.net/conferences/3179572",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "kitp.ucsb.edu/activities/pathintegrals-c27",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -2706,6 +2480,8 @@
    "source": null,
    "origin": "manual",
    "id": "ozgrav.org/34th-texas-symposium",
+   "students": false,
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -2731,11 +2507,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://www.kitp.ucsb.edu/activities/PERFECTWAVE28",
    "source": "https://inspirehep.net/conferences/3180294",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "kitp.ucsb.edu/activities/PERFECTWAVE28",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -2761,11 +2539,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://www.kitp.ucsb.edu/activities/PERFECTWAVE-C28",
    "source": "https://inspirehep.net/conferences/3180293",
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "kitp.ucsb.edu/activities/PERFECTWAVE-C28",
+   "funded": false,
    "first_seen": "2026-12-11"
   },
   {
@@ -2788,11 +2568,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://hyperspace.uni-frankfurt.de/2026/12/07/atomic-molecular-and-optical-amo-systems-as-sensors-of-gravitational-physics/",
    "source": "https://hyperspace.uni-frankfurt.de/2026/12/07/atomic-molecular-and-optical-amo-systems-as-sensors-of-gravitational-physics/",
    "source_name": "Hyperspace conferences (GR community board)",
    "origin": "auto",
    "id": "hyperspace.uni-frankfurt.de/2026/12/07/atomic-molecular-and-optical-amo-systems-as-sensors-of-gravitational-physics",
+   "funded": false,
    "first_seen": "2026-12-07"
   },
   {
@@ -2820,11 +2602,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://hyperspace.uni-frankfurt.de/2026/09/22/cosmofondue-geneva-switzerland/",
    "source": "https://hyperspace.uni-frankfurt.de/2026/09/22/cosmofondue-geneva-switzerland/",
    "source_name": "Hyperspace conferences (GR community board)",
    "origin": "auto",
    "id": "hyperspace.uni-frankfurt.de/2026/09/22/cosmofondue-geneva-switzerland",
+   "funded": false,
    "first_seen": "2026-09-22"
   },
   {
@@ -2847,11 +2631,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://hyperspace.uni-frankfurt.de/2026/09/07/jgrg35-tokyo-japan/",
    "source": "https://hyperspace.uni-frankfurt.de/2026/09/07/jgrg35-tokyo-japan/",
    "source_name": "Hyperspace conferences (GR community board)",
    "origin": "auto",
    "id": "hyperspace.uni-frankfurt.de/2026/09/07/jgrg35-tokyo-japan",
+   "funded": false,
    "first_seen": "2026-09-07"
   },
   {
@@ -2876,11 +2662,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://hyperspace.uni-frankfurt.de/2026/11/04/mathematical-aspects-of-gravitational-theories-vietri-sul-mare-italy/",
    "source": "https://hyperspace.uni-frankfurt.de/2026/11/04/mathematical-aspects-of-gravitational-theories-vietri-sul-mare-italy/",
    "source_name": "Hyperspace conferences (GR community board)",
    "origin": "auto",
    "id": "hyperspace.uni-frankfurt.de/2026/11/04/mathematical-aspects-of-gravitational-theories-vietri-sul-mare-italy",
+   "funded": false,
    "first_seen": "2026-11-04"
   },
   {
@@ -2905,11 +2693,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://docs.google.com/forms/d/e/1FAIpQLSfySp2O9JM-AP4wREV2PsyYSy3nULHfcnAO7Y5ke1FnmNaHCw/viewform?usp=publish-editor",
    "source": "https://www.lisamission.org/meeting-royal-astronomical-society-specialist-discussion-meeting-on-the-role-of-three-body-interactions-in-gravitational-wave-astrophysics-march-12-2027-in-london/",
    "source_name": "LISA Consortium conference news",
    "origin": "auto",
    "id": "docs.google.com/forms/d/e/1FAIpQLSfySp2O9JM-AP4wREV2PsyYSy3nULHfcnAO7Y5ke1FnmNaHCw/viewform?usp=publish-editor",
+   "funded": false,
    "first_seen": "2026-12-08"
   },
   {
@@ -2932,11 +2722,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://hyperspace.uni-frankfurt.de/2026/09/25/open-quantum-universe/",
    "source": "https://hyperspace.uni-frankfurt.de/2026/09/25/open-quantum-universe/",
    "source_name": "Hyperspace conferences (GR community board)",
    "origin": "auto",
    "id": "hyperspace.uni-frankfurt.de/2026/09/25/open-quantum-universe",
+   "funded": false,
    "first_seen": "2026-09-25"
   },
   {
@@ -2959,11 +2751,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://hyperspace.uni-frankfurt.de/2026/09/04/phd-position-in-mathematical-physics-nijmegen-the-netherlands/",
    "source": "https://hyperspace.uni-frankfurt.de/2026/09/04/phd-position-in-mathematical-physics-nijmegen-the-netherlands/",
    "source_name": "Hyperspace PhD positions",
    "origin": "auto",
    "id": "hyperspace.uni-frankfurt.de/2026/09/04/phd-position-in-mathematical-physics-nijmegen-the-netherlands",
+   "funded": false,
    "first_seen": "2026-09-04"
   },
   {
@@ -2984,14 +2778,16 @@
    ],
    "format": null,
    "fee": null,
-   "funding": "Institute, AEI) in Potsdam invites applications for several fully funded PhD positions in the International Max Planck Research School (IMPRS) “Gravity at the…",
+   "funding": "The Max Planck Institute for Gravitational Physics (Albert Einstein Institute, AEI) in Potsdam invites applications for several fully funded PhD positions in…",
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://hyperspace.uni-frankfurt.de/2026/10/30/phd-positions-in-gravity-at-the-extreme/",
    "source": "https://hyperspace.uni-frankfurt.de/2026/10/30/phd-positions-in-gravity-at-the-extreme/",
    "source_name": "Hyperspace PhD positions",
    "origin": "auto",
    "id": "hyperspace.uni-frankfurt.de/2026/10/30/phd-positions-in-gravity-at-the-extreme",
+   "funded": true,
    "first_seen": "2026-10-30"
   },
   {
@@ -3011,14 +2807,16 @@
    ],
    "format": null,
    "fee": null,
-   "funding": null,
+   "funding": "During their thesis, Leiden PhD students are paid as civil servants, which means that they earn competitive salaries (the current annual gross salary,…",
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://local.strw.leidenuniv.nl/jobs/phd/example_phds.php",
    "source": "https://hyperspace.uni-frankfurt.de/2026/10/14/phd-program-in-astronomy-and-astrophysics-leiden-the-netherlands/",
    "source_name": "Hyperspace PhD positions",
    "origin": "auto",
    "id": "local.strw.leidenuniv.nl/jobs/phd/example_phds.php",
+   "funded": true,
    "first_seen": "2026-10-14"
   },
   {
@@ -3042,11 +2840,13 @@
    "funding": null,
    "masters": "yes",
    "international": "yes",
+   "students": true,
    "url": "https://hyperspace.uni-frankfurt.de/2026/10/31/phd-winter-school-on-black-holes-and-gravitational-waves-skeikampen-norway-2/",
    "source": "https://hyperspace.uni-frankfurt.de/2026/10/31/phd-winter-school-on-black-holes-and-gravitational-waves-skeikampen-norway-2/",
    "source_name": "Hyperspace conferences (GR community board)",
    "origin": "auto",
    "id": "hyperspace.uni-frankfurt.de/2026/10/31/phd-winter-school-on-black-holes-and-gravitational-waves-skeikampen-norway-2",
+   "funded": false,
    "first_seen": "2026-10-31"
   },
   {
@@ -3071,11 +2871,13 @@
    "funding": null,
    "masters": null,
    "international": null,
+   "students": false,
    "url": "https://hyperspace.uni-frankfurt.de/2026/10/01/recent-progress-on-the-mathematics-of-black-holes/",
    "source": "https://hyperspace.uni-frankfurt.de/2026/10/01/recent-progress-on-the-mathematics-of-black-holes/",
    "source_name": "Hyperspace conferences (GR community board)",
    "origin": "auto",
    "id": "hyperspace.uni-frankfurt.de/2026/10/01/recent-progress-on-the-mathematics-of-black-holes",
+   "funded": false,
    "first_seen": "2026-10-01"
   }
  ]
