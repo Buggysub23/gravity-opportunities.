@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+SUMMARY:School on Numerical Relativity and Gravitational Waves (smr 9001)
+DTSTART:20270614T070000Z
+DTEND:20270625T160000Z
+URL:https://indico.ictp.it/event/90001/
+DESCRIPTION:Graduate students are encouraged to apply. Application deadline: 1
+  March 2027.
+UID:indico-event-90001@indico.ictp.it
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Workshop on Ecological Theories (smr 9002)
+DTSTART:20271025T070000Z
+DTEND:20271029T160000Z
+URL:https://indico.ictp.it/event/90002/
+END:VEVENT
+END:VCALENDAR

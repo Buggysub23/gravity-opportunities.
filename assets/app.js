@@ -6,7 +6,9 @@
   const EVENT_TYPES = new Set(["conference", "workshop", "school", "internship"]);
   const TOPICS = {
     gw: "Gravitational waves", tests: "Tests of GR", waveform: "Waveform systematics", early: "Early-Universe cosmology",
-    modgrav: "Modified gravity", bh: "Black holes", dark: "Dark energy & dark matter", collapse: "Gravitational collapse", general: "Gravitational physics"
+    modgrav: "Modified gravity", bh: "Black holes", dark: "Dark energy & dark matter", collapse: "Gravitational collapse",
+    nr: "Numerical relativity", pta: "Pulsar timing arrays", mma: "Multi-messenger astronomy", ns: "Neutron stars & compact binaries",
+    general: "Gravitational physics"
   };
   const FORMAT_LABEL = { "in person": "In person", online: "Online", hybrid: "Hybrid" };
   const MASTERS_LABEL = { yes: "yes", no: "no", open: "open registration, no limits stated" };

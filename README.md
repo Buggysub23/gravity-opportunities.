@@ -2,7 +2,7 @@
 
 A small website that lists open **conferences, workshops, schools, internships and PhD positions** worldwide in:
 
-gravitational waves and tests of General Relativity · waveform systematics · early-Universe cosmology · modified gravity · black holes · dark energy and dark matter · gravitational collapse · gravitational physics generally.
+gravitational waves and tests of General Relativity · waveform systematics · early-Universe cosmology · modified gravity · black holes · dark energy and dark matter · gravitational collapse · numerical relativity · pulsar timing arrays · multi-messenger astronomy · neutron stars and compact binaries · gravitational physics generally.
 
 Each listing shows the deadline, format (in person, online or hybrid), fee, funding, and whether master's students and international applicants can apply ("not stated" when the official page doesn't say). It sorts by nearest deadline, lets you search and filter by type, topic, region, format, deadline and "open to master's students", marks what is new since your last visit, offers an add-to-calendar file for each deadline, and hides anything whose deadline or start date has passed. Every morning a free GitHub Actions job fetches new listings and saves them, so the site updates itself. It needs no server, no paid service and no API keys.
 
@@ -30,6 +30,10 @@ Each listing shows the deadline, format (in person, online or hybrid), fee, fund
 
 From then on it updates every morning by itself.
 
+## Filters for students
+
+**For master's students** (one tap at the top of the filters) shows schools, internships and PhD positions unless they say master's students can't apply, plus conferences and workshops that mention student places, student rates or student grants. **Funded or free only** keeps listings whose announcement mentions a stipend, travel or lodging support, or free attendance.
+
 ## Subscribing to new listings
 
 The site also has an RSS feed at `https://YOUR-GITHUB-USERNAME.github.io/REPOSITORY-NAME/feed.xml` (there is a **Subscribe** link at the top of the page). To get new listings in a reader app, open Feedly or Inoreader, choose **Follow** or **Add feed**, and paste that address.
@@ -42,11 +46,15 @@ The site also has an RSS feed at `https://YOUR-GITHUB-USERNAME.github.io/REPOSIT
 | [INSPIRE-HEP jobs](https://inspirehep.net/jobs) | Open PhD, master's and undergraduate positions tagged gr-qc or astro-ph that match your topics | Public JSON API, with real deadlines |
 | [Hyperspace](https://hyperspace.uni-frankfurt.de/) (the GR community board) | Conferences, workshops, schools and PhD ads | RSS feeds; dates and deadlines are read from the text |
 | [LISA Consortium news](https://www.lisamission.org/category/news/conferences/) | Gravitational-wave conferences and schools | RSS feed; dates read from the titles |
+| [jobs.ac.uk](https://www.jobs.ac.uk/) | UK PhD studentships and student internships in physics and astronomy | The site's public RSS feed for the subject area |
+| Institute Indico servers (ICTP, EGO/Virgo/ET, Perimeter, Nikhef, Nordita, GSSI, SISSA, Niels Bohr Institute, Kavli IPMU, IFIC, DESY, IN2P3, CNRS mathematics) | Public conferences, workshops and schools at those institutes | Each server's public calendar export (`events.ics`); internal meetings, seminars and committee events are left out |
+
+New sources are read only where the site's `robots.txt` allows it, and ICTP only at the hours its `robots.txt` asks for (20:00 to 08:00 UTC); otherwise the job skips that site and keeps what it had. Sources that were considered and left out: EURAXESS (its robots.txt blocks job pages and its API for robots), FindAPhD (no public feed or API offered), the AAS Job Register (no public feed found), and KITP (no feed; its programmes already arrive through INSPIRE).
 
 Plus everything in `data/manual.json`.
 
 Rules the job follows:
-- **Topics:** keyword matching on the title and description (see `TOPICS` in `scraper/update.py`; add words there to widen it).
+- **Topics:** keyword matching. For INSPIRE meetings and Indico events the title (or INSPIRE keywords) must match, so particle-physics meetings that only mention dark matter or cosmology in passing are left out. Otherwise the title and description are used (see `TOPICS` in `scraper/update.py`; add words there to widen it).
 - **Duplicates:** the same official link (ignoring `www`, `http/https`, trailing slashes and tracking tags), or the same title and start date, counts as one entry. Hand-checked entries win.
 - **Expiry:** an entry disappears once its deadline, start date or end date has passed. An entry with no dates at all is dropped 120 days after it first appeared.
 - **A source that fails** on a given day keeps its entries from the previous day, so nothing disappears because one website was down. The footer of the site shows which sources worked on the last run.

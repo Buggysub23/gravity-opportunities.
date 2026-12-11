@@ -17,6 +17,7 @@ import os
 import re
 import sys
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -36,13 +37,17 @@ NO_DEADLINE_KEEP_DAYS = 120  # an item with no deadline and no dates is dropped 
 
 # ---------------------------------------------------------------- topics
 TOPICS = {
-    "gw": r"gravitational[- ]wave|\bGWs?\b|LIGO|Virgo|KAGRA|LISA|pulsar timing|PTA\b|Einstein Telescope|Cosmic Explorer|multi-?messenger|interferomet",
+    "gw": r"gravitational[- ]wave|\bGWs?\b|LIGO|Virgo|KAGRA|LISA|pulsar timing|PTA\b|Einstein Telescope|\bET (?:Symposium|Workshop|Science|Collaboration Meeting)|Cosmic Explorer|interferomet",
     "tests": r"tests? of (general relativity|GR|gravity)|testing gravity|strong[- ]field|beyond (general relativity|GR)|equivalence principle|ringdown|black[- ]hole spectroscopy|no[- ]hair",
     "waveform": r"waveform|numerical relativity|self[- ]force|post[- ]Newtonian|post[- ]Minkowskian|effective[- ]one[- ]body|\bEOB\b|surrogate|systematics|perturbation theory|scattering amplitudes?|SpEC|SpECTRE|Einstein Toolkit",
     "early": r"early[- ]universe|inflation|primordial|reheating|baryogenesis|cosmic microwave|\bCMB\b|phase transition|cosmic strings?|big bang|quantum cosmology|pre-?CMB",
     "modgrav": r"modified gravity|alternative (theories of )?gravity|scalar[- ]tensor|f\(R\)|Horndeski|massive gravity|extended gravity|teleparallel|Einstein-Gauss|beyond[- ]GR",
-    "bh": r"black[- ]holes?|\bBHs?\b|event horizon|compact (objects?|binar)|neutron stars?|binary (black|neutron)|EMRI|extreme[- ]mass[- ]ratio",
+    "bh": r"black[- ]holes?|\bBHs?\b|event horizon|binary black|EMRI|extreme[- ]mass[- ]ratio",
     "dark": r"dark (energy|matter|sector|side)|cosmological constant|\bDESI\b|Euclid|LSST|Rubin|large[- ]scale structure|Hubble tension|cosmological tension|weak lensing|axion|WIMP",
+    "nr": r"numerical relativity|Einstein Toolkit|SpECTRE|\bSpEC\b|binary (?:black[- ]hole|neutron[- ]star) simulations?|GRMHD|relativistic (?:magneto)?hydrodynamics|BSSN|moving[- ]puncture",
+    "pta": r"pulsar timing|\bPTAs?\b|NANOGrav|\bEPTA\b|\bIPTA\b|InPTA|\bPPTA\b|nano-?hertz",
+    "mma": r"multi-?messenger|kilonova|electromagnetic counterparts?|gamma[- ]ray bursts?|\bGRBs?\b|high[- ]energy neutrino|neutrino astronomy|IceCube|time[- ]domain astro",
+    "ns": r"neutron stars?|compact (?:objects?|binar(?:y|ies))|binary neutron|\bBNS\b|\bNSBH\b|magnetars?|equation of state of (?:dense|neutron)|dense matter|\bpulsars?\b",
     "collapse": r"gravitational collapse|core[- ]collapse|supernova|critical collapse|stellar collapse|kilonova|neutron[- ]star merger|merger remnant",
 }
 TOPIC_RE = {k: re.compile(v, re.I) for k, v in TOPICS.items()}
@@ -266,6 +271,34 @@ def get(url: str) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json, application/rss+xml, text/xml, */*"})
     with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
         return r.read()
+
+
+_ROBOTS = {}
+
+
+def robots_allowed(url: str) -> bool:
+    """Obey the site's robots.txt for this bot (used for the sources added later)."""
+    import urllib.robotparser
+    p = urllib.parse.urlsplit(url)
+    host = f"{p.scheme}://{p.netloc}"
+    if host not in _ROBOTS:
+        rp = urllib.robotparser.RobotFileParser()
+        try:
+            rp.parse(get(host + "/robots.txt").decode("utf-8", "replace").splitlines())
+        except urllib.error.HTTPError as e:
+            rp.parse([] if e.code >= 400 and e.code not in (401, 403) else ["User-agent: *", "Disallow: /"])
+        _ROBOTS[host] = rp
+    return _ROBOTS[host].can_fetch(UA, url)
+
+
+class Skipped(Exception):
+    """A source deliberately not read on this run; earlier items are kept."""
+
+
+def polite_get(url: str) -> bytes:
+    if not robots_allowed(url):
+        raise Skipped("the site's robots.txt does not allow this address")
+    return get(url)
 
 
 def get_json(url: str):
@@ -599,13 +632,168 @@ def src_lisa_conferences(today):
     return items
 
 
+# jobs.ac.uk publishes RSS feeds per subject area for syndication; the first address that works is used.
+JOBSAC_FEEDS = ["https://www.jobs.ac.uk/feeds/subject-areas/physics-and-astronomy",
+                "https://www.jobs.ac.uk/feeds/subject-areas/physics"]
+POSITION_RE = re.compile(r"\bph\.?d\b|studentship|doctoral|scholarship|\bDTP\b|\bCDT\b|internship|summer (?:student|placement|research)", re.I)
+
+
+def src_jobsac(today):
+    raw, last = None, None
+    for url in JOBSAC_FEEDS:
+        try:
+            raw = polite_get(url)
+            if b"<item" in raw:
+                break
+        except Skipped:
+            raise
+        except Exception as e:  # try the next address
+            last, raw = e, None
+    if raw is None:
+        raise last or RuntimeError("no feed address worked")
+    out = []
+    for it in parse_rss(raw):
+        title = strip_html(it["title"]).strip()
+        text = strip_html(it["html"])
+        if not POSITION_RE.search(title) or re.search(r"postdoc|lecturer|professor|fellow\b|research (?:associate|assistant)", title, re.I):
+            continue
+        if topics_for(title) or (GRAVITY_RE.search(title) and (not HEP_RE.search(title) or topics_for(text))):
+            tps = topics_for(title + " " + text) or ["general"]
+        else:
+            continue
+        kind = "internship" if re.search(r"intern|summer", title, re.I) else "phd"
+        host = ""
+        m = re.search(r"\b((?:University|Imperial|King's|Queen Mary|UCL|Durham|Cardiff|Swansea)[^,;|\n]{0,60})", text)
+        if m:
+            host = m.group(1).strip()
+        dl = find_deadline(text) or (find_dates(re.search(r"clos\w*[^.]{0,60}", text, re.I).group(0))[0][1]
+                                       if re.search(r"clos\w*[^.]{0,60}", text, re.I) and find_dates(re.search(r"clos\w*[^.]{0,60}", text, re.I).group(0)) else None)
+        link = safe_https(it["link"])
+        if not link:
+            continue
+        out.append({
+            "type": kind, "title": title, "host": host, "location": host, "country": "UK", "region": "Europe",
+            "start": None, "end": None, "deadline": iso(dl),
+            "deadline_note": "Closing date read from the jobs.ac.uk listing; check the page" if dl else "No closing date found in the feed; check the page",
+            "eligibility": short(text, 220), "topics": tps, "format": None,
+            "fee": None, "funding": detect_funding(text), "masters": detect_who(text)[0], "international": detect_who(text)[1],
+            "students": True, "url": link, "source": link, "_posted": iso(pub_date(it["pubDate"])),
+        })
+    return out
+
+
+ICTP_ICS = "https://indico.ictp.it/category/2l131/events.ics"
+
+
+def utc_hour() -> int:
+    return dt.datetime.now(dt.timezone.utc).hour
+
+
+def parse_ics(raw: bytes):
+    text = raw.decode("utf-8", "replace").replace("\r\n", "\n")
+    text = re.sub(r"\n[ \t]", "", text)  # unfold long lines
+    for block in re.findall(r"BEGIN:VEVENT\n(.*?)\nEND:VEVENT", text, flags=re.S):
+        ev = {}
+        for line in block.split("\n"):
+            if ":" not in line:
+                continue
+            k, v = line.split(":", 1)
+            k = k.split(";", 1)[0].upper()
+            v = v.replace("\\n", " ").replace("\\,", ",").replace("\\;", ";").replace("\\\\", "\\")
+            ev.setdefault(k, v.strip())
+        yield ev
+
+
+def ics_date(v: str):
+    m = re.match(r"(\d{4})(\d{2})(\d{2})", v or "")
+    return dt.date(int(m[1]), int(m[2]), int(m[3])) if m else None
+
+
+EVENT_WORD = re.compile(r"conference|workshop|school|symposium|program(?:me)?\b|congress|forum|summit|lectures|"
+                        r"\bdays\b|meeting on|annual meeting|colloquium on|focus week|retreat", re.I)
+INTERNAL_WORD = re.compile(r"seminar|journal club|group meeting|telecon|\bcall\b|committee|review|weekly|bi-?weekly|internal|"
+                           r"collaboration|plenary|general assembly|board|council|kick-?off|steering|working group|\bWG\b|"
+                           r"task force|commissioning|run planning|test event|sandbox|visit\b|\bweek\b(?! ?school)", re.I)
+
+# Public Indico servers of institutes active in these topics. Each one's category calendar export (.ics)
+# lists the public upcoming events of that category and its subcategories; no login or key is used.
+INDICO = [
+    # name, calendar export, default city, default country, (start, end) UTC hours the site asks robots to keep to
+    ("ICTP Trieste (Indico)", "https://indico.ictp.it/category/2l131/events.ics", "Trieste", "Italy", (20, 8)),
+    ("EGO / Virgo / Einstein Telescope (Indico)", "https://indico.ego-gw.it/category/0/events.ics", "", "", None),
+    ("Perimeter Institute (Indico)", "https://events.perimeterinstitute.ca/category/0/events.ics", "Waterloo", "Canada", None),
+    ("Nikhef (Indico)", "https://indico.nikhef.nl/category/0/events.ics", "Amsterdam", "Netherlands", None),
+    ("Nordita (Indico)", "https://indico.fysik.su.se/category/0/events.ics", "Stockholm", "Sweden", None),
+    ("GSSI L'Aquila (Indico)", "https://indico.gssi.it/category/0/events.ics", "L'Aquila", "Italy", None),
+    ("SISSA Trieste (Indico)", "https://indico.sissa.it/category/0/events.ics", "Trieste", "Italy", None),
+    ("Niels Bohr Institute (Indico)", "https://indico.nbi.ku.dk/category/0/events.ics", "Copenhagen", "Denmark", None),
+    ("Kavli IPMU (Indico)", "https://indico.ipmu.jp/category/0/events.ics", "Kashiwa", "Japan", None),
+    ("IFIC Valencia (Indico)", "https://indico.ific.uv.es/category/0/events.ics", "Valencia", "Spain", None),
+    ("DESY (Indico)", "https://indico.desy.de/category/0/events.ics", "Hamburg", "Germany", None),
+    ("IN2P3 France (Indico)", "https://indico.in2p3.fr/category/0/events.ics", "", "France", None),
+    ("CNRS mathematics (Indico)", "https://indico.math.cnrs.fr/category/0/events.ics", "", "France", None),
+]
+
+
+def utc_in(hours) -> bool:
+    if not hours:
+        return True
+    a, b = hours
+    h = utc_hour()
+    return a <= h < b if a < b else (h >= a or h < b)
+
+
+def indico_source(ics_url, city, country, hours):
+    def src(today):
+        if not utc_in(hours):
+            raise Skipped(f"read only during the hours the site asks robots to visit ({hours[0]:02d}:00 to {hours[1]:02d}:00 UTC)")
+        out = []
+        for ev in parse_ics(polite_get(ics_url)):
+            title = re.sub(r"\s*\((?:smr|SMR) \d+\)\s*$", "", ev.get("SUMMARY", "")).strip()
+            if not title or not EVENT_WORD.search(title) or INTERNAL_WORD.search(title):
+                continue
+            desc = strip_html(ev.get("DESCRIPTION", ""))
+            if not (topics_for(title) or (GRAVITY_RE.search(title) and not HEP_RE.search(title))):
+                continue
+            start, end = ics_date(ev.get("DTSTART")), ics_date(ev.get("DTEND"))
+            if not start or start < today or start > today + dt.timedelta(days=550):
+                continue
+            link = safe_https(ev.get("URL"))
+            if not link:
+                continue
+            kind = "school" if re.search(r"\bschool\b|college", title, re.I) else "workshop" if re.search(r"workshop|program|focus week|retreat", title, re.I) else "conference"
+            place = ev.get("LOCATION", "").strip()
+            name, pcity, pcountry = split_place(place) if place else ("", "", "")
+            loc = pcity or (place if place and len(place) <= 40 and not re.search(r"\d|room|hall|auditorium|building|zoom", place, re.I) else city)
+            ctry = pcountry or country
+            dl = find_deadline(desc)
+            online = bool(re.search(r"\bonline\b|virtual|zoom", place + " " + title, re.I)) and not re.search(r"hybrid", desc, re.I)
+            out.append({
+                "type": kind, "title": title, "host": "", "location": loc or ("Online" if online else ""), "country": ctry,
+                "region": "Online" if online and not ctry else region_for(ctry),
+                "start": iso(start), "end": iso(end), "deadline": iso(dl),
+                "deadline_note": "Deadline read from the event page text; check the page" if dl else "Check the event page for registration and application dates",
+                "eligibility": short(desc, 220), "topics": topics_for(title + " " + desc) or ["general"],
+                "format": "online" if online else detect_format(desc), "fee": detect_fee(desc), "funding": detect_funding(desc),
+                "masters": detect_who(desc)[0], "international": detect_who(desc)[1],
+                "students": detect_students(title + ". " + desc) or kind == "school", "url": link, "source": link,
+            })
+        return out
+    return src
+
+
+def src_ictp(today):
+    return indico_source(*INDICO[0][1:])(today)
+
+
 SOURCES = [
     ("INSPIRE conferences", "https://inspirehep.net/conferences", src_inspire_conferences),
     ("INSPIRE jobs (PhD, master's, undergraduate)", "https://inspirehep.net/jobs", src_inspire_jobs),
     ("Hyperspace conferences (GR community board)", "https://hyperspace.uni-frankfurt.de/category/conferences/", src_hyperspace_conferences),
     ("Hyperspace PhD positions", "https://hyperspace.uni-frankfurt.de/tag/phd/", src_hyperspace_phd),
     ("LISA Consortium conference news", "https://www.lisamission.org/category/news/conferences/", src_lisa_conferences),
-]
+    ("jobs.ac.uk physics studentships", "https://www.jobs.ac.uk/", src_jobsac),
+] + [(name, ics.rsplit("/", 1)[0] + "/", indico_source(ics, city, ctry, hours)) for name, ics, city, ctry, hours in INDICO]
 
 
 # ---------------------------------------------------------------- merge
@@ -704,6 +892,9 @@ def merge(manual: list, scraped: list, previous: dict, today: dt.date):
         if it.get("students") is None:
             it["students"] = detect_students(" ".join(str(it.get(k) or "") for k in ("title", "eligibility", "who_note", "fee", "funding")))
         it["funded"] = is_funded(it)
+        extra = [t for t in ("nr", "pta", "mma", "ns")
+                 if TOPIC_RE[t].search(" ".join(str(it.get(k) or "") for k in ("title", "eligibility", "who_note")))]
+        it["topics"] = [t for t in (it.get("topics") or []) if t != "general" or not extra] + [t for t in extra if t not in (it.get("topics") or [])]
         prev = previous.get(it["id"])
         it["first_seen"] = (prev or {}).get("first_seen") or it.get("_posted") or today.isoformat()
         it.pop("_posted", None)
@@ -794,6 +985,11 @@ def main(argv=None):
             scraped.extend(got)
             status.append({"name": name, "url": home, "ok": True, "found": len(got)})
             print(f"[ok]   {name}: {len(got)} items")
+        except Skipped as e:  # deliberately not read today: keep what we had
+            kept = [dict(it) for it in prev_doc.get("items", []) if it.get("source_name") == name]
+            scraped.extend(kept)
+            status.append({"name": name, "url": home, "ok": None, "found": len(kept), "note": f"not read on this run: {e}; kept {len(kept)} from before"})
+            print(f"[skip] {name}: {e}")
         except Exception as e:  # keep yesterday's items from a source that failed today
             kept = [dict(it) for it in prev_doc.get("items", []) if it.get("source_name") == name]
             scraped.extend(kept)

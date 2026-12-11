@@ -17,13 +17,19 @@ FEEDS = {
     "hyperspace.uni-frankfurt.de/category/conferences/feed": "hyperspace_conf.xml",
     "hyperspace.uni-frankfurt.de/tag/phd/feed": "hyperspace_phd.xml",
     "lisamission.org/category/news/conferences/feed": "lisa_conf.xml",
+    "jobs.ac.uk/feeds/subject-areas/physics-and-astronomy": "jobsac.xml",
+    "indico.ictp.it/category/2l131/events.ics": "ictp.ics",
 }
 
 
 def fake_get(url):
+    if url.endswith("/robots.txt"):
+        return b"User-agent: *\nDisallow: /admin/\n"
     for k, f in FEEDS.items():
         if k in url:
             return (FX / f).read_bytes()
+    if url.endswith("/events.ics"):
+        return b"BEGIN:VCALENDAR\r\nEND:VCALENDAR\r\n"
     raise OSError("no fixture for " + url)
 
 
@@ -160,6 +166,48 @@ class Cleanup(unittest.TestCase):
                                       {"type": "phd", "title": "KSETA Europe: PhD positions in theoretical and experimental (astro-)particle physics and enabling technologies", "deadline": "2027-01-31"}))
 
 
+class NewSources(unittest.TestCase):
+    def setUp(self):
+        self.old = (U.get, U.utc_hour)
+        U.get, U.utc_hour = fake_get, lambda: 1
+        U._ROBOTS.clear()
+
+    def tearDown(self):
+        U.get, U.utc_hour = self.old
+        U._ROBOTS.clear()
+
+    def test_jobsac(self):
+        items = U.src_jobsac(TODAY)
+        self.assertEqual([i["url"] for i in items], ["https://www.jobs.ac.uk/job/AAA001/phd-studentship-pta"])
+        self.assertEqual(items[0]["deadline"], "2027-01-31")
+        self.assertIn("pta", items[0]["topics"])
+        self.assertTrue(U.is_funded(items[0]))
+
+    def test_ictp(self):
+        items = U.src_ictp(TODAY)
+        self.assertEqual(len(items), 1)
+        it = items[0]
+        self.assertEqual((it["type"], it["start"], it["end"]), ("school", "2027-06-14", "2027-06-25"))
+        self.assertEqual(it["title"], "School on Numerical Relativity and Gravitational Waves")
+        self.assertIn("nr", it["topics"])
+        self.assertTrue(it["students"])
+
+    def test_ictp_waits_for_visit_hours(self):
+        U.utc_hour = lambda: 12
+        with self.assertRaises(U.Skipped):
+            U.src_ictp(TODAY)
+
+    def test_robots_respected(self):
+        U.get = lambda url: b"User-agent: *\nDisallow: /\n" if url.endswith("robots.txt") else fake_get(url)
+        with self.assertRaises(U.Skipped):
+            U.src_jobsac(TODAY)
+
+    def test_new_topics(self):
+        self.assertIn("mma", U.topics_for("Kilonova follow-up and multi-messenger astronomy"))
+        self.assertIn("ns", U.topics_for("Neutron star equation of state"))
+        self.assertNotIn("bh", U.topics_for("Neutron star equation of state"))
+
+
 class Flags(unittest.TestCase):
     def test_funded(self):
         self.assertTrue(U.is_funded({"funding": "Four years: UK tuition fees and tax-free stipend"}))
@@ -197,12 +245,16 @@ class EndToEnd(unittest.TestCase):
                 def today(cls):
                     return TODAY
             U.dt.date = FixedDate
+            old_hour = U.utc_hour
+            U.utc_hour = lambda: 1
+            U._ROBOTS.clear()
             try:
                 U.main()
                 doc = json.loads(U.OUT.read_text())
                 feed = U.ET.fromstring(U.FEED.read_bytes())
             finally:
                 U.dt.date = real_date
+                U.utc_hour = old_hour
                 U.get, U.MANUAL, U.OUT, U.FEED = old
             feed_items = feed.findall("./channel/item")
             self.assertTrue(feed_items)
