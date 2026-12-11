@@ -35,6 +35,8 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .chips button{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chips b{font-weight:500;opacity:.6;margin-left:4px}
+.viewchips button{font-weight:600}
+.viewchips button[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
 .small{font-size:14px;color:var(--mute);align-items:center}
 .chk{display:flex;gap:8px;align-items:center;min-height:40px}
 .chk input{width:18px;height:18px}

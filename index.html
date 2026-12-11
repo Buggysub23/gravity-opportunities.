@@ -36,6 +36,9 @@
 </header>
 
 <section class="controls band-tight" aria-label="Filters">
+  <div class="row chips viewchips" id="view" role="group" aria-label="View">
+    <button type="button" data-view="all">All listings</button><button type="button" data-view="masters">For master's students</button>
+  </div>
   <div class="row">
     <label class="search"><span class="vh">Search</span>
       <input id="q" type="search" placeholder="Search title, host, place, topic…" autocomplete="off">
@@ -63,6 +66,7 @@
   <div class="row small">
     <label class="chk"><input type="checkbox" id="nodl" checked> Include items with no fixed deadline</label>
     <label class="chk"><input type="checkbox" id="masters"> Open to master's students</label>
+    <label class="chk"><input type="checkbox" id="funded"> Funded or free only</label>
     <label class="chk"><input type="checkbox" id="onlynew"> Only new since my last visit</label>
     <span id="count" aria-live="polite"></span>
     <button id="reset" type="button" class="link">Clear filters</button>
@@ -81,7 +85,7 @@
 
 <footer class="foot band-tight">
   <h2>Where these come from</h2>
-  <p>Each listing shows the deadline, the format, the fee, any funding, and who can apply, exactly as the official page states them; "not stated" means the page doesn't say. "In person" means a venue is given and no online option is mentioned. The <b>New</b> label marks listings added since your last visit; this is remembered only in your own browser. "Add to calendar" saves the deadline as a calendar file with a reminder a week before.</p>
+  <p>Each listing shows the deadline, the format, the fee, any funding, and who can apply, exactly as the official page states them; "not stated" means the page doesn't say. "In person" means a venue is given and no online option is mentioned. <b>For master's students</b> shows schools, internships and PhD positions (unless they say master's students can't apply) and conferences or workshops that mention student places, rates or grants. <b>Funded or free only</b> keeps listings whose page mentions a stipend, travel or lodging support, or free attendance. The <b>New</b> label marks listings added since your last visit; this is remembered only in your own browser. "Add to calendar" saves the deadline as a calendar file with a reminder a week before.</p>
   <p>Hand-checked entries are kept in <code>data/manual.json</code>. A script runs every morning and adds open items from the sources below, keeps only the topics this site covers, removes duplicates, and hides anything whose deadline or start date has passed. Dates read automatically from announcements can be wrong, so always confirm on the official page before applying.</p>
   <p><b>Get new listings in a reader app.</b> Copy the <a href="feed.xml">feed address</a> and add it in a feed reader such as Feedly or Inoreader (look for "Follow" or "Add feed"). New listings then show up there each day.</p>
   <ul id="sources" class="sources"></ul>

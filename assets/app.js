@@ -12,7 +12,7 @@
   const MASTERS_LABEL = { yes: "yes", no: "no", open: "open registration, no limits stated" };
   const INTL_LABEL = { yes: "yes", no: "no", limited: "limited", open: "open registration, no limits stated" };
   const FILTER_KEY = "gco-filters-v2", SEEN_KEY = "gco-seen-v1", BASE_KEY = "gco-baseline-v1", THEME_KEY = "gco-theme-v1";
-  const DEFAULTS = { q: "", type: "all", topic: "", region: "", format: "", within: "", sort: "deadline", nodl: true, masters: false, onlynew: false };
+  const DEFAULTS = { q: "", type: "all", topic: "", region: "", format: "", within: "", sort: "deadline", nodl: true, masters: false, onlynew: false, view: "all", funded: false };
 
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = String(text); return n; };
@@ -98,7 +98,15 @@
     return true;
   };
 
+  // "For master's students": schools, internships and PhD positions unless they say master's students can't apply,
+  // plus conferences and workshops that mention student eligibility, student rates or student grants.
+  const forMasters = (it) => ["phd", "internship", "school"].includes(it.type)
+    ? it.masters !== "no"
+    : it.students === true || it.masters === "yes";
+  const inView = (it) => (state.view !== "masters" || forMasters(it)) && (!state.funded || it.funded === true);
+
   const matches = (it) => {
+    if (!inView(it)) return false;
     if (state.type !== "all" && it.type !== state.type) return false;
     if (state.topic && !(it.topics || []).includes(state.topic)) return false;
     if (state.region && it.region !== state.region) return false;
@@ -179,7 +187,8 @@
     $("list").replaceChildren(...shown.map(card));
     $("empty").hidden = shown.length > 0;
     $("count").textContent = `${shown.length} of ${all.length} shown${fresh.size ? ` · ${fresh.size} new since your last visit` : ""}`;
-    const soon = all.filter((it) => { const d = parse(it.deadline); return d && days(d) <= 14; }).sort(sorters.deadline);
+    $("view").querySelectorAll("button[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(state.view === b.dataset.view)));
+    const soon = all.filter((it) => { if (!inView(it)) return false; const d = parse(it.deadline); return d && days(d) <= 14; }).sort(sorters.deadline);
     $("soon").hidden = soon.length === 0;
     $("soonlist").replaceChildren(...soon.map((it) => {
       const li = el("li"); const d = parse(it.deadline); const n = days(d); const u = safeUrl(it.url);
@@ -205,14 +214,15 @@
     options($("region"), "Everywhere", [...new Set(all.map((it) => it.region).filter(Boolean))].sort().map((r) => [r, r]));
     for (const k of ["region", "format", "within", "sort"]) { $(k).value = state[k]; if ($(k).value !== state[k]) state[k] = $(k).value; }
     $("q").value = state.q;
-    for (const k of ["nodl", "masters", "onlynew"]) $(k).checked = !!state[k];
+    for (const k of ["nodl", "masters", "onlynew", "funded"]) $(k).checked = !!state[k];
   };
 
   const bind = () => {
     let t;
     $("q").addEventListener("input", (e) => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value.trim(); save(); render(); }, 120); });
     for (const k of ["region", "format", "within", "sort"]) $(k).addEventListener("change", (e) => { state[k] = e.target.value; save(); render(); });
-    for (const k of ["nodl", "masters", "onlynew"]) $(k).addEventListener("change", (e) => { state[k] = e.target.checked; save(); render(); });
+    for (const k of ["nodl", "masters", "onlynew", "funded"]) $(k).addEventListener("change", (e) => { state[k] = e.target.checked; save(); render(); });
+    $("view").addEventListener("click", (e) => { const b = e.target.closest("button[data-view]"); if (!b) return; state.view = b.dataset.view; save(); render(); });
     $("types").addEventListener("click", (e) => { const b = e.target.closest("button[data-type]"); if (!b) return; state.type = b.dataset.type; save(); render(); });
     $("topics").addEventListener("click", (e) => { const b = e.target.closest("button[data-topic]"); if (!b) return; state.topic = b.dataset.topic; save(); render(); });
     $("reset").addEventListener("click", () => { Object.assign(state, DEFAULTS); save(); fillSelects(); render(); });

@@ -160,6 +160,28 @@ class Cleanup(unittest.TestCase):
                                       {"type": "phd", "title": "KSETA Europe: PhD positions in theoretical and experimental (astro-)particle physics and enabling technologies", "deadline": "2027-01-31"}))
 
 
+class Flags(unittest.TestCase):
+    def test_funded(self):
+        self.assertTrue(U.is_funded({"funding": "Four years: UK tuition fees and tax-free stipend"}))
+        self.assertTrue(U.is_funded({"fee": "Free, according to the announcement"}))
+        self.assertFalse(U.is_funded({"funding": "None mentioned; participants book their own accommodation"}))
+        self.assertFalse(U.is_funded({"funding": "Covered for CNRS staff and CNRS-contract students"}))
+        self.assertFalse(U.is_funded({"fee": "EUR 450"}))
+
+    def test_students(self):
+        self.assertTrue(U.detect_students("EUR 200; students EUR 150 until 1 Mar"))
+        self.assertTrue(U.detect_students("PhD and master's students are welcome to apply."))
+        self.assertFalse(U.detect_students("Invited talks on lattice QCD."))
+
+    def test_city(self):
+        self.assertEqual(U.clean_city("Boltzmannstr. 2, 85748 Garching"), "Garching")
+        self.assertEqual(U.clean_city("Bangkok"), "Bangkok")
+
+    def test_hep_dropped(self):
+        self.assertTrue(U.HEP_RE.search("The 60th Fermilab Users and Affiliates Meeting"))
+        self.assertFalse(U.topics_for("17th Pisa Meeting on Advanced Detectors"))
+
+
 class EndToEnd(unittest.TestCase):
     def test_main(self):
         tmp = Path(tempfile.mkdtemp())

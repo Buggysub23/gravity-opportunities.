@@ -46,6 +46,9 @@ TOPICS = {
     "collapse": r"gravitational collapse|core[- ]collapse|supernova|critical collapse|stellar collapse|kilonova|neutron[- ]star merger|merger remnant",
 }
 TOPIC_RE = {k: re.compile(v, re.I) for k, v in TOPICS.items()}
+HEP_RE = re.compile(r"particle physics|high[- ]energy physics|\bHEP\b|collider|\bLHC\b|hadron|lepton|\bQCD\b|electroweak|supersymmetr|"
+                    r"heavy[- ]ion|nuclear (?:physics|matter)|detectors?\b|flavou?r physics|neutrino physics|users (?:and affiliates )?meeting|"
+                    r"accelerator|quantum field theory|\bQFT\b|lattice|statistical mechanics|condensed matter|computing", re.I)
 GRAVITY_RE = re.compile(r"gravit|relativ|cosmolog|black[- ]hole|spacetime|einstein|astroparticle", re.I)
 
 
@@ -185,7 +188,37 @@ CUR = r"(?:EUR|€|USD|US\$|\$|CAD|GBP|£|INR|₹|Rs\.?|CHF|JPY|¥|AUD|NTD|BRL|S
 FEE_RE = re.compile(r"[^.]{0,80}\b(?:registration|conference|participation|school|workshop)?\s*fees?\b[^.]{0,120}", re.I)
 AMOUNT_RE = re.compile(CUR + r"\s?\d[\d,.]*|\d[\d,.]*\s?" + CUR, re.I)
 FREE_RE = re.compile(r"no (?:registration |conference |participation )?fee|free of charge|(?:registration|participation|attendance) is free|there is no fee|fee[- ]free", re.I)
-FUND_RE = re.compile(r"[^.]{0,60}\b(?:fully funded|stipend|scholarship|travel (?:grants?|support|funding)|financial support|support (?:for|is available)|accommodation (?:is |will be )?(?:covered|provided|offered)|(?:local|full) (?:support|expenses)|covers? (?:travel|accommodation|lodging|tuition))[^.]{0,100}", re.I)
+FUND_RE = re.compile(r"\b(?:fully[- ]funded|stipends?|scholarships?|studentships?|travel (?:grants?|support|funding)|financial support|"
+                     r"support (?:for (?:travel|participation|participants|students|accommodation|attendance)|is available|is provided|can be provided|will be provided)|"
+                     r"accommodation (?:is |will be )?(?:covered|provided|offered)|(?:local|full) (?:support|expenses)|"
+                     r"covers? (?:travel|accommodation|lodging|tuition)|subsistence|salary|tuition fees? (?:are |is )?(?:covered|waived|paid))", re.I)
+FUNDED_YES = re.compile(r"fully[- ]funded|stipend|scholarship|studentship|travel (?:and |& )?(?:lodging |accommodation )?(?:grants?|funding|support)|"
+                        r"lodging funding|financial support|support (?:is |can be |will be )?(?:available|provided|offered)|subsistence|allowance|"
+                        r"salary|tuition fees|fellowship|support for (?:travel|participation|participants|students|accommodation)|"
+                        r"accommodation (?:is |will be )?(?:covered|provided|offered)|covers? (?:travel|accommodation|lodging)|(?:local|full) (?:support|expenses)", re.I)
+STUDENT_RE = re.compile(r"(?:\bstudents?|early[- ]career|young researchers?)\b[^.]{0,40}\b(?:welcome|encouraged|invited|eligible|can apply|may apply)|"
+                        r"\bstudent (?:grants?|support|rates?|registration|fees?|bursar)|reduced (?:fee|rate|registration) for students|"
+                        r"\bstudents? (?:CAD|USD|EUR|GBP|INR|CHF|JPY|\$|€|£|\d)|"
+                        r"(?:for|aimed at|targeted at|open to|addressed to) (?:phd |doctoral |graduate |master'?s |advanced |undergraduate )?students|"
+                        r"\b(?:summer|winter|spring|autumn|doctoral|phd) school\b", re.I)
+
+
+def sentence_with(rx, text: str):
+    for sent in re.split(r"(?<=[.!?])\s+|\s*[\n•]\s*", re.sub(r"\s+", " ", text or "")):
+        if rx.search(sent):
+            return short(sent.strip(" ,;:-–"), 160)
+    return None
+
+
+def detect_students(text: str) -> bool:
+    return bool(STUDENT_RE.search(text or ""))
+
+
+def is_funded(it: dict) -> bool:
+    fund = it.get("funding") or ""
+    if fund and not re.match(r"\s*(?:none|no |not )", fund, re.I) and not re.search(r"\bstaff\b", fund, re.I) and FUNDED_YES.search(fund):
+        return True
+    return bool(re.match(r"\s*(?:free|no (?:registration |participation )?fee)", it.get("fee") or "", re.I))
 
 
 def detect_format(text: str):
@@ -210,8 +243,7 @@ def detect_fee(text: str):
 
 
 def detect_funding(text: str):
-    m = FUND_RE.search(text or "")
-    return short(m.group(0).strip(" ,;:"), 160) if m else None
+    return sentence_with(FUND_RE, text)
 
 
 def detect_who(text: str):
@@ -270,6 +302,15 @@ def safe_https(u: str | None) -> str | None:
     return u if u.startswith("https://") else None
 
 
+def clean_city(city: str) -> str:
+    """'Boltzmannstr. 2, 85748 Garching' -> 'Garching' (INSPIRE sometimes stores a street address)."""
+    if not re.search(r"\d", city or ""):
+        return city
+    last = re.sub(r"^[\d\s\-]+", "", city.split(",")[-1]).strip()
+    last = re.split(r"\s+\d", last)[0].strip(" ,-")
+    return last or city
+
+
 # ---------------------------------------------------------------- sources
 def src_inspire_conferences(today: dt.date):
     """INSPIRE-HEP conference database (JSON API)."""
@@ -299,13 +340,17 @@ def _inspire_conf_query(q, seen):
             desc = strip_html((md.get("short_description") or {}).get("value", ""))
             kw = " ".join(k.get("value", "") for k in md.get("keywords", []))
             text = " ".join([title, desc, kw, " ".join(a for a in md.get("acronyms", []))])
-            tps = topics_for(text)
-            if not tps and "Gravitation and Cosmology" in cats and GRAVITY_RE.search(title):
-                tps = ["general"]
-            elif not tps:
-                continue  # astrophysics meeting with none of the user's topics
+            # Judge relevance by the title and INSPIRE keywords only: descriptions of particle-physics
+            # meetings often mention dark matter or cosmology in passing.
+            head = " ".join([title, kw, " ".join(md.get("acronyms", []))])
+            if topics_for(head):
+                tps = topics_for(text)
+            elif GRAVITY_RE.search(title) and not HEP_RE.search(title):
+                tps = topics_for(text) or ["general"]
+            else:
+                continue
             addr = (md.get("addresses") or [{}])[0]
-            city = ", ".join(addr.get("cities") or [])
+            city = clean_city(", ".join(addr.get("cities") or []))
             country = addr.get("country") or ""
             online = bool(re.search(r"online|virtual", f"{city} {title} {kw}", re.I))
             cn = md.get("control_number")
@@ -320,6 +365,7 @@ def _inspire_conf_query(q, seen):
                 "eligibility": short(desc, 200), "topics": tps,
                 "format": "online" if online else detect_format(desc), "fee": detect_fee(desc),
                 "funding": detect_funding(desc), "masters": detect_who(desc)[0], "international": detect_who(desc)[1],
+                "students": detect_students(title + ". " + desc),
                 "url": official or inspire_page, "source": inspire_page,
             })
         url = (data.get("links") or {}).get("next")
@@ -357,12 +403,12 @@ def _inspire_jobs_query(q, seen):
                 continue
             desc = strip_html(md.get("description", ""))
             cats = md.get("arxiv_categories") or []
-            tps = topics_for(title + " " + desc)
-            if not tps:
-                if "gr-qc" in cats and GRAVITY_RE.search(title + " " + desc):
-                    tps = ["general"]
-                else:
-                    continue
+            if topics_for(title) or (GRAVITY_RE.search(title) and (not HEP_RE.search(title) or topics_for(desc))):
+                tps = topics_for(title + " " + desc) or ["general"]
+            elif not HEP_RE.search(title) and len(topics_for(desc)) >= 2:
+                tps = topics_for(desc)  # generic title ("PhD positions"), clearly on-topic description
+            else:
+                continue
             insts = ", ".join(i.get("value", "") for i in md.get("institutions", []))
             regions = md.get("regions") or []
             cn = md.get("control_number")
@@ -502,6 +548,7 @@ def rss_items(feed_url: str, kind_default: str):
             "eligibility": short(text, 220), "topics": tps,
             "format": None if kind == "phd" else detect_format(text), "fee": detect_fee(text),
             "funding": detect_funding(text), "masters": detect_who(text)[0], "international": detect_who(text)[1],
+            "students": detect_students(name + ". " + text),
             "url": official_link(it["html"]) or it["link"], "source": it["link"],
             "_posted": iso(pub_date(it["pubDate"])), "_raw_title": it["title"],
         })
@@ -654,6 +701,9 @@ def merge(manual: list, scraped: list, previous: dict, today: dt.date):
             return False
         it["origin"] = origin
         it["id"] = key_u or key_t
+        if it.get("students") is None:
+            it["students"] = detect_students(" ".join(str(it.get(k) or "") for k in ("title", "eligibility", "who_note", "fee", "funding")))
+        it["funded"] = is_funded(it)
         prev = previous.get(it["id"])
         it["first_seen"] = (prev or {}).get("first_seen") or it.get("_posted") or today.isoformat()
         it.pop("_posted", None)
