@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gravity & cosmology opportunities</title>
 <meta name="description" content="Open conferences, workshops, schools, internships and PhD positions worldwide in gravitational waves, tests of GR, waveform systematics, early-Universe cosmology, modified gravity, black holes, dark energy and dark matter, and gravitational collapse. Updated every day.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -17,6 +16,9 @@
       <h1>Gravity &amp; cosmology opportunities</h1>
       <p class="lede">Conferences, workshops, schools, internships and PhD positions worldwide, nearest deadline first. Refreshed every morning.</p>
       <p class="meta" id="meta">Loading listings…</p>
+      <div class="theme" role="group" aria-label="Colour theme">
+        <button type="button" data-theme="auto">Auto</button><button type="button" data-theme="light">Light</button><button type="button" data-theme="dark">Dark</button>
+      </div>
     </div>
     <svg class="chirp" viewBox="0 0 520 160" role="img" aria-label="A gravitational-wave chirp: the wave speeds up and grows until merger">
       <defs>
@@ -36,8 +38,12 @@
     <label class="search"><span class="vh">Search</span>
       <input id="q" type="search" placeholder="Search title, host, place, topic…" autocomplete="off">
     </label>
-    <label class="sel"><span>Topic</span><select id="topic"></select></label>
     <label class="sel"><span>Region</span><select id="region"></select></label>
+    <label class="sel"><span>Format</span>
+      <select id="format">
+        <option value="">Any format</option><option value="in person">In person</option><option value="online">Online</option><option value="hybrid">Hybrid</option>
+      </select>
+    </label>
     <label class="sel"><span>Deadline</span>
       <select id="within">
         <option value="">Any time</option><option value="14">Within 2 weeks</option>
@@ -51,11 +57,19 @@
     </label>
   </div>
   <div class="row chips" id="types" role="group" aria-label="Type"></div>
+  <div class="row chips topicchips" id="topics" role="group" aria-label="Topic"></div>
   <div class="row small">
     <label class="chk"><input type="checkbox" id="nodl" checked> Include items with no fixed deadline</label>
+    <label class="chk"><input type="checkbox" id="masters"> Open to master's students</label>
+    <label class="chk"><input type="checkbox" id="onlynew"> Only new since my last visit</label>
     <span id="count" aria-live="polite"></span>
     <button id="reset" type="button" class="link">Clear filters</button>
   </div>
+</section>
+
+<section class="band-tight soon" id="soon" hidden aria-labelledby="soon-h">
+  <h2 id="soon-h">Closing in the next two weeks</h2>
+  <ol id="soonlist" class="soonlist"></ol>
 </section>
 
 <main class="band-tight">
@@ -65,6 +79,7 @@
 
 <footer class="foot band-tight">
   <h2>Where these come from</h2>
+  <p>Each listing shows the deadline, the format, the fee, any funding, and who can apply, exactly as the official page states them; "not stated" means the page doesn't say. "In person" means a venue is given and no online option is mentioned. The <b>New</b> label marks listings added since your last visit; this is remembered only in your own browser. "Add to calendar" saves the deadline as a calendar file with a reminder a week before.</p>
   <p>Hand-checked entries are kept in <code>data/manual.json</code>. A script runs every morning and adds open items from the sources below, keeps only the topics this site covers, removes duplicates, and hides anything whose deadline or start date has passed. Dates read automatically from announcements can be wrong, so always confirm on the official page before applying.</p>
   <ul id="sources" class="sources"></ul>
 </footer>

@@ -2,7 +2,7 @@
 VOICE: a precise, calm reference sheet for a working physicist; no decoration beyond the signal.
 IDEA: an instrument datasheet for a detector run: one cobalt title strip, then a dense, exact table of entries.
 PICTURE: a gravitational-wave chirp across the title strip, rising in frequency into merger and ringdown.
-COLOUR and TYPE: cobalt #1240e0 strip, white page, black ink, pale #eef2ff zones; Space Grotesk 600 titles, Inter text.
+COLOUR and TYPE: cobalt #1240e0 strip, white page, black ink, pale #eef2ff zones; the visitor's own system fonts (nothing loaded from outside).
 LAYOUT: full-width strip, then filters, then a single column of entries with the deadline hanging on the left.
 */
 :root{color-scheme:light dark;
@@ -10,8 +10,8 @@ LAYOUT: full-width strip, then filters, then a single column of entries with the
   --zone:light-dark(#eef2ff,#131a2e);--line:light-dark(#dfe3ee,#232b42);--cobalt:#1240e0;--cobalt-ink:light-dark(#1240e0,#8ea8ff);
   --hot:light-dark(#c4161c,#ff7a7a);--warm:light-dark(#9a5b00,#f3b85a)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:inherit;font-weight:650;letter-spacing:-.01em;margin:0}
 a{color:var(--cobalt-ink)}
 code{font-size:.92em;overflow-wrap:anywhere}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -43,7 +43,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 
 .list{list-style:none;margin:0;padding:0}
 .item{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 22px;padding:18px 0;border-bottom:1px solid var(--line)}
-.dl{font-family:"Space Grotesk",Inter,sans-serif}
+.dl{font-variant-numeric:tabular-nums}
 .dl .d{font-size:22px;font-weight:600;line-height:1.1;white-space:nowrap}
 .dl .l{font-size:13px;color:var(--mute);white-space:nowrap}
 .dl.hot .d,.dl.hot .l{color:var(--hot)}
@@ -62,6 +62,13 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .topics{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .topics span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--mute)}
 .src{font-size:13px;margin-top:8px}
+.grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:10px 0 0;padding:10px 12px;background:var(--zone);border-radius:8px;font-size:14px}
+.grid dt{color:var(--mute)}
+.grid dd{margin:0}
+.grid dd.ns{color:var(--mute);font-style:italic}
+.cal{margin-top:10px;font:inherit;font-size:13px;min-height:36px;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--cobalt-ink);cursor:pointer;white-space:nowrap}
+.cal:hover{border-color:var(--cobalt-ink)}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.grid dt{margin-top:4px}.cal{margin:0 0 0 auto}}
 .empty{padding:40px 0;color:var(--mute);text-align:center}
 @media(max-width:600px){.item{grid-template-columns:1fr}.dl{display:flex;gap:10px;align-items:baseline}#count{margin-left:0;width:100%}}
 
@@ -71,3 +78,28 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .sources{padding-left:18px}
 .sources .bad{color:var(--hot)}
 @media(prefers-reduced-motion:no-preference){#wave{stroke-dasharray:2600;stroke-dashoffset:2600;animation:draw 2.4s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}}
+
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.theme{display:inline-flex;margin-top:14px;border:1px solid rgba(255,255,255,.5);border-radius:8px;overflow:hidden}
+.theme button{font:inherit;font-size:13px;min-height:36px;padding:4px 12px;background:transparent;color:#fff;border:0;cursor:pointer}
+.theme button+button{border-left:1px solid rgba(255,255,255,.5)}
+.theme button[aria-pressed=true]{background:#fff;color:var(--cobalt)}
+.topicchips button{font-size:13px;min-height:36px}
+.topicchips button[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.soon{padding-bottom:0}
+.soon h2{font-size:18px;margin-bottom:8px}
+.soonlist{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.soonlist li{display:grid;grid-template-columns:70px minmax(0,1fr) max-content;gap:12px;align-items:baseline;padding:10px 14px;background:var(--zone)}
+.soonlist li+li{border-top:1px solid var(--line)}
+.soonlist a{color:var(--ink);font-weight:550}
+.sd{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sl{font-size:13px;color:var(--warm);white-space:nowrap}.sl.hot{color:var(--hot);font-weight:600}
+@media(max-width:600px){
+  .controls{position:static}
+  .list{display:grid;gap:12px}
+  .item{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  .soonlist li{grid-template-columns:56px minmax(0,1fr);}
+  .soonlist .sl{grid-column:2}
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  .chips button{flex:none}
+}

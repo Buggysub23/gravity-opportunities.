@@ -20,7 +20,12 @@
     "modgrav",
     "dark"
    ],
-   "url": "https://www.sfu.ca/physics/cosmology/TestingGravity2027/"
+   "url": "https://www.sfu.ca/physics/cosmology/TestingGravity2027/",
+   "format": "in person",
+   "fee": "CAD 500; students CAD 300 (rates after 30 Nov). School add-on CAD 25",
+   "funding": null,
+   "masters": "open",
+   "international": "open"
   },
   {
    "type": "conference",
@@ -38,7 +43,12 @@
     "early",
     "general"
    ],
-   "url": "https://www.resceu.s.u-tokyo.ac.jp/symposium/gravity2027/index.html"
+   "url": "https://www.resceu.s.u-tokyo.ac.jp/symposium/gravity2027/index.html",
+   "format": "in person",
+   "fee": "Amount not stated; payment due 15 Jan 2027",
+   "funding": null,
+   "masters": "open",
+   "international": "open"
   },
   {
    "type": "school",
@@ -56,7 +66,12 @@
     "gw",
     "bh"
    ],
-   "url": "https://indico.global/event/17396/"
+   "url": "https://indico.global/event/17396/",
+   "format": "in person",
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": "open"
   },
   {
    "type": "workshop",
@@ -77,7 +92,12 @@
     "gw",
     "collapse"
    ],
-   "url": "https://indico.global/event/18561/overview"
+   "url": "https://indico.global/event/18561/overview",
+   "format": "in person",
+   "fee": "USD 200; students USD 50 (non-Brazilians)",
+   "funding": null,
+   "masters": "open",
+   "international": "open"
   },
   {
    "type": "workshop",
@@ -95,7 +115,12 @@
     "dark",
     "modgrav"
    ],
-   "url": "https://indico.cern.ch/event/1747734/"
+   "url": "https://indico.cern.ch/event/1747734/",
+   "format": "in person",
+   "fee": "EUR 200; students EUR 150 until 1 Mar 2027, then EUR 250 / 200",
+   "funding": null,
+   "masters": "open",
+   "international": "open"
   },
   {
    "type": "conference",
@@ -106,15 +131,20 @@
    "region": "Asia",
    "start": "2027-07-19",
    "end": "2027-07-23",
-   "deadline": null,
-   "deadline_note": "See Important Dates on the event page",
+   "deadline": "2027-03-19",
+   "deadline_note": "Abstracts and early-bird registration (registration closes 21 May 2027)",
    "eligibility": "Open registration.",
    "topics": [
     "early",
     "dark",
     "gw"
    ],
-   "url": "https://indico.cern.ch/event/1720411/overview"
+   "url": "https://indico.cern.ch/event/1720411/overview",
+   "format": "in person",
+   "fee": "USD 150; students USD 100 until 19 Mar 2027, then USD 200 / 125",
+   "funding": null,
+   "masters": "open",
+   "international": "open"
   },
   {
    "type": "conference",
@@ -133,7 +163,12 @@
     "early",
     "gw"
    ],
-   "url": "https://indico.cern.ch/event/1561485/overview"
+   "url": "https://indico.cern.ch/event/1561485/overview",
+   "format": "in person",
+   "fee": "EUR 450",
+   "funding": null,
+   "masters": "open",
+   "international": "open"
   },
   {
    "type": "conference",
@@ -153,7 +188,12 @@
     "early",
     "gw"
    ],
-   "url": "https://indico.global/event/17503/"
+   "url": "https://indico.global/event/17503/",
+   "format": "in person",
+   "fee": "EUR 300 (includes lunches and social dinner)",
+   "funding": null,
+   "masters": "open",
+   "international": "open"
   },
   {
    "type": "workshop",
@@ -172,7 +212,12 @@
     "bh",
     "gw"
    ],
-   "url": "https://www.ggi.infn.it/single-workshop.php?id=574"
+   "url": "https://www.ggi.infn.it/single-workshop.php?id=574",
+   "format": "in person",
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null
   },
   {
    "type": "school",
@@ -191,7 +236,12 @@
     "bh",
     "waveform"
    ],
-   "url": "https://the-center-of-gravity.com/features/the-school-on-gravity-from-commotion-to-locomotion-2027/registration/"
+   "url": "https://the-center-of-gravity.com/features/the-school-on-gravity-from-commotion-to-locomotion-2027/registration/",
+   "format": "in person",
+   "fee": null,
+   "funding": "None mentioned; participants book their own accommodation",
+   "masters": "yes",
+   "international": null
   },
   {
    "type": "conference",
@@ -210,7 +260,12 @@
     "tests",
     "bh"
    ],
-   "url": "https://www.lisamission.org/17th-amaldi-conference-on-gravitational-waves-june-21-26th-2027-in-gorlitz-germany/"
+   "url": "https://www.lisamission.org/17th-amaldi-conference-on-gravitational-waves-june-21-26th-2027-in-gorlitz-germany/",
+   "format": "in person",
+   "fee": "Not yet announced",
+   "funding": null,
+   "masters": "open",
+   "international": "open"
   },
   {
    "type": "school",
@@ -229,7 +284,13 @@
     "tests",
     "bh"
    ],
-   "url": "https://indico.in2p3.fr/event/39154/"
+   "url": "https://indico.in2p3.fr/event/39154/",
+   "format": "in person",
+   "fee": "EUR 2,200 including 4 weeks of accommodation and meals",
+   "funding": "Covered for CNRS staff and CNRS-contract students",
+   "masters": "yes",
+   "international": null,
+   "format_note": "Full four weeks on site"
   },
   {
    "type": "school",
@@ -248,7 +309,13 @@
     "bh",
     "gw"
    ],
-   "url": "https://icerm.brown.edu/program/topical_workshop/tw-27-ses2"
+   "url": "https://icerm.brown.edu/program/topical_workshop/tw-27-ses2",
+   "format": "in person",
+   "fee": null,
+   "funding": "Some travel and lodging funding may be offered (up to USD 2,000 from Asia)",
+   "masters": null,
+   "international": "open",
+   "format_note": "Organisers' announcement says lectures may be streamed"
   },
   {
    "type": "conference",
@@ -267,7 +334,12 @@
     "collapse",
     "tests"
    ],
-   "url": "https://www.int.washington.edu/programs-and-workshops/int-28"
+   "url": "https://www.int.washington.edu/programs-and-workshops/int-28",
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null
   },
   {
    "type": "conference",
@@ -287,7 +359,13 @@
     "modgrav",
     "gw"
    ],
-   "url": "https://www.blackholes.science/index.html"
+   "url": "https://www.blackholes.science/index.html",
+   "format": "in person",
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "format_note": "Limited places, first come first served"
   },
   {
    "type": "conference",
@@ -305,7 +383,12 @@
     "dark",
     "early"
    ],
-   "url": "https://www.vaticanobservatory.va/en/iau-2027-fm6"
+   "url": "https://www.vaticanobservatory.va/en/iau-2027-fm6",
+   "format": "in person",
+   "fee": "IAU General Assembly fee (early-bird rate until 5 Mar 2027)",
+   "funding": "IAU travel grants: apply by 15 Jan 2027",
+   "masters": "open",
+   "international": "open"
   },
   {
    "type": "conference",
@@ -324,7 +407,12 @@
     "early",
     "modgrav"
    ],
-   "url": "https://ibericos2027.tecnico.ulisboa.pt"
+   "url": "https://ibericos2027.tecnico.ulisboa.pt",
+   "format": "in person",
+   "fee": "EUR 70 (EUR 120 with conference dinner)",
+   "funding": null,
+   "masters": "open",
+   "international": "open"
   },
   {
    "type": "conference",
@@ -341,7 +429,13 @@
    "topics": [
     "general"
    ],
-   "url": "https://www.thphys.uni-heidelberg.de/~qg2027/"
+   "url": "https://www.thphys.uni-heidelberg.de/~qg2027/",
+   "format": "in person",
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "format_note": "Registration needs organisers' approval"
   },
   {
    "type": "conference",
@@ -361,7 +455,12 @@
     "collapse",
     "general"
    ],
-   "url": "https://www.ozgrav.org/34th-texas-symposium/"
+   "url": "https://www.ozgrav.org/34th-texas-symposium/",
+   "format": "in person",
+   "fee": "Not yet announced",
+   "funding": null,
+   "masters": "open",
+   "international": "open"
   },
   {
    "type": "phd",
@@ -380,7 +479,13 @@
     "early",
     "modgrav"
    ],
-   "url": "https://www.qmul.ac.uk/spcs/astro/teaching/phd-programme/available-projects/gravitational-wave-cosmology/index.html"
+   "url": "https://www.qmul.ac.uk/spcs/astro/teaching/phd-programme/available-projects/gravitational-wave-cosmology/index.html",
+   "format": null,
+   "fee": null,
+   "funding": "STFC studentship, 3.5 years; covers home tuition fees",
+   "masters": "yes",
+   "international": "limited",
+   "who_note": "Needs an MSc or MRes; overseas applicants only if exceptional"
   },
   {
    "type": "phd",
@@ -399,7 +504,12 @@
     "gw",
     "bh"
    ],
-   "url": "https://web.uri.edu/gravity/phd-openings/"
+   "url": "https://web.uri.edu/gravity/phd-openings/",
+   "format": null,
+   "fee": null,
+   "funding": "Described as fully funded",
+   "masters": null,
+   "international": null
   },
   {
    "type": "phd",
@@ -419,7 +529,12 @@
     "early"
    ],
    "url": "https://www.mff.cuni.cz/en/physicsphd/f1/program-overview",
-   "source": "https://hyperspace.uni-frankfurt.de/2026/12/11/phd-positions-in-theory-and-observations-prague-czechia/"
+   "source": "https://hyperspace.uni-frankfurt.de/2026/12/11/phd-positions-in-theory-and-observations-prague-czechia/",
+   "format": null,
+   "fee": null,
+   "funding": "Government stipend plus grants or fellowships; symbolic tuition for foreign students",
+   "masters": null,
+   "international": "yes"
   },
   {
    "type": "phd",
@@ -438,7 +553,12 @@
     "bh",
     "tests"
    ],
-   "url": "https://hyperspace.uni-frankfurt.de/2026/11/19/phd-positions-in-gravitational-physics-lisbon-portugal/"
+   "url": "https://hyperspace.uni-frankfurt.de/2026/11/19/phd-positions-in-gravitational-physics-lisbon-portugal/",
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null
   },
   {
    "type": "phd",
@@ -456,7 +576,12 @@
     "general",
     "dark"
    ],
-   "url": "https://hyperspace.uni-frankfurt.de/2026/11/13/phd-position-in-particle-and-gravitational-physics-southampton-uk/"
+   "url": "https://hyperspace.uni-frankfurt.de/2026/11/13/phd-position-in-particle-and-gravitational-physics-southampton-uk/",
+   "format": null,
+   "fee": null,
+   "funding": "Four years: UK tuition fees and tax-free stipend",
+   "masters": null,
+   "international": null
   },
   {
    "type": "internship",
@@ -475,7 +600,13 @@
     "gw",
     "early"
    ],
-   "url": "https://www.icts.res.in/opportunities/snbhatt2027"
+   "url": "https://www.icts.res.in/opportunities/snbhatt2027",
+   "format": "in person",
+   "fee": null,
+   "funding": null,
+   "masters": "yes",
+   "international": "yes",
+   "who_note": "Master's students only if not in their final year by May 2027"
   },
   {
    "type": "internship",
@@ -492,7 +623,13 @@
    "topics": [
     "gw"
    ],
-   "url": "https://www.gw.iucaa.in/ligo-surf-program/"
+   "url": "https://www.gw.iucaa.in/ligo-surf-program/",
+   "format": "in person",
+   "fee": null,
+   "funding": null,
+   "masters": "no",
+   "international": "limited",
+   "who_note": "Undergraduates at Indian institutions only"
   },
   {
    "type": "internship",
@@ -510,7 +647,13 @@
     "gw",
     "waveform"
    ],
-   "url": "https://www.cardiff.ac.uk/physics-astronomy/research/research-opportunities/summer-research-internships-in-gravitational-wave-astronomy"
+   "url": "https://www.cardiff.ac.uk/physics-astronomy/research/research-opportunities/summer-research-internships-in-gravitational-wave-astronomy",
+   "format": "in person",
+   "fee": null,
+   "funding": "Subsistence allowance",
+   "masters": "no",
+   "international": "yes",
+   "who_note": "Undergraduates only"
   },
   {
    "type": "internship",
@@ -527,7 +670,20 @@
    "topics": [
     "gw"
    ],
-   "url": "https://www.aei.mpg.de/43630/student-internships-in-gravitational-wave-searches-and-observations"
+   "url": "https://www.aei.mpg.de/43630/student-internships-in-gravitational-wave-searches-and-observations",
+   "format": "in person",
+   "fee": null,
+   "funding": "Support available on request",
+   "masters": "no",
+   "international": null,
+   "who_note": "Undergraduates who haven't finished their degree"
   }
- ]
+ ],
+ "_fields": {
+  "format": "in person | online | hybrid | null (not stated). 'in person' means a venue is given and no online option is mentioned.",
+  "fee": "text, or null when the page states none",
+  "funding": "text, or null when not stated",
+  "masters": "yes | no | open (open registration, no limits stated) | null",
+  "international": "yes | no | limited | open | null"
+ }
 }

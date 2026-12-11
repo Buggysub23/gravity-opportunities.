@@ -174,6 +174,56 @@ def short(s: str, n: int = 220) -> str:
     return s if len(s) <= n else s[: n - 1].rsplit(" ", 1)[0] + "…"
 
 
+
+# ---------------------------------------------------------------- format, fee, funding, who can apply
+CUR = r"(?:EUR|€|USD|US\$|\$|CAD|GBP|£|INR|₹|Rs\.?|CHF|JPY|¥|AUD|NTD|BRL|SEK|DKK|NOK|PLN|CZK)"
+FEE_RE = re.compile(r"[^.]{0,80}\b(?:registration|conference|participation|school|workshop)?\s*fees?\b[^.]{0,120}", re.I)
+AMOUNT_RE = re.compile(CUR + r"\s?\d[\d,.]*|\d[\d,.]*\s?" + CUR, re.I)
+FREE_RE = re.compile(r"no (?:registration |conference |participation )?fee|free of charge|(?:registration|participation|attendance) is free|there is no fee|fee[- ]free", re.I)
+FUND_RE = re.compile(r"[^.]{0,60}\b(?:fully funded|stipend|scholarship|travel (?:grants?|support|funding)|financial support|support (?:for|is available)|accommodation (?:is |will be )?(?:covered|provided|offered)|(?:local|full) (?:support|expenses)|covers? (?:travel|accommodation|lodging|tuition))[^.]{0,100}", re.I)
+
+
+def detect_format(text: str):
+    t = text or ""
+    if re.search(r"\bhybrid\b", t, re.I):
+        return "hybrid"
+    if re.search(r"\b(?:fully |held )?online\b|\bvirtual (?:event|conference|meeting|workshop|school)|\bvia zoom\b|\bon zoom\b", t, re.I) and not re.search(r"\bin[- ]person\b|\bon[- ]site\b", t, re.I):
+        return "online"
+    if re.search(r"\bin[- ]person\b|\bon[- ]site\b", t, re.I):
+        return "in person"
+    return None
+
+
+def detect_fee(text: str):
+    t = text or ""
+    if FREE_RE.search(t):
+        return "Free (no fee stated in the announcement)"
+    for m in FEE_RE.finditer(t):
+        if AMOUNT_RE.search(m.group(0)):
+            return short(m.group(0).strip(" ,;:"), 140)
+    return None
+
+
+def detect_funding(text: str):
+    m = FUND_RE.search(text or "")
+    return short(m.group(0).strip(" ,;:"), 160) if m else None
+
+
+def detect_who(text: str):
+    t = text or ""
+    masters = None
+    if re.search(r"master'?s(?: degree)? students?|M\.?Sc\.? students?|master students?|MSc students", t, re.I):
+        masters = "yes"
+    elif re.search(r"undergraduates? only|only (?:for )?undergraduates?", t, re.I):
+        masters = "no"
+    intl = None
+    if re.search(r"(?:any|all) nationalit|international (?:students|applicants|candidates) (?:are )?(?:welcome|eligible|encouraged)|regardless of nationality|worldwide|open to (?:all|international)", t, re.I):
+        intl = "yes"
+    elif re.search(r"(?:UK|US|EU|home) (?:students|applicants|nationals) only|only (?:UK|US|EU|home) (?:students|applicants)|citizens? (?:only|or permanent residents)", t, re.I):
+        intl = "limited"
+    return masters, intl
+
+
 # ---------------------------------------------------------------- http
 def get(url: str) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json, application/rss+xml, text/xml, */*"})
@@ -253,6 +303,8 @@ def src_inspire_conferences(today: dt.date):
                 "start": md.get("opening_date"), "end": md.get("closing_date"), "deadline": None,
                 "deadline_note": "Check the event page for registration and abstract dates",
                 "eligibility": short(desc, 200), "topics": tps,
+                "format": "online" if online else detect_format(desc), "fee": detect_fee(desc),
+                "funding": detect_funding(desc), "masters": detect_who(desc)[0], "international": detect_who(desc)[1],
                 "url": official or inspire_page, "source": inspire_page,
             })
         url = (data.get("links") or {}).get("next")
@@ -296,6 +348,9 @@ def src_inspire_jobs(today: dt.date):
                 "start": None, "end": None, "deadline": md.get("deadline_date"),
                 "deadline_note": "Application deadline listed on INSPIRE",
                 "eligibility": short(desc, 220), "topics": tps,
+                "format": None, "fee": detect_fee(desc), "funding": detect_funding(desc),
+                "masters": "yes" if "MASTER" in ranks else ("no" if ranks == ["UNDERGRADUATE"] else detect_who(desc)[0]),
+                "international": detect_who(desc)[1],
                 "url": official or page, "source": page,
             })
         url = (data.get("links") or {}).get("next")
@@ -378,6 +433,8 @@ def rss_items(feed_url: str, kind_default: str):
             "region": region_for(country), "start": iso(start), "end": iso(end), "deadline": iso(deadline),
             "deadline_note": "Deadline read automatically from the announcement; check the page" if deadline else "No deadline found in the announcement; check the page",
             "eligibility": short(text, 220), "topics": tps,
+            "format": None if kind == "phd" else detect_format(text), "fee": detect_fee(text),
+            "funding": detect_funding(text), "masters": detect_who(text)[0], "international": detect_who(text)[1],
             "url": official_link(it["html"]) or it["link"], "source": it["link"],
             "_posted": iso(pub_date(it["pubDate"])),
         })

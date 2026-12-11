@@ -47,6 +47,24 @@ class Dates(unittest.TestCase):
         self.assertIsNone(U.find_deadline("Held on 3 March 2027."))
 
 
+class Fields(unittest.TestCase):
+    def test_format(self):
+        self.assertEqual(U.detect_format("The meeting will be hybrid."), "hybrid")
+        self.assertEqual(U.detect_format("Held online via Zoom."), "online")
+        self.assertEqual(U.detect_format("An in-person workshop."), "in person")
+        self.assertIsNone(U.detect_format("A workshop in Rome."))
+
+    def test_fee(self):
+        self.assertIn("EUR 150", U.detect_fee("The registration fee is EUR 150 for students."))
+        self.assertTrue(U.detect_fee("There is no registration fee.").startswith("Free"))
+        self.assertIsNone(U.detect_fee("Fees will be announced."))
+
+    def test_funding_and_who(self):
+        self.assertIn("stipend", U.detect_funding("The position comes with a monthly stipend of 2000."))
+        self.assertEqual(U.detect_who("Master's students and PhD students are welcome. Open to all nationalities."), ("yes", "yes"))
+        self.assertEqual(U.detect_who("UK students only."), (None, "limited"))
+
+
 class Sources(unittest.TestCase):
     def setUp(self):
         self._get = U.get

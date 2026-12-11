@@ -4,7 +4,7 @@ A small website that lists open **conferences, workshops, schools, internships a
 
 gravitational waves and tests of General Relativity · waveform systematics · early-Universe cosmology · modified gravity · black holes · dark energy and dark matter · gravitational collapse · gravitational physics generally.
 
-It sorts by nearest deadline, lets you search and filter by type, topic, region and deadline, and hides anything whose deadline or start date has passed. Every morning a free GitHub Actions job fetches new listings and saves them, so the site updates itself. It needs no server, no paid service and no API keys.
+Each listing shows the deadline, format (in person, online or hybrid), fee, funding, and whether master's students and international applicants can apply ("not stated" when the official page doesn't say). It sorts by nearest deadline, lets you search and filter by type, topic, region, format, deadline and "open to master's students", marks what is new since your last visit, offers an add-to-calendar file for each deadline, and hides anything whose deadline or start date has passed. Every morning a free GitHub Actions job fetches new listings and saves them, so the site updates itself. It needs no server, no paid service and no API keys.
 
 ## What is in this folder
 
@@ -15,7 +15,7 @@ It sorts by nearest deadline, lets you search and filter by type, topic, region 
 | `data/listings.json` | The list the website shows. The daily job rewrites it. |
 | `scraper/update.py` | The daily job: reads the sources, keeps matching topics, removes duplicates and expired items. Python standard library only. |
 | `scraper/test_update.py`, `scraper/fixtures/` | Offline tests that run before every update. |
-| `.github/workflows/update.yml` | Runs the job every day at 00:30 UTC (6:00 AM India time), and lets you run it by hand. |
+| `.github/workflows/update.yml` | Runs the job every day at 00:30 UTC, whenever `data/manual.json` or the script changes, and by hand. |
 
 ## Setting it up on GitHub (about 10 minutes)
 
@@ -53,7 +53,7 @@ Deadlines read automatically from announcements can occasionally be wrong. Alway
 Add a block like this inside `"items"` in `data/manual.json` (GitHub lets you edit the file in the browser with the pencil icon):
 
 ```json
-{"type":"school","title":"Example School on Black Holes","host":"Example Institute","location":"Pune","country":"India","region":"Asia","start":"2027-06-01","end":"2027-06-10","deadline":"2027-03-01","deadline_note":"Application","eligibility":"Master's and PhD students","topics":["bh","gw"],"url":"https://example.org/school"}
+{"type":"school","title":"Example School on Black Holes","host":"Example Institute","location":"Geneva","country":"Switzerland","region":"Europe","start":"2027-06-01","end":"2027-06-10","deadline":"2027-03-01","deadline_note":"Application","eligibility":"Master's and PhD students","topics":["bh","gw"],"url":"https://example.org/school"}
 ```
 
 - `type`: `conference`, `workshop`, `school`, `internship` or `phd`
@@ -62,6 +62,13 @@ Add a block like this inside `"items"` in `data/manual.json` (GitHub lets you ed
 - Dates are `YYYY-MM-DD`; use `null` when unknown. The link must start with `https://`.
 
 The change shows on the site after the next daily run, or straight away if you run **Actions → Update listings → Run workflow**.
+
+## Safety and privacy
+
+- Text from the sources is always shown as plain text, never as web-page code, and only `https://` links are made clickable.
+- The page loads nothing from other websites: no outside scripts, fonts, trackers or analytics. A content security policy in `index.html` blocks anything else.
+- The "New" labels, your filters and the list of listings you've seen are kept only in your own browser.
+- The daily job uses no third-party actions and no secrets. It uses GitHub's built-in short-lived token, limited to writing this repository's files, and it only changes `data/listings.json`.
 
 ## If the daily job stops
 
