@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T13:04:59Z",
+ "updated": "2026-12-11T13:06:59Z",
  "count": 96,
  "sources": [
   {
@@ -51,13 +51,19 @@
    "name": "EGO / Virgo / Einstein Telescope (Indico)",
    "url": "https://indico.ego-gw.it/category/0/",
    "ok": true,
-   "found": 0
+   "found": 0,
+   "events_in_calendar": 14,
+   "upcoming": 9,
+   "looks_like_calendar": true
   },
   {
    "name": "Perimeter Institute (Indico)",
    "url": "https://events.perimeterinstitute.ca/category/0/",
    "ok": true,
-   "found": 0
+   "found": 0,
+   "events_in_calendar": 167,
+   "upcoming": 85,
+   "looks_like_calendar": true
   },
   {
    "name": "Nikhef (Indico)",
@@ -71,13 +77,19 @@
    "name": "Nordita (Indico)",
    "url": "https://indico.fysik.su.se/category/0/",
    "ok": true,
-   "found": 0
+   "found": 0,
+   "events_in_calendar": 107,
+   "upcoming": 64,
+   "looks_like_calendar": true
   },
   {
    "name": "GSSI L'Aquila (Indico)",
    "url": "https://indico.gssi.it/category/0/",
    "ok": true,
-   "found": 0
+   "found": 0,
+   "events_in_calendar": 45,
+   "upcoming": 35,
+   "looks_like_calendar": true
   },
   {
    "name": "SISSA Trieste (Indico)",
@@ -91,13 +103,19 @@
    "name": "Niels Bohr Institute (Indico)",
    "url": "https://indico.nbi.ku.dk/category/0/",
    "ok": true,
-   "found": 0
+   "found": 0,
+   "events_in_calendar": 10,
+   "upcoming": 5,
+   "looks_like_calendar": true
   },
   {
    "name": "Kavli IPMU (Indico)",
    "url": "https://indico.ipmu.jp/category/0/",
    "ok": true,
-   "found": 0
+   "found": 0,
+   "events_in_calendar": 7,
+   "upcoming": 4,
+   "looks_like_calendar": true
   },
   {
    "name": "IFIC Valencia (Indico)",
@@ -118,13 +136,19 @@
    "name": "IN2P3 France (Indico)",
    "url": "https://indico.in2p3.fr/category/0/",
    "ok": true,
-   "found": 2
+   "found": 2,
+   "events_in_calendar": 298,
+   "upcoming": 178,
+   "looks_like_calendar": true
   },
   {
    "name": "CNRS mathematics (Indico)",
    "url": "https://indico.math.cnrs.fr/category/0/",
    "ok": true,
-   "found": 1
+   "found": 1,
+   "events_in_calendar": 804,
+   "upcoming": 511,
+   "looks_like_calendar": true
   }
  ],
  "items": [
