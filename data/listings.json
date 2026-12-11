@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-11T13:08:40Z",
- "count": 110,
+ "updated": "2026-12-11T13:10:26Z",
+ "count": 101,
  "sources": [
   {
    "name": "INSPIRE conferences",
    "url": "https://inspirehep.net/conferences",
    "ok": true,
-   "found": 44
+   "found": 42
   },
   {
    "name": "INSPIRE jobs (PhD, master's, undergraduate)",
    "url": "https://inspirehep.net/jobs",
    "ok": true,
-   "found": 13
+   "found": 12
   },
   {
    "name": "Hyperspace conferences (GR community board)",
@@ -31,14 +31,6 @@
    "url": "https://www.lisamission.org/category/news/conferences/",
    "ok": true,
    "found": 10
-  },
-  {
-   "name": "jobs.ac.uk physics studentships",
-   "url": "https://www.jobs.ac.uk/",
-   "ok": false,
-   "found": 0,
-   "kept_from_before": 0,
-   "error": "HTTPError: HTTP Error 404: Not Found"
   },
   {
    "name": "ICTP Trieste (Indico)",
@@ -117,14 +109,6 @@
    }
   },
   {
-   "name": "SISSA Trieste (Indico)",
-   "url": "https://indico.sissa.it/category/0/",
-   "ok": false,
-   "found": 0,
-   "kept_from_before": 0,
-   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1081)>"
-  },
-  {
    "name": "Niels Bohr Institute (Indico)",
    "url": "https://indico.nbi.ku.dk/category/0/",
    "ok": true,
@@ -153,46 +137,31 @@
    }
   },
   {
-   "name": "IFIC Valencia (Indico)",
-   "url": "https://indico.ific.uv.es/category/0/",
-   "ok": false,
-   "found": 0,
-   "kept_from_before": 0,
-   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
-  },
-  {
-   "name": "DESY (Indico)",
-   "url": "https://indico.desy.de/category/0/",
-   "ok": null,
-   "found": 0,
-   "note": "not read on this run: the site's robots.txt does not allow this address; kept 0 from before"
-  },
-  {
    "name": "IN2P3 France (Indico)",
    "url": "https://indico.in2p3.fr/category/0/",
    "ok": true,
-   "found": 7,
+   "found": 5,
    "events_in_calendar": 298,
    "upcoming": 178,
    "looks_like_calendar": true,
    "dropped": {
     "past or undated": 122,
-    "seminar or internal meeting": 138,
-    "off topic": 31
+    "seminar or internal meeting": 139,
+    "off topic": 32
    }
   },
   {
    "name": "CNRS mathematics (Indico)",
    "url": "https://indico.math.cnrs.fr/category/0/",
    "ok": true,
-   "found": 3,
+   "found": 0,
    "events_in_calendar": 804,
    "upcoming": 511,
    "looks_like_calendar": true,
    "dropped": {
     "past or undated": 296,
     "seminar or internal meeting": 456,
-    "off topic": 49
+    "off topic": 52
    }
   }
  ],
@@ -304,7 +273,6 @@
    "eligibility": "We invite applications for several PhD positions in the cosmology group at IGFAE, in Santiago de Compostela, Spain. Successful candidates will develop new theoretical and data analysis tools to test the dark sector and…",
    "topics": [
     "gw",
-    "waveform",
     "early",
     "dark"
    ],
@@ -353,36 +321,6 @@
   },
   {
    "type": "phd",
-   "title": "Expression of interest for PhD opportunity",
-   "host": "INFN, Turin, U. Turin (main)",
-   "location": "INFN, Turin, U. Turin (main)",
-   "country": "",
-   "region": "Europe",
-   "start": null,
-   "end": null,
-   "deadline": "2026-12-31",
-   "deadline_note": "Application deadline listed on INSPIRE",
-   "eligibility": "Expressions of interest are invited from prospective PhD students interested in pursuing research in dark matter phenomenology and astroparticle physics in Torino, Italy, through the joint programme between the…",
-   "topics": [
-    "waveform",
-    "dark"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": "Expressions of interest are invited from prospective PhD students interested in pursuing research in dark matter phenomenology and astroparticle physics in…",
-   "masters": null,
-   "international": null,
-   "url": "https://inspirehep.net/jobs/3204632",
-   "source": "https://inspirehep.net/jobs/3204632",
-   "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
-   "origin": "auto",
-   "id": "inspirehep.net/jobs/3204632",
-   "students": false,
-   "funded": false,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "phd",
    "title": "Fully Funded 4-Year PhD Studentship in Cosmology, Particle Theory, AI, and Beyond",
    "host": "U. Sheffield (main)",
    "location": "U. Sheffield (main)",
@@ -394,7 +332,6 @@
    "deadline_note": "Application deadline listed on INSPIRE",
    "eligibility": "Applications are invited for a fully funded four-year PhD studentship at the University of Sheffield, supervised by Dr Yu-Dai Tsai. The project offers opportunities to research cosmology, theoretical particle physics,…",
    "topics": [
-    "waveform",
     "dark"
    ],
    "format": null,
@@ -424,7 +361,6 @@
    "deadline_note": "Application deadline listed on INSPIRE",
    "eligibility": "The Lambda Cold Dark Matter (LCDM) model is the current concordance model of the Universe; it is based on the Cosmological Principle (CP) an assumption which states that our Universe is homogeneous (the same…",
    "topics": [
-    "waveform",
     "early",
     "dark"
    ],
@@ -694,8 +630,7 @@
    "deadline_note": "Application deadline listed on INSPIRE",
    "eligibility": "The theory group of IFAE (Barcelona, Spain) invites expressions of interest for one to two PhD positions in theoretical developments for searches for high-frequency gravitational waves in cavities and other laboratory…",
    "topics": [
-    "gw",
-    "waveform"
+    "gw"
    ],
    "format": null,
    "fee": null,
@@ -1149,7 +1084,6 @@
    "deadline_note": "Deadline read automatically from the announcement; check the page",
    "eligibility": "Grants for short term scientific missions (STSMs) are available to visit and work on research projects within the Center of Gravity (CoG), a DNRF Center of Excellence at the Niels Bohr Institute and at the AEI…",
    "topics": [
-    "waveform",
     "bh"
    ],
    "format": null,
@@ -1179,7 +1113,6 @@
    "deadline_note": "Deadline read automatically from the announcement; check the page",
    "eligibility": "Call for Applications: BS, MS, and PhD Physics Programs Eastern Mediterranean University (EMU) Eastern Mediterranean University, a leading academic institution, invites motivated students to apply for study and…",
    "topics": [
-    "waveform",
     "early"
    ],
    "format": null,
@@ -1210,7 +1143,6 @@
    "eligibility": "The NuDM-2026 Conference, organized by the Journal of Progress in High Energy Physics (PHEP), UK, will be held in Luxor, Egypt, continuing the successful series of meetings (NDM-2020, NuDM-2022, and…",
    "topics": [
     "gw",
-    "waveform",
     "dark"
    ],
    "format": null,
@@ -1240,7 +1172,6 @@
    "deadline_note": "Check the event page for registration and application dates",
    "eligibility": "The 'Cosmic Rays in the Multi-Messenger Era' conference aims to bring together the scientific communities working on high-energy cosmic rays, from an experimental point of view as well as from a theoretical and…",
    "topics": [
-    "waveform",
     "mma"
    ],
    "format": null,
@@ -1271,7 +1202,6 @@
    "eligibility": "The 20th International Workshop on the Dark Side of the Universe (DSU2026) will be held from December 14 - 18, 2026, at the Chulalongkorn University, Bangkok, Thailand. DSU is a series of…",
    "topics": [
     "gw",
-    "waveform",
     "early",
     "dark"
    ],
@@ -1331,7 +1261,7 @@
    "deadline_note": "No deadline found in the announcement; check the page",
    "eligibility": "Dear colleagues, We are please to announce the Madrid Winter Workshop on Gravitational Physics, the 7th Edition of a series of workshops held in collaboration between Valencia and Madrid (Complutense) Universities…",
    "topics": [
-    "waveform"
+    "general"
    ],
    "format": "in person",
    "fee": "Free, according to the announcement",
@@ -1360,7 +1290,6 @@
    "deadline_note": "Check the event page for registration and abstract dates",
    "eligibility": "From astrophysics to high-energy physics, from information theory to quantum gravity, black holes have acquired an ever increasing role in fundamental physics, and are now part of the terminology of…",
    "topics": [
-    "waveform",
     "bh"
    ],
    "format": null,
@@ -1391,7 +1320,6 @@
    "eligibility": "The Rencontres du Vietnam on Theory meeting experiments: particle astrophysics and cosmology (TMEX-2027) The conference Theory meeting experiments : particle astrophysics and cosmology (TMEX-2027)…",
    "topics": [
     "gw",
-    "waveform",
     "dark",
     "mma"
    ],
@@ -1406,35 +1334,6 @@
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "vietnam.in2p3.fr/2027/tmex",
-   "funded": false,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "conference",
-   "title": "Prospectives Techniques du LPCA: en route vers l'infini et au-delà !",
-   "host": "",
-   "location": "Royat",
-   "country": "France",
-   "region": "Europe",
-   "start": "2027-01-06",
-   "end": "2027-01-07",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and application dates",
-   "eligibility": "Le LPCA propose 2 journées de travail dédiées à ses prospectives techniques. Elles font suite à celles de l'Institut organisée en 2026 (mot de passe PROSPECTIVES2026):…",
-   "topics": [
-    "waveform"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "students": false,
-   "url": "https://indico.in2p3.fr/event/41143/",
-   "source": "https://indico.in2p3.fr/event/41143/",
-   "source_name": "IN2P3 France (Indico)",
-   "origin": "auto",
-   "id": "indico.in2p3.fr/event/41143",
    "funded": false,
    "first_seen": "2026-12-11"
   },
@@ -1688,7 +1587,6 @@
    "topics": [
     "gw",
     "tests",
-    "waveform",
     "modgrav",
     "bh"
    ],
@@ -1719,7 +1617,7 @@
    "deadline_note": "Check the event page for registration and abstract dates",
    "eligibility": "Indian Association for General Relativity and Gravitation (IAGRG) has been organizing schools on Gravitation and Cosmology for the last four years to systematically train budding researchers on the…",
    "topics": [
-    "waveform"
+    "general"
    ],
    "format": null,
    "fee": null,
@@ -1748,8 +1646,7 @@
    "deadline_note": "Check the event page for registration and abstract dates",
    "eligibility": "Workshop Aims The workshop focuses on the emerging field of ultra-high-frequency gravitational waves (UHFGWs), exploring frequencies from around 10 kHz up to the MHz–GHz range. It aims to: Discuss…",
    "topics": [
-    "gw",
-    "waveform"
+    "gw"
    ],
    "format": null,
    "fee": null,
@@ -1778,7 +1675,7 @@
    "deadline_note": "Check the event page for registration and abstract dates",
    "eligibility": "This workshop is aimed at early-career researchers working on quantum gravity. Young researchers are actively contributing to a wide range of approaches in the field, and ROSE — Relational…",
    "topics": [
-    "waveform"
+    "general"
    ],
    "format": "online",
    "fee": "Free, according to the announcement",
@@ -1909,36 +1806,6 @@
    "source_name": "GSSI L'Aquila (Indico)",
    "origin": "auto",
    "id": "indico.gssi.it/event/1076",
-   "funded": false,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "school",
-   "title": "GGI PhD School on Theoretical Aspects of Astroparticle Physics, Cosmology and Gravitation 2027",
-   "host": "",
-   "location": "Florence",
-   "country": "Italy",
-   "region": "Europe",
-   "start": "2027-03-01",
-   "end": "2027-03-12",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and abstract dates",
-   "eligibility": "Dear Colleagues, we gladly announce the 2027 edition of the International PhD School on: \"Theoretical Aspects of Astroparticle Physics, Cosmology and Gravitation\" to be held at the Galileo Galilei…",
-   "topics": [
-    "waveform",
-    "dark"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "students": true,
-   "url": "https://agenda.infn.it/event/54324",
-   "source": "https://inspirehep.net/conferences/3220916",
-   "source_name": "INSPIRE conferences",
-   "origin": "auto",
-   "id": "agenda.infn.it/event/54324",
    "funded": false,
    "first_seen": "2026-12-11"
   },
@@ -2110,7 +1977,6 @@
    "eligibility": "International workshop on topics at the forefront of research in particle cosmology. It will consist of ~35 invited plenary talks and forum discussions. Attendance is by invitation only. The…",
    "topics": [
     "gw",
-    "waveform",
     "early",
     "bh",
     "dark"
@@ -2126,35 +1992,6 @@
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "inspirehep.net/conferences/3213858",
-   "funded": false,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "workshop",
-   "title": "MITP Topical Workshop: \"Constraining the Nuclear Matter Equation of State: Status and Perspectives\"",
-   "host": "",
-   "location": "Mainz",
-   "country": "Germany",
-   "region": "Europe",
-   "start": "2027-05-24",
-   "end": "2027-05-28",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and abstract dates",
-   "eligibility": "This MITP topical workshop will focus on the nuclear matter equation of state from the complementary perspectives of nuclear physics and observational astrophysics. Applications are open…",
-   "topics": [
-    "waveform"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "students": false,
-   "url": "https://indico.mitp.uni-mainz.de/event/480/",
-   "source": "https://inspirehep.net/conferences/3216030",
-   "source_name": "INSPIRE conferences",
-   "origin": "auto",
-   "id": "indico.mitp.uni-mainz.de/event/480",
    "funded": false,
    "first_seen": "2026-12-11"
   },
@@ -2261,7 +2098,6 @@
    "deadline_note": "Check the event page for registration and abstract dates",
    "eligibility": "The microphysical nature of dark matter remains one of the outstanding challenges in modern physics. Astrophysical observations provide a powerful means of addressing this question by connecting…",
    "topics": [
-    "waveform",
     "bh",
     "dark"
    ],
@@ -2276,36 +2112,6 @@
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "sidm-donostia-2027.dipc.org",
-   "funded": false,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "school",
-   "title": "Summer School - Control of PDEs: Theoretical and Numerical Aspects",
-   "host": "",
-   "location": "Amphi Schwartz (IMT)",
-   "country": "France",
-   "region": "Europe",
-   "start": "2027-06-07",
-   "end": "2027-06-11",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and application dates",
-   "eligibility": "Speakers: Judith Vancostenoble (Univsersité paul sabatier Toulouse 3), Paul Alphonse (IMT - Université de Toulouse) Presentation This school, which is part of a CIMI semester on Control Theory, is dedicated to the…",
-   "topics": [
-    "gw",
-    "waveform"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "students": true,
-   "url": "https://indico.math.cnrs.fr/event/16764/",
-   "source": "https://indico.math.cnrs.fr/event/16764/",
-   "source_name": "CNRS mathematics (Indico)",
-   "origin": "auto",
-   "id": "indico.math.cnrs.fr/event/16764",
    "funded": false,
    "first_seen": "2026-12-11"
   },
@@ -2335,35 +2141,6 @@
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "huterer.github.io/cosmology-school-2027",
-   "funded": false,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "workshop",
-   "title": "Cosmology Group Retreat 2027",
-   "host": "",
-   "location": "",
-   "country": "France",
-   "region": "Europe",
-   "start": "2027-06-14",
-   "end": "2027-06-16",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and application dates",
-   "eligibility": "The 2027 Cosmology Group Retreat will take place on June 14-16, 2027, at the Station d’Écologie Forestière de Fontainebleau. The retreat will be an opportunity to step away from our usual schedule and spend a few days…",
-   "topics": [
-    "general"
-   ],
-   "format": "in person",
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "students": false,
-   "url": "https://indico.in2p3.fr/event/40653/",
-   "source": "https://indico.in2p3.fr/event/40653/",
-   "source_name": "IN2P3 France (Indico)",
-   "origin": "auto",
-   "id": "indico.in2p3.fr/event/40653",
    "funded": false,
    "first_seen": "2026-12-11"
   },
@@ -2400,36 +2177,6 @@
   },
   {
    "type": "conference",
-   "title": "Spectral Methods for Control and Inverse Problems",
-   "host": "",
-   "location": "Amphi Schwartz (IMT)",
-   "country": "France",
-   "region": "Europe",
-   "start": "2027-06-14",
-   "end": "2027-06-18",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and application dates",
-   "eligibility": "Speakers: Julien Royer (Université Paul Sabatier - Toulouse 3), Jeremi Darde This workshop is part of a CIMI semester on Control Theory. Spectral theory, control theory and inverse problems, though often treated as…",
-   "topics": [
-    "gw",
-    "waveform"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "students": false,
-   "url": "https://indico.math.cnrs.fr/event/16765/",
-   "source": "https://indico.math.cnrs.fr/event/16765/",
-   "source_name": "CNRS mathematics (Indico)",
-   "origin": "auto",
-   "id": "indico.math.cnrs.fr/event/16765",
-   "funded": false,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "conference",
    "title": "17th Amaldi Conference on Gravitational Waves",
    "host": "German Center for Astrophysics (DZA)",
    "location": "Görlitz",
@@ -2455,35 +2202,6 @@
    "origin": "manual",
    "id": "lisamission.org/17th-amaldi-conference-on-gravitational-waves-june-21-26th-2027-in-gorlitz-germany",
    "students": false,
-   "funded": false,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "conference",
-   "title": "Enumerative and arithmetic aspects of logarithmic geometry",
-   "host": "",
-   "location": "",
-   "country": "France",
-   "region": "Europe",
-   "start": "2027-06-21",
-   "end": "2027-06-25",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and application dates",
-   "eligibility": "This conference focuses on the interactions between logarithmic geometry and its enumerative and arithmetic aspects, with applications to p-adic Hodge theory, motivic fundamental groups and Gromov–Witten invariants.…",
-   "topics": [
-    "waveform"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "students": false,
-   "url": "https://indico.math.cnrs.fr/event/17698/",
-   "source": "https://indico.math.cnrs.fr/event/17698/",
-   "source_name": "CNRS mathematics (Indico)",
-   "origin": "auto",
-   "id": "indico.math.cnrs.fr/event/17698",
    "funded": false,
    "first_seen": "2026-12-11"
   },
@@ -2591,7 +2309,6 @@
    "eligibility": "The International Conference \"Dark Matter and Stars: Multi-Messenger Probes of Dark Matter and Modified Gravity\" aims to bring together scientists working across the different research fields of…",
    "topics": [
     "gw",
-    "waveform",
     "early",
     "modgrav",
     "bh",
@@ -2657,7 +2374,6 @@
    "eligibility": "Speakers: Manuel Meyer, Axel Brandenburg (Stockholm University, Nordita), Oindrila Ghosh Venue Nordita, Stockholm, Sweden Scope This is a 3-week-long topical program on cosmic magnetic fields, in particular, the origin…",
    "topics": [
     "gw",
-    "waveform",
     "early"
    ],
    "format": "in person",
@@ -2717,7 +2433,6 @@
    "eligibility": "This MITP topical workshop will focus on key open questions raised by the emerging pulsar timing array (PTA) signal, in particular whether it is caused by supermassive black-hole binaries or by…",
    "topics": [
     "gw",
-    "waveform",
     "early",
     "bh",
     "dark",
@@ -2740,38 +2455,6 @@
    "first_seen": "2026-12-11"
   },
   {
-   "type": "conference",
-   "title": "Ten years of GW 170817",
-   "host": "",
-   "location": "Copenhagen",
-   "country": "Denmark",
-   "region": "Europe",
-   "start": "2027-08-15",
-   "end": "2027-08-20",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and application dates",
-   "eligibility": "Speakers: Darach Watson (Niels Bohr Institute, University of Copenhagen) The seventeenth of August 2027 is ten years since GW/GRB170817 and AT2017gfo — the first, and so far only, neutron-star merger observed in both…",
-   "topics": [
-    "gw",
-    "mma",
-    "ns",
-    "collapse"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "students": false,
-   "url": "https://indico.nbi.ku.dk/event/2288/",
-   "source": "https://indico.nbi.ku.dk/event/2288/",
-   "source_name": "Niels Bohr Institute (Indico)",
-   "origin": "auto",
-   "id": "indico.nbi.ku.dk/event/2288",
-   "funded": false,
-   "first_seen": "2026-12-11"
-  },
-  {
    "type": "workshop",
    "title": "MITP Scientific Program: \"Bridging the Gap Between Black Holes, Holography and the Swampland\"",
    "host": "",
@@ -2784,7 +2467,6 @@
    "deadline_note": "Check the event page for registration and abstract dates",
    "eligibility": "This program intends to bring together leading researchers working on quantum aspects of black hole physics, holography and the AdS/CFT correspondence and the Swampland program in order to exchange…",
    "topics": [
-    "waveform",
     "bh"
    ],
    "format": null,
@@ -3060,7 +2742,6 @@
    "deadline_note": "Check the event page for registration and abstract dates",
    "eligibility": "The gravitational path integral has become a practical tool for computing intrinsically quantum features of spacetime, including replica wormholes, Page curves, black hole entropy, spectral…",
    "topics": [
-    "waveform",
     "bh"
    ],
    "format": null,
@@ -3223,7 +2904,7 @@
    "deadline_note": "No deadline found in the announcement; check the page",
    "eligibility": "The past few years have seen several quantum leaps in the study of new regimes at the interface of relativity, gravity, and quantum theory. These advances have been driven by recent experimental developments in atomic,…",
    "topics": [
-    "waveform"
+    "general"
    ],
    "format": null,
    "fee": null,
@@ -3253,7 +2934,6 @@
    "eligibility": "While new discoveries in cosmology have revolutionized our understanding of the Universe over the past decades, many unresolved mysteries remain, such as the nature of dark energy or the physical processes occurring in…",
    "topics": [
     "gw",
-    "waveform",
     "early",
     "modgrav",
     "dark",
@@ -3315,7 +2995,6 @@
    "deadline_note": "No deadline found in the announcement; check the page",
    "eligibility": "The 2027 SIGRAV International School focuses on geometric and mathematical approaches to gravity, including teleparallel theories, metric-affine gravity, Finsler/noncommutative geometries, and relativistic field…",
    "topics": [
-    "waveform",
     "modgrav",
     "bh"
    ],
@@ -3347,7 +3026,6 @@
    "eligibility": "Specialist discussion meeting at the Royal Astronomical Society in London, on Friday, 12th of March 2027. The meeting is on Few-body dynamics as a gravitational-wave mergers channel, and will feature talks and posters.…",
    "topics": [
     "gw",
-    "waveform",
     "bh"
    ],
    "format": null,

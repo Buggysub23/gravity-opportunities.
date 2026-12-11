@@ -6,7 +6,7 @@
 <atom:link href="https://buggysub23.github.io/gravity-opportunities./feed.xml" rel="self" type="application/rss+xml"/>
 <description>New conferences, workshops, schools, PhD positions and internships in gravitational waves, tests of GR, cosmology, black holes and related topics. Updated daily.</description>
 <language>en</language>
-<lastBuildDate>Fri, 11 Dec 2026 13:08:40 +0000</lastBuildDate>
+<lastBuildDate>Fri, 11 Dec 2026 13:10:26 +0000</lastBuildDate>
 <item>
 <title>Workshop: XIX Black Holes Workshop</title>
 <link>https://indico.lip.pt/event/2241/</link>
@@ -36,25 +36,11 @@
 <description>Conference · SFU Harbour Centre, Vancouver, Canada · 2027-01-27 to 2027-01-30 · Deadline: 2027-01-22 · Format: in person · Fee: CAD 500; students CAD 300 (rates after 30 Nov). School add-on CAD 25</description>
 </item>
 <item>
-<title>Conference: Ten years of GW 170817</title>
-<link>https://indico.nbi.ku.dk/event/2288/</link>
-<guid isPermaLink="false">indico.nbi.ku.dk/event/2288</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Conference · Copenhagen, Denmark · 2027-08-15 to 2027-08-20 · Deadline: not stated</description>
-</item>
-<item>
 <title>Workshop: Synergies for Black-Hole Binaries: from perturbative techniques to strong-field gravity</title>
 <link>https://www.ggi.infn.it/single-workshop.php?id=574</link>
 <guid isPermaLink="false">ggi.infn.it/single-workshop.php?id=574</guid>
 <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
 <description>Workshop · Florence, Italy · 2027-05-10 to 2027-06-18 · Deadline: 2027-01-31 · Format: in person</description>
-</item>
-<item>
-<title>School: Summer School - Control of PDEs: Theoretical and Numerical Aspects</title>
-<link>https://indico.math.cnrs.fr/event/16764/</link>
-<guid isPermaLink="false">indico.math.cnrs.fr/event/16764</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>School · Amphi Schwartz (IMT), France · 2027-06-07 to 2027-06-11 · Deadline: not stated</description>
 </item>
 <item>
 <title>Internship: Summer Research Internships in Gravitational-Wave Astronomy</title>
@@ -83,13 +69,6 @@
 <guid isPermaLink="false">events.perimeterinstitute.ca/event/2745</guid>
 <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
 <description>Conference · Waterloo, Canada · 2027-11-01 to 2027-11-05 · Deadline: not stated</description>
-</item>
-<item>
-<title>Conference: Spectral Methods for Control and Inverse Problems</title>
-<link>https://indico.math.cnrs.fr/event/16765/</link>
-<guid isPermaLink="false">indico.math.cnrs.fr/event/16765</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Conference · Amphi Schwartz (IMT), France · 2027-06-14 to 2027-06-18 · Deadline: not stated</description>
 </item>
 <item>
 <title>School: Simulating Extreme Spacetimes with SpEC and SpECTRE II (summer school)</title>
@@ -160,13 +139,6 @@
 <guid isPermaLink="false">qmul.ac.uk/spcs/phdresearch/china-scholarship-council-project</guid>
 <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
 <description>PhD position · Queen Mary, U. of London (main) · Dates not stated · Deadline: 2027-01-27</description>
-</item>
-<item>
-<title>Conference: Prospectives Techniques du LPCA: en route vers l'infini et au-delà !</title>
-<link>https://indico.in2p3.fr/event/41143/</link>
-<guid isPermaLink="false">indico.in2p3.fr/event/41143</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Conference · Royat, France · 2027-01-06 to 2027-01-07 · Deadline: not stated</description>
 </item>
 <item>
 <title>PhD position: PhD studentship: Gravitational wave cosmology</title>
@@ -302,13 +274,6 @@
 <description>Workshop · Mainz, Germany · 2027-08-09 to 2027-08-13 · Deadline: not stated</description>
 </item>
 <item>
-<title>Workshop: MITP Topical Workshop: "Constraining the Nuclear Matter Equation of State: Status and Perspectives"</title>
-<link>https://indico.mitp.uni-mainz.de/event/480/</link>
-<guid isPermaLink="false">indico.mitp.uni-mainz.de/event/480</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Workshop · Mainz, Germany · 2027-05-24 to 2027-05-28 · Deadline: not stated</description>
-</item>
-<item>
 <title>Workshop: MITP Scientific Program: "Phase Transitions from Microscopic to Cosmological Scales"</title>
 <link>https://indico.mitp.uni-mainz.de/event/498/</link>
 <guid isPermaLink="false">indico.mitp.uni-mainz.de/event/498</guid>
@@ -400,13 +365,6 @@
 <description>Conference · Seattle, WA, USA · 2027-08-16 to 2027-08-20 · Deadline: 2027-02-28</description>
 </item>
 <item>
-<title>School: GGI PhD School on Theoretical Aspects of Astroparticle Physics, Cosmology and Gravitation 2027</title>
-<link>https://agenda.infn.it/event/54324</link>
-<guid isPermaLink="false">agenda.infn.it/event/54324</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>School · Florence, Italy · 2027-03-01 to 2027-03-12 · Deadline: not stated</description>
-</item>
-<item>
 <title>PhD position: Funded PhD positions in gravitational-wave science (U²GRC)</title>
 <link>https://web.uri.edu/gravity/phd-openings/</link>
 <guid isPermaLink="false">web.uri.edu/gravity/phd-openings</guid>
@@ -426,6 +384,48 @@
 <guid isPermaLink="false">inspirehep.net/jobs/3226834</guid>
 <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
 <description>PhD position · U. Sheffield (main) · Dates not stated · Deadline: 2027-01-01</description>
+</item>
+<item>
+<title>Workshop: Exploring Cosmological Phase Transitions with Gravitational Waves: Nordita program</title>
+<link>https://indico.fysik.su.se/event/9859/</link>
+<guid isPermaLink="false">indico.fysik.su.se/event/9859</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+<description>Workshop · Stockholm, Sweden · 2027-06-07 to 2027-07-02 · Deadline: not stated</description>
+</item>
+<item>
+<title>Conference: Euclid-DESI data synergies</title>
+<link>https://indico.in2p3.fr/event/40887/</link>
+<guid isPermaLink="false">indico.in2p3.fr/event/40887</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+<description>Conference · Lumen (Lumen, Gif-sur-Yvette), France · 2027-01-21 to 2027-01-22 · Deadline: not stated</description>
+</item>
+<item>
+<title>Conference: Data, inference, and catalogs for stochastic signals in LISA</title>
+<link>https://indico.gssi.it/event/1076/</link>
+<guid isPermaLink="false">indico.gssi.it/event/1076</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+<description>Conference · L'Aquila, Italy · 2027-02-22 to 2027-02-26 · Deadline: not stated</description>
+</item>
+<item>
+<title>Conference: Dark Side of the Universe 2026</title>
+<link>https://indico.global/event/16194/</link>
+<guid isPermaLink="false">indico.global/event/16194</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+<description>Conference · Bangkok, Thailand · 2026-12-14 to 2026-12-18 · Deadline: not stated</description>
+</item>
+<item>
+<title>Conference: Dark Matter and Stars: Multi-Messenger Probes of Dark Matter and Modified Gravity</title>
+<link>https://indico.cern.ch/event/1606005</link>
+<guid isPermaLink="false">indico.cern.ch/event/1606005</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+<description>Conference · Cambridge, United States · 2027-07-12 to 2027-07-14 · Deadline: not stated</description>
+</item>
+<item>
+<title>Conference: Dark Matter 2027: From the Smallest to the Largest Scales</title>
+<link>https://indico.ifca.es/e/DM2027</link>
+<guid isPermaLink="false">indico.ifca.es/e/DM2027</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+<description>Conference · Santander, Spain · 2027-05-31 to 2027-06-04 · Deadline: not stated</description>
 </item>
 </channel>
 </rss>
