@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T07:04:06Z",
+ "updated": "2026-12-12T14:58:59Z",
  "count": 110,
  "sources": [
   {
@@ -12,7 +12,7 @@
    "name": "INSPIRE jobs (PhD, master's, undergraduate)",
    "url": "https://inspirehep.net/jobs",
    "ok": true,
-   "found": 13
+   "found": 12
   },
   {
    "name": "Hyperspace conferences (GR community board)",
@@ -35,10 +35,9 @@
   {
    "name": "ICTP Trieste (Indico)",
    "url": "https://indico.ictp.it/category/2l131/",
-   "ok": false,
+   "ok": null,
    "found": 0,
-   "kept_from_before": 0,
-   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+   "note": "not read on this run: read only during the hours the site asks robots to visit (20:00 to 08:00 UTC); kept 0 from before"
   },
   {
    "name": "EGO / Virgo / Einstein Telescope (Indico)",
@@ -70,10 +69,16 @@
   {
    "name": "Nikhef (Indico)",
    "url": "https://indico.nikhef.nl/category/0/",
-   "ok": false,
+   "ok": true,
    "found": 0,
-   "kept_from_before": 0,
-   "error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
+   "events_in_calendar": 36,
+   "upcoming": 21,
+   "looks_like_calendar": true,
+   "dropped": {
+    "past or undated": 15,
+    "seminar or internal meeting": 14,
+    "off topic": 7
+   }
   },
   {
    "name": "Nordita (Indico)",
@@ -150,11 +155,11 @@
    "ok": true,
    "found": 0,
    "events_in_calendar": 798,
-   "upcoming": 500,
+   "upcoming": 501,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 301,
-    "seminar or internal meeting": 445,
+    "past or undated": 300,
+    "seminar or internal meeting": 446,
     "off topic": 52
    }
   }
