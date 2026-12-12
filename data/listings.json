@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-11T13:41:47Z",
- "count": 105,
+ "updated": "2026-12-12T07:04:06Z",
+ "count": 110,
  "sources": [
   {
    "name": "INSPIRE conferences",
@@ -12,7 +12,7 @@
    "name": "INSPIRE jobs (PhD, master's, undergraduate)",
    "url": "https://inspirehep.net/jobs",
    "ok": true,
-   "found": 12
+   "found": 13
   },
   {
    "name": "Hyperspace conferences (GR community board)",
@@ -35,20 +35,21 @@
   {
    "name": "ICTP Trieste (Indico)",
    "url": "https://indico.ictp.it/category/2l131/",
-   "ok": null,
+   "ok": false,
    "found": 0,
-   "note": "not read on this run: read only during the hours the site asks robots to visit (20:00 to 08:00 UTC); kept 0 from before"
+   "kept_from_before": 0,
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
    "name": "EGO / Virgo / Einstein Telescope (Indico)",
    "url": "https://indico.ego-gw.it/category/0/",
    "ok": true,
    "found": 0,
-   "events_in_calendar": 14,
+   "events_in_calendar": 13,
    "upcoming": 9,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 5,
+    "past or undated": 4,
     "seminar or internal meeting": 9
    }
   },
@@ -57,11 +58,11 @@
    "url": "https://events.perimeterinstitute.ca/category/0/",
    "ok": true,
    "found": 1,
-   "events_in_calendar": 167,
+   "events_in_calendar": 165,
    "upcoming": 85,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 82,
+    "past or undated": 80,
     "seminar or internal meeting": 80,
     "off topic": 4
    }
@@ -80,11 +81,11 @@
    "ok": true,
    "found": 3,
    "events_in_calendar": 107,
-   "upcoming": 64,
+   "upcoming": 61,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 43,
-    "seminar or internal meeting": 53,
+    "past or undated": 46,
+    "seminar or internal meeting": 50,
     "off topic": 8
    }
   },
@@ -107,12 +108,11 @@
    "url": "https://indico.nbi.ku.dk/category/0/",
    "ok": true,
    "found": 2,
-   "events_in_calendar": 10,
-   "upcoming": 5,
+   "events_in_calendar": 9,
+   "upcoming": 4,
    "looks_like_calendar": true,
    "dropped": {
     "past or undated": 5,
-    "seminar or internal meeting": 1,
     "off topic": 2
    }
   },
@@ -122,12 +122,12 @@
    "ok": true,
    "found": 0,
    "events_in_calendar": 7,
-   "upcoming": 4,
+   "upcoming": 3,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 3,
-    "seminar or internal meeting": 2,
-    "off topic": 2
+    "past or undated": 4,
+    "off topic": 2,
+    "seminar or internal meeting": 1
    }
   },
   {
@@ -135,12 +135,12 @@
    "url": "https://indico.in2p3.fr/category/0/",
    "ok": true,
    "found": 5,
-   "events_in_calendar": 298,
-   "upcoming": 178,
+   "events_in_calendar": 293,
+   "upcoming": 174,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 122,
-    "seminar or internal meeting": 139,
+    "past or undated": 121,
+    "seminar or internal meeting": 135,
     "off topic": 32
    }
   },
@@ -149,46 +149,17 @@
    "url": "https://indico.math.cnrs.fr/category/0/",
    "ok": true,
    "found": 0,
-   "events_in_calendar": 803,
-   "upcoming": 511,
+   "events_in_calendar": 798,
+   "upcoming": 500,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 295,
-    "seminar or internal meeting": 456,
+    "past or undated": 301,
+    "seminar or internal meeting": 445,
     "off topic": 52
    }
   }
  ],
  "items": [
-  {
-   "type": "phd",
-   "title": "PhD position in AI-based Newtonian-Noise mitigation for the Einstein Telescope",
-   "host": "U. Siegen (main)",
-   "location": "U. Siegen (main)",
-   "country": "",
-   "region": "Europe",
-   "start": null,
-   "end": null,
-   "deadline": "2026-12-11",
-   "deadline_note": "Application deadline listed on INSPIRE",
-   "eligibility": "The Experimental Particle and Astroparticle Physics Group at the University of Siegen invites applications for a doctoral researcher position in AI-based real-time Newtonian-noise mitigation for the Einstein Telescope.…",
-   "topics": [
-    "gw"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": "The salary will be based on the German public-sector salary scale TV-L E13, at the 2/3 level.",
-   "masters": null,
-   "international": null,
-   "url": "https://www.hep.physik.uni-siegen.de/",
-   "source": "https://inspirehep.net/jobs/3229756",
-   "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
-   "origin": "auto",
-   "id": "hep.physik.uni-siegen.de",
-   "students": false,
-   "funded": true,
-   "first_seen": "2026-12-11"
-  },
   {
    "type": "internship",
    "title": "ICTS S. N. Bhatt Memorial Excellence Fellowship 2027 (summer research)",
@@ -312,6 +283,36 @@
    "students": false,
    "funded": true,
    "first_seen": "2026-12-11"
+  },
+  {
+   "type": "internship",
+   "title": "ASPIRE Summer Research School 2027 (Anton Pannekoek Institute)",
+   "host": "University of Amsterdam",
+   "location": "Amsterdam",
+   "country": "Netherlands",
+   "region": "Europe",
+   "start": "2027-06-28",
+   "end": "2027-08-06",
+   "deadline": "2026-12-18",
+   "deadline_note": "18 December 2026, 23:59 CET",
+   "eligibility": "For students who have started or finished an MSc in physics or astronomy and are not in a PhD programme; any country. Fully funded, six weeks on site. CV (1 to 3 pages), list of physics and astronomy courses, motivation letter (2 pages max); no reference letters.",
+   "topics": [
+    "ns",
+    "bh"
+   ],
+   "url": "https://aspire.science.uva.nl/apply.html",
+   "format": "in person",
+   "fee": null,
+   "funding": "Fully funded: all expenses covered",
+   "masters": "yes",
+   "international": "yes",
+   "who_note": "MSc students worldwide, not PhD students",
+   "source": null,
+   "origin": "manual",
+   "id": "aspire.science.uva.nl/apply.html",
+   "students": true,
+   "funded": true,
+   "first_seen": "2026-12-12"
   },
   {
    "type": "conference",
@@ -646,6 +647,36 @@
    "first_seen": "2026-12-11"
   },
   {
+   "type": "internship",
+   "title": "MPIA Summer Internship 2027",
+   "host": "Max Planck Institute for Astronomy",
+   "location": "Heidelberg",
+   "country": "Germany",
+   "region": "Europe",
+   "start": null,
+   "end": null,
+   "deadline": "2027-01-14",
+   "deadline_note": "14 January 2027, 11:59 pm CET; one reference letter through the portal",
+   "eligibility": "Bachelor's and master's students worldwide, not PhD students, not anyone who finished a master's in 2025 or earlier. Up to three months, usually May to September. One PDF: CV (3 pages max), one-page research statement, transcripts, MPIA transcript form.",
+   "topics": [
+    "early",
+    "general"
+   ],
+   "url": "https://www.mpia.de/en/careers/internships/summer",
+   "format": "in person",
+   "fee": null,
+   "funding": "Fully funded: about EUR 1,000 a month net plus travel",
+   "masters": "yes",
+   "international": "yes",
+   "who_note": "Not for students who obtained a master's in 2025 or earlier",
+   "source": null,
+   "origin": "manual",
+   "id": "mpia.de/en/careers/internships/summer",
+   "students": true,
+   "funded": true,
+   "first_seen": "2026-12-12"
+  },
+  {
    "type": "conference",
    "title": "Cosmology 100 Years After Lemaître (IAU General Assembly Focus Meeting 6)",
    "host": "IAU / Vatican Observatory",
@@ -703,6 +734,37 @@
    "students": false,
    "funded": true,
    "first_seen": "2026-12-11"
+  },
+  {
+   "type": "phd",
+   "title": "Multiple PhD Positions in Theoretical Particle Physics, Cosmology, and Astroparticle Physics",
+   "host": "Astrocent Institute (International Institute for Particle Astrophysics of the Polish Academy of Sciences)",
+   "location": "Astrocent Institute (International Institute for Particle Astrophysics of the Polish Academy of Sciences)",
+   "country": "",
+   "region": "Europe",
+   "start": null,
+   "end": null,
+   "deadline": "2027-01-15",
+   "deadline_note": "Application deadline listed on INSPIRE",
+   "eligibility": "The Theory Group at the Astrocent Institute (International Institute for Particle Astrophysics of the Polish Academy of Sciences) in Warsaw, Poland ( https://astrocent.edu.pl/ ) invites applications for multiple Ph.D.…",
+   "topics": [
+    "gw",
+    "early",
+    "dark"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": "The institute provides a modern research environment, competitive salaries, and generous travel support.",
+   "masters": null,
+   "international": null,
+   "url": "https://inspirehep.net/jobs/3222096",
+   "source": "https://inspirehep.net/jobs/3222096",
+   "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
+   "origin": "auto",
+   "id": "inspirehep.net/jobs/3222096",
+   "students": false,
+   "funded": true,
+   "first_seen": "2026-12-12"
   },
   {
    "type": "phd",
@@ -824,6 +886,64 @@
    "students": false,
    "funded": false,
    "first_seen": "2026-12-11"
+  },
+  {
+   "type": "internship",
+   "title": "Kupcinet-Getz International Summer Science Program 2027",
+   "host": "Weizmann Institute of Science",
+   "location": "Rehovot",
+   "country": "Israel",
+   "region": "Asia",
+   "start": "2027-06-15",
+   "end": "2027-08-10",
+   "deadline": "2027-01-20",
+   "deadline_note": "Applications open 20 December 2026; deadline 20 January 2027 (no time zone given)",
+   "eligibility": "Current bachelor's or master's students (not PhD), GPA 3.6/4 or equivalent, any nationality. Passport page, CV with photo, transcript, one-page motivation letter, at least one recommendation letter uploaded by the referee. Physical sciences offered; astrophysics not named.",
+   "topics": [
+    "general"
+   ],
+   "url": "https://info.weizmann.ac.il/kupcinet-getz-international-summer-program/",
+   "format": "in person",
+   "fee": null,
+   "funding": "Stipend USD 1,100, flight subsidy up to USD 400, free housing, medical insurance",
+   "masters": "yes",
+   "international": "yes",
+   "who_note": "Bachelor's or master's students, not PhD",
+   "source": null,
+   "origin": "manual",
+   "id": "info.weizmann.ac.il/kupcinet-getz-international-summer-program",
+   "students": false,
+   "funded": true,
+   "first_seen": "2026-12-12"
+  },
+  {
+   "type": "internship",
+   "title": "CERN Summer Student Programme 2027 (Member and Non-Member State)",
+   "host": "CERN",
+   "location": "Geneva",
+   "country": "Switzerland",
+   "region": "Europe",
+   "start": null,
+   "end": null,
+   "deadline": "2027-01-21",
+   "deadline_note": "Before 21 January 2027, 23:59 Geneva time",
+   "eligibility": "Bachelor's or master's students (not PhD) with at least 6 semesters done by summer and enrolled for the whole stay; all nationalities. CV, academic reference letter, enrolment certificate, official transcripts. Mostly particle physics and computing.",
+   "topics": [
+    "general"
+   ],
+   "url": "https://careers.cern/jobs/cern-summer-student-programme-2026-member-and-non-member-state/",
+   "format": "in person",
+   "fee": null,
+   "funding": "Subsistence allowance of CHF 94 per day",
+   "masters": "yes",
+   "international": "yes",
+   "who_note": "At least 6 semesters of university study by the summer",
+   "source": null,
+   "origin": "manual",
+   "id": "careers.cern/jobs/cern-summer-student-programme-2026-member-and-non-member-state",
+   "students": false,
+   "funded": true,
+   "first_seen": "2026-12-12"
   },
   {
    "type": "conference",
@@ -1005,6 +1125,36 @@
    "students": false,
    "funded": false,
    "first_seen": "2026-12-11"
+  },
+  {
+   "type": "internship",
+   "title": "ESO Summer Research Programme 2027",
+   "host": "European Southern Observatory",
+   "location": "Garching",
+   "country": "Germany",
+   "region": "Europe",
+   "start": "2027-06-28",
+   "end": "2027-08-06",
+   "deadline": "2027-01-31",
+   "deadline_note": "31 January 2027 per a copy of ESO's project posting; ESO's own page still lists the schedule as to be decided",
+   "eligibility": "University students not yet in a PhD programme, any country; priority to ESO member states, Australia and Chile. Motivation letter (1 page), CV, half-page research summary, referee contact.",
+   "topics": [
+    "early",
+    "dark"
+   ],
+   "url": "https://eso.org/summerresearch",
+   "format": "in person",
+   "fee": null,
+   "funding": "Travel covered, shared housing arranged, allowance for housing and living costs",
+   "masters": "yes",
+   "international": "limited",
+   "who_note": "Priority to ESO member-state nationals; India is not one",
+   "source": null,
+   "origin": "manual",
+   "id": "eso.org/summerresearch",
+   "students": false,
+   "funded": true,
+   "first_seen": "2026-12-12"
   },
   {
    "type": "phd",
@@ -1785,7 +1935,7 @@
   },
   {
    "type": "conference",
-   "title": "Strong gravity à la lyonnaise",
+   "title": "Strong gravity à la Lyonnaise",
    "host": "",
    "location": "",
    "country": "France",
@@ -1794,7 +1944,7 @@
    "end": "2027-02-04",
    "deadline": null,
    "deadline_note": "Check the event page for registration and application dates",
-   "eligibility": "Speakers: Anna Chrysostomou, Aldo Deandrea (IP2I - Université Lyon 1), Zakaria Belkhadria (IP2I, Université Claude Bernard Lyon 1) Could black holes reveal where General Relativity reaches its limits? This two-day…",
+   "eligibility": "Speakers: Aldo Deandrea (IP2I - Université Lyon 1), Anna Chrysostomou, Zakaria Belkhadria (IP2I, Université Claude Bernard Lyon 1) Could black holes reveal where General Relativity reaches its limits? This two-day…",
    "topics": [
     "gw",
     "tests",
