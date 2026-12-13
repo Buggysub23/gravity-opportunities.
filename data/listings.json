@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T14:58:59Z",
+ "updated": "2026-12-13T13:41:16Z",
  "count": 110,
  "sources": [
   {
@@ -140,13 +140,13 @@
    "url": "https://indico.in2p3.fr/category/0/",
    "ok": true,
    "found": 5,
-   "events_in_calendar": 293,
-   "upcoming": 174,
+   "events_in_calendar": 294,
+   "upcoming": 175,
    "looks_like_calendar": true,
    "dropped": {
     "past or undated": 121,
-    "seminar or internal meeting": 135,
-    "off topic": 32
+    "off topic": 32,
+    "seminar or internal meeting": 136
    }
   },
   {
@@ -154,12 +154,12 @@
    "url": "https://indico.math.cnrs.fr/category/0/",
    "ok": true,
    "found": 0,
-   "events_in_calendar": 798,
-   "upcoming": 501,
+   "events_in_calendar": 800,
+   "upcoming": 502,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 300,
-    "seminar or internal meeting": 446,
+    "past or undated": 301,
+    "seminar or internal meeting": 447,
     "off topic": 52
    }
   }
