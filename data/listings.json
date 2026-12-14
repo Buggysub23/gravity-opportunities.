@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-13T13:41:16Z",
- "count": 110,
+ "updated": "2026-12-14T14:40:04Z",
+ "count": 107,
  "sources": [
   {
    "name": "INSPIRE conferences",
    "url": "https://inspirehep.net/conferences",
    "ok": true,
-   "found": 42
+   "found": 39
   },
   {
    "name": "INSPIRE jobs (PhD, master's, undergraduate)",
@@ -69,28 +69,22 @@
   {
    "name": "Nikhef (Indico)",
    "url": "https://indico.nikhef.nl/category/0/",
-   "ok": true,
+   "ok": false,
    "found": 0,
-   "events_in_calendar": 36,
-   "upcoming": 21,
-   "looks_like_calendar": true,
-   "dropped": {
-    "past or undated": 15,
-    "seminar or internal meeting": 14,
-    "off topic": 7
-   }
+   "kept_from_before": 0,
+   "error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
   },
   {
    "name": "Nordita (Indico)",
    "url": "https://indico.fysik.su.se/category/0/",
    "ok": true,
    "found": 3,
-   "events_in_calendar": 107,
-   "upcoming": 61,
+   "events_in_calendar": 106,
+   "upcoming": 62,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 46,
-    "seminar or internal meeting": 50,
+    "past or undated": 44,
+    "seminar or internal meeting": 51,
     "off topic": 8
    }
   },
@@ -140,13 +134,13 @@
    "url": "https://indico.in2p3.fr/category/0/",
    "ok": true,
    "found": 5,
-   "events_in_calendar": 294,
-   "upcoming": 175,
+   "events_in_calendar": 292,
+   "upcoming": 177,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 121,
+    "past or undated": 117,
     "off topic": 32,
-    "seminar or internal meeting": 136
+    "seminar or internal meeting": 138
    }
   },
   {
@@ -154,12 +148,12 @@
    "url": "https://indico.math.cnrs.fr/category/0/",
    "ok": true,
    "found": 0,
-   "events_in_calendar": 800,
-   "upcoming": 502,
+   "events_in_calendar": 799,
+   "upcoming": 508,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 301,
-    "seminar or internal meeting": 447,
+    "past or undated": 294,
+    "seminar or internal meeting": 453,
     "off topic": 52
    }
   }
@@ -1497,36 +1491,6 @@
   },
   {
    "type": "conference",
-   "title": "4th International Conference on Neutrinos and Dark Matter",
-   "host": "",
-   "location": "Aswan",
-   "country": "Egypt",
-   "region": "Africa",
-   "start": "2026-12-14",
-   "end": "2026-12-17",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and abstract dates",
-   "eligibility": "The NuDM-2026 Conference, organized by the Journal of Progress in High Energy Physics (PHEP), UK, will be held in Luxor, Egypt, continuing the successful series of meetings (NDM-2020, NuDM-2022, and…",
-   "topics": [
-    "gw",
-    "dark"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "students": false,
-   "url": "https://indico.cern.ch/event/1609263/",
-   "source": "https://inspirehep.net/conferences/3092451",
-   "source_name": "INSPIRE conferences",
-   "origin": "auto",
-   "id": "indico.cern.ch/event/1609263",
-   "funded": false,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "conference",
    "title": "Cosmic Rays in the Multi-Messenger Era",
    "host": "",
    "location": "APC Laboratory (Paris)",
@@ -1552,66 +1516,6 @@
    "origin": "auto",
    "id": "indico.in2p3.fr/event/39812",
    "funded": false,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "conference",
-   "title": "Dark Side of the Universe 2026",
-   "host": "",
-   "location": "Bangkok",
-   "country": "Thailand",
-   "region": "Asia",
-   "start": "2026-12-14",
-   "end": "2026-12-18",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and abstract dates",
-   "eligibility": "The 20th International Workshop on the Dark Side of the Universe (DSU2026) will be held from December 14 - 18, 2026, at the Chulalongkorn University, Bangkok, Thailand. DSU is a series of…",
-   "topics": [
-    "gw",
-    "early",
-    "dark"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "students": false,
-   "url": "https://indico.global/event/16194/",
-   "source": "https://inspirehep.net/conferences/3161053",
-   "source_name": "INSPIRE conferences",
-   "origin": "auto",
-   "id": "indico.global/event/16194",
-   "funded": false,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "workshop",
-   "title": "J-Peaks Partnership Workshop \"Probing gravity through table-top experiments\"",
-   "host": "",
-   "location": "Tokyo",
-   "country": "Japan",
-   "region": "Asia",
-   "start": "2026-12-14",
-   "end": "2026-12-15",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and abstract dates",
-   "eligibility": "One of the deepest questions in science today is the relationship between gravity and quantum mechanics. Albert Einstein spent much of the latter part of his life tackling this question, and…",
-   "topics": [
-    "general"
-   ],
-   "format": null,
-   "fee": "Free, according to the announcement",
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "students": false,
-   "url": "https://www.oist.jp/conference/gravity-quantum-oist-2026",
-   "source": "https://inspirehep.net/conferences/3200679",
-   "source_name": "INSPIRE conferences",
-   "origin": "auto",
-   "id": "oist.jp/conference/gravity-quantum-oist-2026",
-   "funded": true,
    "first_seen": "2026-12-11"
   },
   {
@@ -1949,7 +1853,7 @@
    "end": "2027-02-04",
    "deadline": null,
    "deadline_note": "Check the event page for registration and application dates",
-   "eligibility": "Speakers: Aldo Deandrea (IP2I - Université Lyon 1), Anna Chrysostomou, Zakaria Belkhadria (IP2I, Université Claude Bernard Lyon 1) Could black holes reveal where General Relativity reaches its limits? This two-day…",
+   "eligibility": "Speakers: Zakaria Belkhadria (IP2I, Université Claude Bernard Lyon 1), Aldo Deandrea (IP2I - Université Lyon 1), Anna Chrysostomou Could black holes reveal where General Relativity reaches its limits? This two-day…",
    "topics": [
     "gw",
     "tests",

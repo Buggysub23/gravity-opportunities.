@@ -6,7 +6,7 @@
 <atom:link href="https://buggysub23.github.io/gravity-opportunities./feed.xml" rel="self" type="application/rss+xml"/>
 <description>New conferences, workshops, schools, PhD positions and internships in gravitational waves, tests of GR, cosmology, black holes and related topics. Updated daily.</description>
 <language>en</language>
-<lastBuildDate>Sun, 13 Dec 2026 13:41:16 +0000</lastBuildDate>
+<lastBuildDate>Mon, 14 Dec 2026 14:40:04 +0000</lastBuildDate>
 <item>
 <title>PhD position: Multiple PhD Positions in Theoretical Particle Physics, Cosmology, and Astroparticle Physics</title>
 <link>https://inspirehep.net/jobs/3222096</link>
@@ -386,13 +386,6 @@
 <description>Conference · Santa Barbara, United States · 2028-05-30 to 2028-06-02 · Deadline: not stated · Format: online</description>
 </item>
 <item>
-<title>Workshop: J-Peaks Partnership Workshop "Probing gravity through table-top experiments"</title>
-<link>https://www.oist.jp/conference/gravity-quantum-oist-2026</link>
-<guid isPermaLink="false">oist.jp/conference/gravity-quantum-oist-2026</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Workshop · Tokyo, Japan · 2026-12-14 to 2026-12-15 · Deadline: not stated · Fee: Free, according to the announcement</description>
-</item>
-<item>
 <title>PhD position: INPhINIT Incoming doctoral fellowships 2027 ('la Caixa' Foundation)</title>
 <link>https://lacaixafoundation.org/en/becas-doctorado-inphinit</link>
 <guid isPermaLink="false">lacaixafoundation.org/en/becas-doctorado-inphinit</guid>
@@ -426,6 +419,13 @@
 <guid isPermaLink="false">int.washington.edu/programs-and-workshops/int-28</guid>
 <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
 <description>Conference · Seattle, WA, USA · 2027-08-16 to 2027-08-20 · Deadline: 2027-02-28</description>
+</item>
+<item>
+<title>PhD position: Funded PhD studentships at the Institute of Cosmology and Gravitation</title>
+<link>https://www.port.ac.uk/research/institute-of-cosmology-and-gravitation/research-with-us</link>
+<guid isPermaLink="false">port.ac.uk/research/institute-of-cosmology-and-gravitation/research-with-us</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+<description>PhD position · Portsmouth, UK · Dates not stated · Deadline: 2027-01-31</description>
 </item>
 </channel>
 </rss>
