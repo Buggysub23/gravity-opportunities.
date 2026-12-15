@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-14T14:40:04Z",
- "count": 107,
+ "updated": "2026-12-15T19:44:18Z",
+ "count": 110,
  "sources": [
   {
    "name": "INSPIRE conferences",
    "url": "https://inspirehep.net/conferences",
    "ok": true,
-   "found": 39
+   "found": 40
   },
   {
    "name": "INSPIRE jobs (PhD, master's, undergraduate)",
@@ -45,11 +45,11 @@
    "ok": true,
    "found": 0,
    "events_in_calendar": 13,
-   "upcoming": 9,
+   "upcoming": 8,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 4,
-    "seminar or internal meeting": 9
+    "past or undated": 5,
+    "seminar or internal meeting": 8
    }
   },
   {
@@ -57,11 +57,11 @@
    "url": "https://events.perimeterinstitute.ca/category/0/",
    "ok": true,
    "found": 1,
-   "events_in_calendar": 165,
+   "events_in_calendar": 157,
    "upcoming": 85,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 80,
+    "past or undated": 72,
     "seminar or internal meeting": 80,
     "off topic": 4
    }
@@ -69,23 +69,29 @@
   {
    "name": "Nikhef (Indico)",
    "url": "https://indico.nikhef.nl/category/0/",
-   "ok": false,
+   "ok": true,
    "found": 0,
-   "kept_from_before": 0,
-   "error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
+   "events_in_calendar": 39,
+   "upcoming": 24,
+   "looks_like_calendar": true,
+   "dropped": {
+    "past or undated": 15,
+    "seminar or internal meeting": 16,
+    "off topic": 8
+   }
   },
   {
    "name": "Nordita (Indico)",
    "url": "https://indico.fysik.su.se/category/0/",
    "ok": true,
    "found": 3,
-   "events_in_calendar": 106,
-   "upcoming": 62,
+   "events_in_calendar": 108,
+   "upcoming": 66,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 44,
-    "seminar or internal meeting": 51,
-    "off topic": 8
+    "past or undated": 42,
+    "seminar or internal meeting": 54,
+    "off topic": 9
    }
   },
   {
@@ -93,13 +99,13 @@
    "url": "https://indico.gssi.it/category/0/",
    "ok": true,
    "found": 2,
-   "events_in_calendar": 45,
-   "upcoming": 35,
+   "events_in_calendar": 47,
+   "upcoming": 37,
    "looks_like_calendar": true,
    "dropped": {
     "past or undated": 10,
-    "seminar or internal meeting": 15,
-    "off topic": 18
+    "seminar or internal meeting": 16,
+    "off topic": 19
    }
   },
   {
@@ -135,12 +141,12 @@
    "ok": true,
    "found": 5,
    "events_in_calendar": 292,
-   "upcoming": 177,
+   "upcoming": 175,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 117,
-    "off topic": 32,
-    "seminar or internal meeting": 138
+    "past or undated": 119,
+    "seminar or internal meeting": 137,
+    "off topic": 31
    }
   },
   {
@@ -148,13 +154,13 @@
    "url": "https://indico.math.cnrs.fr/category/0/",
    "ok": true,
    "found": 0,
-   "events_in_calendar": 799,
-   "upcoming": 508,
+   "events_in_calendar": 782,
+   "upcoming": 503,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 294,
-    "seminar or internal meeting": 453,
-    "off topic": 52
+    "past or undated": 282,
+    "seminar or internal meeting": 447,
+    "off topic": 53
    }
   }
  ],
@@ -977,6 +983,38 @@
   },
   {
    "type": "phd",
+   "title": "PhD position in Gravitational Self-force",
+   "host": "",
+   "location": "Dublin",
+   "country": "Ireland",
+   "region": "Europe",
+   "start": null,
+   "end": null,
+   "deadline": "2027-01-24",
+   "deadline_note": "Deadline read automatically from the announcement; check the page",
+   "eligibility": "The Relativity Group at University College Dublin invites expressions of interest for a PhD position in gravitational wave source modelling, with a focus on small mass-ratio binaries. The successful candidate will work…",
+   "topics": [
+    "gw",
+    "waveform",
+    "bh",
+    "nr"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://forms.gle/2BAdbaeETqfxXdox8",
+   "source": "https://hyperspace.uni-frankfurt.de/2026/12/15/phd-position-in-gravitational-self-force-at-university-college-dublin/",
+   "source_name": "Hyperspace PhD positions",
+   "origin": "auto",
+   "id": "forms.gle/2BAdbaeETqfxXdox8",
+   "funded": false,
+   "first_seen": "2026-12-15"
+  },
+  {
+   "type": "phd",
    "title": "QMUL–CSC PhD Studentship in Scattering Amplitudes and Gravity",
    "host": "Queen Mary, U. of London (main)",
    "location": "Queen Mary, U. of London (main)",
@@ -1490,64 +1528,6 @@
    "first_seen": "2026-02-21"
   },
   {
-   "type": "conference",
-   "title": "Cosmic Rays in the Multi-Messenger Era",
-   "host": "",
-   "location": "APC Laboratory (Paris)",
-   "country": "France",
-   "region": "Europe",
-   "start": "2026-12-14",
-   "end": "2026-12-16",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and application dates",
-   "eligibility": "The 'Cosmic Rays in the Multi-Messenger Era' conference aims to bring together the scientific communities working on high-energy cosmic rays, from an experimental point of view as well as from a theoretical and…",
-   "topics": [
-    "mma"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "students": true,
-   "url": "https://indico.in2p3.fr/event/39812/",
-   "source": "https://indico.in2p3.fr/event/39812/",
-   "source_name": "IN2P3 France (Indico)",
-   "origin": "auto",
-   "id": "indico.in2p3.fr/event/39812",
-   "funded": false,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "workshop",
-   "title": "Madrid Winter Workshop on Gravitational Physics",
-   "host": "",
-   "location": "Madrid",
-   "country": "Spain",
-   "region": "Europe",
-   "start": "2026-12-14",
-   "end": "2026-12-16",
-   "deadline": null,
-   "deadline_note": "No deadline found in the announcement; check the page",
-   "eligibility": "Dear colleagues, We are please to announce the Madrid Winter Workshop on Gravitational Physics, the 7th Edition of a series of workshops held in collaboration between Valencia and Madrid (Complutense) Universities…",
-   "topics": [
-    "general"
-   ],
-   "format": "in person",
-   "fee": "Free, according to the announcement",
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "students": false,
-   "url": "https://eventos.ucm.es/156263/detail/madrid-winter-workshop-on-gravitational-physics-2026.html",
-   "source": "https://hyperspace.uni-frankfurt.de/2026/09/26/madrid-winter-workshop-on-gravitational-physics-madrid-spain/",
-   "source_name": "Hyperspace conferences (GR community board)",
-   "origin": "auto",
-   "id": "eventos.ucm.es/156263/detail/madrid-winter-workshop-on-gravitational-physics-2026.html",
-   "funded": true,
-   "first_seen": "2026-09-26"
-  },
-  {
    "type": "workshop",
    "title": "XIX Black Holes Workshop",
    "host": "",
@@ -1853,7 +1833,7 @@
    "end": "2027-02-04",
    "deadline": null,
    "deadline_note": "Check the event page for registration and application dates",
-   "eligibility": "Speakers: Zakaria Belkhadria (IP2I, Université Claude Bernard Lyon 1), Aldo Deandrea (IP2I - Université Lyon 1), Anna Chrysostomou Could black holes reveal where General Relativity reaches its limits? This two-day…",
+   "eligibility": "Speakers: Anna Chrysostomou, Aldo Deandrea (IP2I - Université Lyon 1), Zakaria Belkhadria (IP2I, Université Claude Bernard Lyon 1) Could black holes reveal where General Relativity reaches its limits? This two-day…",
    "topics": [
     "gw",
     "tests",
@@ -2051,6 +2031,35 @@
    "first_seen": "2026-12-11"
   },
   {
+   "type": "workshop",
+   "title": "LISA Workshop 2027",
+   "host": "",
+   "location": "Melbourne",
+   "country": "Australia",
+   "region": "Oceania",
+   "start": "2027-02-15",
+   "end": "2027-02-18",
+   "deadline": null,
+   "deadline_note": "No deadline found in the announcement; check the page",
+   "eligibility": "Dear Colleagues, We would like to share with you an upcoming LISA workshop being organised in Melbourne on 15-18 February 2027. The workshop aims to bring together researchers from Australia, New Zealand and around the…",
+   "topics": [
+    "gw"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://www.ozgrav.org/events/lisa-workshop-2027/",
+   "source": "https://hyperspace.uni-frankfurt.de/2026/12/15/lisa-workshop-2027-melbourne-australia/",
+   "source_name": "Hyperspace conferences (GR community board)",
+   "origin": "auto",
+   "id": "ozgrav.org/events/lisa-workshop-2027",
+   "funded": false,
+   "first_seen": "2026-12-15"
+  },
+  {
    "type": "conference",
    "title": "Data, inference, and catalogs for stochastic signals in LISA",
    "host": "",
@@ -2078,6 +2087,35 @@
    "id": "indico.gssi.it/event/1076",
    "funded": false,
    "first_seen": "2026-12-11"
+  },
+  {
+   "type": "workshop",
+   "title": "Workshop du Labex PRIMES : modélisation à l'interface de la biologie et de la clinique",
+   "host": "",
+   "location": "",
+   "country": "France",
+   "region": "Europe",
+   "start": "2027-03-11",
+   "end": "2027-03-12",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and application dates",
+   "eligibility": "Le Labex PRIMES organise un workshop les 11 et 12 mars 2027 sur la modélisation à l’interface de la biologie et de la clinique, pour favoriser les échanges entre les différentes disciplines et faire émerger de…",
+   "topics": [
+    "gw"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://indico.in2p3.fr/event/41751/",
+   "source": "https://indico.in2p3.fr/event/41751/",
+   "source_name": "IN2P3 France (Indico)",
+   "origin": "auto",
+   "id": "indico.in2p3.fr/event/41751",
+   "funded": false,
+   "first_seen": "2026-12-15"
   },
   {
    "type": "conference",
@@ -2503,6 +2541,35 @@
    "id": "indico.in2p3.fr/event/41530",
    "funded": false,
    "first_seen": "2026-12-11"
+  },
+  {
+   "type": "conference",
+   "title": "17th Relativistic Quantum Information-North 2027",
+   "host": "",
+   "location": "València",
+   "country": "Spain",
+   "region": "Europe",
+   "start": "2027-06-28",
+   "end": "2027-07-02",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and abstract dates",
+   "eligibility": "The RQI-N meetings are the annual conferences of the International Society for Relativistic Quantum Information (ISRQI: https://www.isrqi.net/ ), bringing together researchers from around the world…",
+   "topics": [
+    "bh"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://eventos.adeit.es/160867",
+   "source": "https://inspirehep.net/conferences/3242046",
+   "source_name": "INSPIRE conferences",
+   "origin": "auto",
+   "id": "eventos.adeit.es/160867",
+   "funded": false,
+   "first_seen": "2026-12-15"
   },
   {
    "type": "conference",
@@ -3222,6 +3289,37 @@
    "id": "indico.cern.ch/event/1638385",
    "funded": false,
    "first_seen": "2026-09-22"
+  },
+  {
+   "type": "conference",
+   "title": "CosmoVerse 2027",
+   "host": "",
+   "location": "Trieste",
+   "country": "Italy",
+   "region": "Europe",
+   "start": null,
+   "end": null,
+   "deadline": null,
+   "deadline_note": "No deadline found in the announcement; check the page",
+   "eligibility": "Our understanding of the Universe is at a turning point with the predictions of the standard cosmological model and the observations from different surveys are showing tensions in several key areas. The disagreement is…",
+   "topics": [
+    "waveform",
+    "modgrav",
+    "dark"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://cosmoversetensions.eu/news/cosmoversetrieste-2027/",
+   "source": "https://hyperspace.uni-frankfurt.de/2026/12/15/cosmoversetrieste-2027/",
+   "source_name": "Hyperspace conferences (GR community board)",
+   "origin": "auto",
+   "id": "cosmoversetensions.eu/news/cosmoversetrieste-2027",
+   "funded": false,
+   "first_seen": "2026-12-15"
   },
   {
    "type": "conference",

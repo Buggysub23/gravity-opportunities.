@@ -6,7 +6,42 @@
 <atom:link href="https://buggysub23.github.io/gravity-opportunities./feed.xml" rel="self" type="application/rss+xml"/>
 <description>New conferences, workshops, schools, PhD positions and internships in gravitational waves, tests of GR, cosmology, black holes and related topics. Updated daily.</description>
 <language>en</language>
-<lastBuildDate>Mon, 14 Dec 2026 14:40:04 +0000</lastBuildDate>
+<lastBuildDate>Tue, 15 Dec 2026 19:44:18 +0000</lastBuildDate>
+<item>
+<title>Workshop: Workshop du Labex PRIMES : modélisation à l'interface de la biologie et de la clinique</title>
+<link>https://indico.in2p3.fr/event/41751/</link>
+<guid isPermaLink="false">indico.in2p3.fr/event/41751</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+<description>Workshop · France · 2027-03-11 to 2027-03-12 · Deadline: not stated</description>
+</item>
+<item>
+<title>PhD position: PhD position in Gravitational Self-force</title>
+<link>https://forms.gle/2BAdbaeETqfxXdox8</link>
+<guid isPermaLink="false">forms.gle/2BAdbaeETqfxXdox8</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+<description>PhD position · Dublin, Ireland · Dates not stated · Deadline: 2027-01-24</description>
+</item>
+<item>
+<title>Workshop: LISA Workshop 2027</title>
+<link>https://www.ozgrav.org/events/lisa-workshop-2027/</link>
+<guid isPermaLink="false">ozgrav.org/events/lisa-workshop-2027</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+<description>Workshop · Melbourne, Australia · 2027-02-15 to 2027-02-18 · Deadline: not stated</description>
+</item>
+<item>
+<title>Conference: CosmoVerse 2027</title>
+<link>https://cosmoversetensions.eu/news/cosmoversetrieste-2027/</link>
+<guid isPermaLink="false">cosmoversetensions.eu/news/cosmoversetrieste-2027</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+<description>Conference · Trieste, Italy · Dates not stated · Deadline: not stated</description>
+</item>
+<item>
+<title>Conference: 17th Relativistic Quantum Information-North 2027</title>
+<link>https://eventos.adeit.es/160867</link>
+<guid isPermaLink="false">eventos.adeit.es/160867</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+<description>Conference · València, Spain · 2027-06-28 to 2027-07-02 · Deadline: not stated</description>
+</item>
 <item>
 <title>PhD position: Multiple PhD Positions in Theoretical Particle Physics, Cosmology, and Astroparticle Physics</title>
 <link>https://inspirehep.net/jobs/3222096</link>
@@ -391,41 +426,6 @@
 <guid isPermaLink="false">lacaixafoundation.org/en/becas-doctorado-inphinit</guid>
 <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
 <description>PhD position · Spain or Portugal, Spain / Portugal · Dates not stated · Deadline: 2027-01-12</description>
-</item>
-<item>
-<title>Internship: ICTS S. N. Bhatt Memorial Excellence Fellowship 2027 (summer research)</title>
-<link>https://www.icts.res.in/opportunities/snbhatt2027</link>
-<guid isPermaLink="false">icts.res.in/opportunities/snbhatt2027</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Internship · Bengaluru, India · Dates not stated · Deadline: 2026-12-15 · Format: in person</description>
-</item>
-<item>
-<title>Conference: Gravity 2027: RESCEU Symposium on Quantum Aspects of Gravity</title>
-<link>https://www.resceu.s.u-tokyo.ac.jp/symposium/gravity2027/index.html</link>
-<guid isPermaLink="false">resceu.s.u-tokyo.ac.jp/symposium/gravity2027</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Conference · Hongo Campus, Tokyo, Japan · 2027-02-15 to 2027-02-19 · Deadline: 2026-12-31 · Format: in person · Fee: Amount not stated; payment due 15 Jan 2027</description>
-</item>
-<item>
-<title>School: Gravitational Waves at the Fin del Mundo (4th GW School + conference)</title>
-<link>https://indico.global/event/17396/</link>
-<guid isPermaLink="false">indico.global/event/17396</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>School · La Serena, Chile · 2027-01-11 to 2027-01-22 · Deadline: not stated · Format: in person</description>
-</item>
-<item>
-<title>Conference: GW170817: The Merger Heard and Seen Around the World, 10 Years Later</title>
-<link>https://www.int.washington.edu/programs-and-workshops/int-28</link>
-<guid isPermaLink="false">int.washington.edu/programs-and-workshops/int-28</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Conference · Seattle, WA, USA · 2027-08-16 to 2027-08-20 · Deadline: 2027-02-28</description>
-</item>
-<item>
-<title>PhD position: Funded PhD studentships at the Institute of Cosmology and Gravitation</title>
-<link>https://www.port.ac.uk/research/institute-of-cosmology-and-gravitation/research-with-us</link>
-<guid isPermaLink="false">port.ac.uk/research/institute-of-cosmology-and-gravitation/research-with-us</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>PhD position · Portsmouth, UK · Dates not stated · Deadline: 2027-01-31</description>
 </item>
 </channel>
 </rss>
