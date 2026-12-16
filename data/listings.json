@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-15T19:44:18Z",
- "count": 110,
+ "updated": "2026-12-16T11:52:17Z",
+ "count": 106,
  "sources": [
   {
    "name": "INSPIRE conferences",
@@ -12,7 +12,7 @@
    "name": "INSPIRE jobs (PhD, master's, undergraduate)",
    "url": "https://inspirehep.net/jobs",
    "ok": true,
-   "found": 12
+   "found": 10
   },
   {
    "name": "Hyperspace conferences (GR community board)",
@@ -57,40 +57,34 @@
    "url": "https://events.perimeterinstitute.ca/category/0/",
    "ok": true,
    "found": 1,
-   "events_in_calendar": 157,
-   "upcoming": 85,
+   "events_in_calendar": 154,
+   "upcoming": 81,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 72,
-    "seminar or internal meeting": 80,
+    "past or undated": 73,
+    "seminar or internal meeting": 76,
     "off topic": 4
    }
   },
   {
    "name": "Nikhef (Indico)",
    "url": "https://indico.nikhef.nl/category/0/",
-   "ok": true,
+   "ok": false,
    "found": 0,
-   "events_in_calendar": 39,
-   "upcoming": 24,
-   "looks_like_calendar": true,
-   "dropped": {
-    "past or undated": 15,
-    "seminar or internal meeting": 16,
-    "off topic": 8
-   }
+   "kept_from_before": 0,
+   "error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
   },
   {
    "name": "Nordita (Indico)",
    "url": "https://indico.fysik.su.se/category/0/",
    "ok": true,
    "found": 3,
-   "events_in_calendar": 108,
-   "upcoming": 66,
+   "events_in_calendar": 109,
+   "upcoming": 64,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 42,
-    "seminar or internal meeting": 54,
+    "past or undated": 45,
+    "seminar or internal meeting": 52,
     "off topic": 9
    }
   },
@@ -126,11 +120,11 @@
    "url": "https://indico.ipmu.jp/category/0/",
    "ok": true,
    "found": 0,
-   "events_in_calendar": 7,
+   "events_in_calendar": 6,
    "upcoming": 3,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 4,
+    "past or undated": 3,
     "off topic": 2,
     "seminar or internal meeting": 1
    }
@@ -140,12 +134,12 @@
    "url": "https://indico.in2p3.fr/category/0/",
    "ok": true,
    "found": 5,
-   "events_in_calendar": 292,
-   "upcoming": 175,
+   "events_in_calendar": 289,
+   "upcoming": 172,
    "looks_like_calendar": true,
    "dropped": {
     "past or undated": 119,
-    "seminar or internal meeting": 137,
+    "seminar or internal meeting": 134,
     "off topic": 31
    }
   },
@@ -154,141 +148,17 @@
    "url": "https://indico.math.cnrs.fr/category/0/",
    "ok": true,
    "found": 0,
-   "events_in_calendar": 782,
-   "upcoming": 503,
+   "events_in_calendar": 781,
+   "upcoming": 489,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 282,
-    "seminar or internal meeting": 447,
-    "off topic": 53
+    "past or undated": 295,
+    "off topic": 53,
+    "seminar or internal meeting": 433
    }
   }
  ],
  "items": [
-  {
-   "type": "internship",
-   "title": "ICTS S. N. Bhatt Memorial Excellence Fellowship 2027 (summer research)",
-   "host": "ICTS-TIFR",
-   "location": "Bengaluru",
-   "country": "India",
-   "region": "Asia",
-   "start": null,
-   "end": null,
-   "deadline": "2026-12-15",
-   "deadline_note": "Application by 5 PM IST; referee letters by 31 Dec",
-   "eligibility": "Roughly mid-May to mid-July. Undergraduates; Master's students not in their final year by May 2027; Indian and foreign nationals.",
-   "topics": [
-    "general",
-    "gw",
-    "early"
-   ],
-   "url": "https://www.icts.res.in/opportunities/snbhatt2027",
-   "format": "in person",
-   "fee": null,
-   "funding": null,
-   "masters": "yes",
-   "international": "yes",
-   "who_note": "Master's students only if not in their final year by May 2027",
-   "source": null,
-   "origin": "manual",
-   "id": "icts.res.in/opportunities/snbhatt2027",
-   "students": false,
-   "funded": false,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "phd",
-   "title": "PhD Position in Gravitational Self-Force at Center of Gravity",
-   "host": "Niels Bohr Institute, University of Copenhagen",
-   "location": "Copenhagen",
-   "country": "Denmark",
-   "region": "Europe",
-   "start": null,
-   "end": null,
-   "deadline": "2026-12-15",
-   "deadline_note": "Expressions of interest before 15 December 2026; the post stays open until filled",
-   "eligibility": "PhD within the ERC Synergy project GWSky: gravitational self-force, effective-one-body models and tests beyond General Relativity.",
-   "topics": [
-    "gw",
-    "waveform",
-    "bh",
-    "tests"
-   ],
-   "url": "https://academicjobsonline.org/ajo/jobs/32852",
-   "format": null,
-   "fee": null,
-   "funding": "Fully funded by the ERC Synergy grant GWSky: salary with pension, plus support for travel and computing",
-   "masters": null,
-   "international": null,
-   "who_note": null,
-   "source": null,
-   "origin": "manual",
-   "id": "academicjobsonline.org/ajo/jobs/32852",
-   "students": false,
-   "funded": true,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "phd",
-   "title": "PhD positions in Cosmology",
-   "host": "Santiago de Compostela U., IGFAE",
-   "location": "Santiago de Compostela U., IGFAE",
-   "country": "",
-   "region": "Europe",
-   "start": null,
-   "end": null,
-   "deadline": "2026-12-15",
-   "deadline_note": "Application deadline listed on INSPIRE",
-   "eligibility": "We invite applications for several PhD positions in the cosmology group at IGFAE, in Santiago de Compostela, Spain. Successful candidates will develop new theoretical and data analysis tools to test the dark sector and…",
-   "topics": [
-    "gw",
-    "early",
-    "dark"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": "The selected candidate will benefit from access to state-of-the-art high-performance computing facilities, active international collaborations, and dedicated…",
-   "masters": null,
-   "international": null,
-   "url": "https://academicjobsonline.org/ajo/jobs/33140",
-   "source": "https://inspirehep.net/jobs/3216433",
-   "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
-   "origin": "auto",
-   "id": "academicjobsonline.org/ajo/jobs/33140",
-   "students": false,
-   "funded": false,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "phd",
-   "title": "STFC-funded PhD studentships in astronomy and cosmology",
-   "host": "Durham University (Institute for Computational Cosmology)",
-   "location": "Durham",
-   "country": "UK",
-   "region": "Europe",
-   "start": null,
-   "end": null,
-   "deadline": "2026-12-15",
-   "deadline_note": "Applications by 15 December 2026 get full consideration",
-   "eligibility": "PhD projects in cosmology and extragalactic astronomy.",
-   "topics": [
-    "early",
-    "dark"
-   ],
-   "url": "https://astro.dur.ac.uk/postgraduate_opportunities.html",
-   "format": null,
-   "fee": null,
-   "funding": "STFC studentships, fully funded for 3.5 years; China Scholarship Council and Bell Burnell funding also listed",
-   "masters": null,
-   "international": "limited",
-   "who_note": "STFC funding is mainly for UK applicants",
-   "source": null,
-   "origin": "manual",
-   "id": "astro.dur.ac.uk/postgraduate_opportunities.html",
-   "students": false,
-   "funded": true,
-   "first_seen": "2026-12-11"
-  },
   {
    "type": "internship",
    "title": "ASPIRE Summer Research School 2027 (Anton Pannekoek Institute)",
@@ -1833,7 +1703,7 @@
    "end": "2027-02-04",
    "deadline": null,
    "deadline_note": "Check the event page for registration and application dates",
-   "eligibility": "Speakers: Anna Chrysostomou, Aldo Deandrea (IP2I - Université Lyon 1), Zakaria Belkhadria (IP2I, Université Claude Bernard Lyon 1) Could black holes reveal where General Relativity reaches its limits? This two-day…",
+   "eligibility": "Speakers: Anna Chrysostomou, Zakaria Belkhadria (IP2I, Université Claude Bernard Lyon 1), Aldo Deandrea (IP2I - Université Lyon 1) Could black holes reveal where General Relativity reaches its limits? This two-day…",
    "topics": [
     "gw",
     "tests",
