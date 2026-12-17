@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-16T11:52:17Z",
- "count": 106,
+ "updated": "2026-12-17T06:18:13Z",
+ "count": 104,
  "sources": [
   {
    "name": "INSPIRE conferences",
    "url": "https://inspirehep.net/conferences",
    "ok": true,
-   "found": 40
+   "found": 39
   },
   {
    "name": "INSPIRE jobs (PhD, master's, undergraduate)",
@@ -35,9 +35,10 @@
   {
    "name": "ICTP Trieste (Indico)",
    "url": "https://indico.ictp.it/category/2l131/",
-   "ok": null,
+   "ok": false,
    "found": 0,
-   "note": "not read on this run: read only during the hours the site asks robots to visit (20:00 to 08:00 UTC); kept 0 from before"
+   "kept_from_before": 0,
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
    "name": "EGO / Virgo / Einstein Telescope (Indico)",
@@ -57,12 +58,12 @@
    "url": "https://events.perimeterinstitute.ca/category/0/",
    "ok": true,
    "found": 1,
-   "events_in_calendar": 154,
-   "upcoming": 81,
+   "events_in_calendar": 151,
+   "upcoming": 79,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 73,
-    "seminar or internal meeting": 76,
+    "past or undated": 72,
+    "seminar or internal meeting": 74,
     "off topic": 4
    }
   },
@@ -79,12 +80,12 @@
    "url": "https://indico.fysik.su.se/category/0/",
    "ok": true,
    "found": 3,
-   "events_in_calendar": 109,
-   "upcoming": 64,
+   "events_in_calendar": 107,
+   "upcoming": 62,
    "looks_like_calendar": true,
    "dropped": {
     "past or undated": 45,
-    "seminar or internal meeting": 52,
+    "seminar or internal meeting": 50,
     "off topic": 9
    }
   },
@@ -133,14 +134,14 @@
    "name": "IN2P3 France (Indico)",
    "url": "https://indico.in2p3.fr/category/0/",
    "ok": true,
-   "found": 5,
-   "events_in_calendar": 289,
-   "upcoming": 172,
+   "found": 4,
+   "events_in_calendar": 286,
+   "upcoming": 171,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 119,
-    "seminar or internal meeting": 134,
-    "off topic": 31
+    "past or undated": 117,
+    "seminar or internal meeting": 133,
+    "off topic": 32
    }
   },
   {
@@ -148,13 +149,13 @@
    "url": "https://indico.math.cnrs.fr/category/0/",
    "ok": true,
    "found": 0,
-   "events_in_calendar": 781,
-   "upcoming": 489,
+   "events_in_calendar": 789,
+   "upcoming": 499,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 295,
-    "off topic": 53,
-    "seminar or internal meeting": 433
+    "past or undated": 293,
+    "off topic": 56,
+    "seminar or internal meeting": 440
    }
   }
  ],
@@ -1398,35 +1399,6 @@
    "first_seen": "2026-02-21"
   },
   {
-   "type": "workshop",
-   "title": "XIX Black Holes Workshop",
-   "host": "",
-   "location": "Braga",
-   "country": "Portugal",
-   "region": "Europe",
-   "start": "2026-12-17",
-   "end": "2026-12-18",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and abstract dates",
-   "eligibility": "From astrophysics to high-energy physics, from information theory to quantum gravity, black holes have acquired an ever increasing role in fundamental physics, and are now part of the terminology of…",
-   "topics": [
-    "bh"
-   ],
-   "format": null,
-   "fee": "Free, according to the announcement",
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "students": false,
-   "url": "https://indico.lip.pt/event/2241/",
-   "source": "https://inspirehep.net/conferences/3204312",
-   "source_name": "INSPIRE conferences",
-   "origin": "auto",
-   "id": "indico.lip.pt/event/2241",
-   "funded": true,
-   "first_seen": "2026-12-11"
-  },
-  {
    "type": "conference",
    "title": "Theory meeting experiments:  particle astrophysics and cosmology",
    "host": "",
@@ -1700,10 +1672,10 @@
    "country": "France",
    "region": "Europe",
    "start": "2027-02-03",
-   "end": "2027-02-04",
+   "end": "2027-02-05",
    "deadline": null,
    "deadline_note": "Check the event page for registration and application dates",
-   "eligibility": "Speakers: Anna Chrysostomou, Zakaria Belkhadria (IP2I, Université Claude Bernard Lyon 1), Aldo Deandrea (IP2I - Université Lyon 1) Could black holes reveal where General Relativity reaches its limits? This two-day…",
+   "eligibility": "Speakers: Zakaria Belkhadria (IP2I, Université Claude Bernard Lyon 1), Aldo Deandrea (IP2I - Université Lyon 1), Anna Chrysostomou Could black holes reveal where General Relativity reaches its limits? This two-day…",
    "topics": [
     "gw",
     "tests",
@@ -1957,35 +1929,6 @@
    "id": "indico.gssi.it/event/1076",
    "funded": false,
    "first_seen": "2026-12-11"
-  },
-  {
-   "type": "workshop",
-   "title": "Workshop du Labex PRIMES : modélisation à l'interface de la biologie et de la clinique",
-   "host": "",
-   "location": "",
-   "country": "France",
-   "region": "Europe",
-   "start": "2027-03-11",
-   "end": "2027-03-12",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and application dates",
-   "eligibility": "Le Labex PRIMES organise un workshop les 11 et 12 mars 2027 sur la modélisation à l’interface de la biologie et de la clinique, pour favoriser les échanges entre les différentes disciplines et faire émerger de…",
-   "topics": [
-    "gw"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "students": false,
-   "url": "https://indico.in2p3.fr/event/41751/",
-   "source": "https://indico.in2p3.fr/event/41751/",
-   "source_name": "IN2P3 France (Indico)",
-   "origin": "auto",
-   "id": "indico.in2p3.fr/event/41751",
-   "funded": false,
-   "first_seen": "2026-12-15"
   },
   {
    "type": "conference",

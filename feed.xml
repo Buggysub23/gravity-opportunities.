@@ -6,14 +6,7 @@
 <atom:link href="https://buggysub23.github.io/gravity-opportunities./feed.xml" rel="self" type="application/rss+xml"/>
 <description>New conferences, workshops, schools, PhD positions and internships in gravitational waves, tests of GR, cosmology, black holes and related topics. Updated daily.</description>
 <language>en</language>
-<lastBuildDate>Wed, 16 Dec 2026 11:52:17 +0000</lastBuildDate>
-<item>
-<title>Workshop: Workshop du Labex PRIMES : modélisation à l'interface de la biologie et de la clinique</title>
-<link>https://indico.in2p3.fr/event/41751/</link>
-<guid isPermaLink="false">indico.in2p3.fr/event/41751</guid>
-<pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
-<description>Workshop · France · 2027-03-11 to 2027-03-12 · Deadline: not stated</description>
-</item>
+<lastBuildDate>Thu, 17 Dec 2026 06:18:13 +0000</lastBuildDate>
 <item>
 <title>PhD position: PhD position in Gravitational Self-force</title>
 <link>https://forms.gle/2BAdbaeETqfxXdox8</link>
@@ -85,13 +78,6 @@
 <description>Internship · Amsterdam, Netherlands · 2027-06-28 to 2027-08-06 · Deadline: 2026-12-18 · Format: in person</description>
 </item>
 <item>
-<title>Workshop: XIX Black Holes Workshop</title>
-<link>https://indico.lip.pt/event/2241/</link>
-<guid isPermaLink="false">indico.lip.pt/event/2241</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Workshop · Braga, Portugal · 2026-12-17 to 2026-12-18 · Deadline: not stated · Fee: Free, according to the announcement</description>
-</item>
-<item>
 <title>Conference: Theory meeting experiments:  particle astrophysics and cosmology</title>
 <link>https://vietnam.in2p3.fr/2027/tmex/</link>
 <guid isPermaLink="false">vietnam.in2p3.fr/2027/tmex</guid>
@@ -138,7 +124,7 @@
 <link>https://indico.in2p3.fr/event/41562/</link>
 <guid isPermaLink="false">indico.in2p3.fr/event/41562</guid>
 <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Conference · France · 2027-02-03 to 2027-02-04 · Deadline: not stated · Fee: Free, according to the announcement</description>
+<description>Conference · France · 2027-02-03 to 2027-02-05 · Deadline: not stated · Fee: Free, according to the announcement</description>
 </item>
 <item>
 <title>Conference: Strong Gravity at the Frontiers of Observation and Computation</title>
@@ -426,6 +412,20 @@
 <guid isPermaLink="false">int.washington.edu/programs-and-workshops/int-28</guid>
 <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
 <description>Conference · Seattle, WA, USA · 2027-08-16 to 2027-08-20 · Deadline: 2027-02-28</description>
+</item>
+<item>
+<title>PhD position: Funded PhD studentships at the Institute of Cosmology and Gravitation</title>
+<link>https://www.port.ac.uk/research/institute-of-cosmology-and-gravitation/research-with-us</link>
+<guid isPermaLink="false">port.ac.uk/research/institute-of-cosmology-and-gravitation/research-with-us</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+<description>PhD position · Portsmouth, UK · Dates not stated · Deadline: 2027-01-31</description>
+</item>
+<item>
+<title>PhD position: Funded PhD projects in radio astronomy, pulsar timing and cosmology (Jodrell Bank)</title>
+<link>https://www.jodrellbank.manchester.ac.uk/study/postgraduate/phd-projects/</link>
+<guid isPermaLink="false">jodrellbank.manchester.ac.uk/study/postgraduate/phd-projects</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+<description>PhD position · Manchester, UK · Dates not stated · Deadline: 2027-01-04</description>
 </item>
 </channel>
 </rss>
