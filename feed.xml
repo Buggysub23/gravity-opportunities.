@@ -6,7 +6,21 @@
 <atom:link href="https://buggysub23.github.io/gravity-opportunities./feed.xml" rel="self" type="application/rss+xml"/>
 <description>New conferences, workshops, schools, PhD positions and internships in gravitational waves, tests of GR, cosmology, black holes and related topics. Updated daily.</description>
 <language>en</language>
-<lastBuildDate>Thu, 17 Dec 2026 06:18:13 +0000</lastBuildDate>
+<lastBuildDate>Fri, 18 Dec 2026 05:42:34 +0000</lastBuildDate>
+<item>
+<title>Conference: The Relativistic Universe</title>
+<link>https://indico.in2p3.fr/event/41617/</link>
+<guid isPermaLink="false">indico.in2p3.fr/event/41617</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+<description>Conference · Salle Dugès (Université de Montpellier), France · 2027-05-31 to 2027-06-04 · Deadline: not stated</description>
+</item>
+<item>
+<title>Conference: 1st Sardinian Gravitational Wave Science Focus Week (SGWS-FW27)</title>
+<link>https://sgwscommunity.pythonanywhere.com/events/focus-week-2027</link>
+<guid isPermaLink="false">sgwscommunity.pythonanywhere.com/events/focus-week-2027</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+<description>Conference · Cagliari, Italy · 2027-02-22 to 2027-02-26 · Deadline: not stated</description>
+</item>
 <item>
 <title>PhD position: PhD position in Gravitational Self-force</title>
 <link>https://forms.gle/2BAdbaeETqfxXdox8</link>
@@ -264,7 +278,7 @@
 <link>https://taladi.github.io/research/</link>
 <guid isPermaLink="false">taladi.github.io/research</guid>
 <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>PhD position · Ariel U. · Dates not stated · Deadline: 2027-01-15</description>
+<description>PhD position · Ariel U. · Dates not stated · Deadline: 2027-02-28</description>
 </item>
 <item>
 <title>PhD position: PhD Studentship: Understanding the Largest Structures in the Universe</title>
@@ -412,20 +426,6 @@
 <guid isPermaLink="false">int.washington.edu/programs-and-workshops/int-28</guid>
 <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
 <description>Conference · Seattle, WA, USA · 2027-08-16 to 2027-08-20 · Deadline: 2027-02-28</description>
-</item>
-<item>
-<title>PhD position: Funded PhD studentships at the Institute of Cosmology and Gravitation</title>
-<link>https://www.port.ac.uk/research/institute-of-cosmology-and-gravitation/research-with-us</link>
-<guid isPermaLink="false">port.ac.uk/research/institute-of-cosmology-and-gravitation/research-with-us</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>PhD position · Portsmouth, UK · Dates not stated · Deadline: 2027-01-31</description>
-</item>
-<item>
-<title>PhD position: Funded PhD projects in radio astronomy, pulsar timing and cosmology (Jodrell Bank)</title>
-<link>https://www.jodrellbank.manchester.ac.uk/study/postgraduate/phd-projects/</link>
-<guid isPermaLink="false">jodrellbank.manchester.ac.uk/study/postgraduate/phd-projects</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>PhD position · Manchester, UK · Dates not stated · Deadline: 2027-01-04</description>
 </item>
 </channel>
 </rss>

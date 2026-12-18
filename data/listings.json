@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-17T06:18:13Z",
- "count": 104,
+ "updated": "2026-12-18T05:42:34Z",
+ "count": 106,
  "sources": [
   {
    "name": "INSPIRE conferences",
    "url": "https://inspirehep.net/conferences",
    "ok": true,
-   "found": 39
+   "found": 40
   },
   {
    "name": "INSPIRE jobs (PhD, master's, undergraduate)",
@@ -45,11 +45,11 @@
    "url": "https://indico.ego-gw.it/category/0/",
    "ok": true,
    "found": 0,
-   "events_in_calendar": 13,
+   "events_in_calendar": 15,
    "upcoming": 8,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 5,
+    "past or undated": 7,
     "seminar or internal meeting": 8
    }
   },
@@ -58,33 +58,39 @@
    "url": "https://events.perimeterinstitute.ca/category/0/",
    "ok": true,
    "found": 1,
-   "events_in_calendar": 151,
-   "upcoming": 79,
+   "events_in_calendar": 148,
+   "upcoming": 80,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 72,
+    "past or undated": 68,
     "seminar or internal meeting": 74,
-    "off topic": 4
+    "off topic": 5
    }
   },
   {
    "name": "Nikhef (Indico)",
    "url": "https://indico.nikhef.nl/category/0/",
-   "ok": false,
+   "ok": true,
    "found": 0,
-   "kept_from_before": 0,
-   "error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
+   "events_in_calendar": 37,
+   "upcoming": 23,
+   "looks_like_calendar": true,
+   "dropped": {
+    "past or undated": 14,
+    "seminar or internal meeting": 15,
+    "off topic": 8
+   }
   },
   {
    "name": "Nordita (Indico)",
    "url": "https://indico.fysik.su.se/category/0/",
    "ok": true,
    "found": 3,
-   "events_in_calendar": 107,
+   "events_in_calendar": 106,
    "upcoming": 62,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 45,
+    "past or undated": 44,
     "seminar or internal meeting": 50,
     "off topic": 9
    }
@@ -94,12 +100,12 @@
    "url": "https://indico.gssi.it/category/0/",
    "ok": true,
    "found": 2,
-   "events_in_calendar": 47,
-   "upcoming": 37,
+   "events_in_calendar": 48,
+   "upcoming": 38,
    "looks_like_calendar": true,
    "dropped": {
     "past or undated": 10,
-    "seminar or internal meeting": 16,
+    "seminar or internal meeting": 17,
     "off topic": 19
    }
   },
@@ -134,14 +140,14 @@
    "name": "IN2P3 France (Indico)",
    "url": "https://indico.in2p3.fr/category/0/",
    "ok": true,
-   "found": 4,
+   "found": 6,
    "events_in_calendar": 286,
-   "upcoming": 171,
+   "upcoming": 166,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 117,
-    "seminar or internal meeting": 133,
-    "off topic": 32
+    "past or undated": 122,
+    "seminar or internal meeting": 125,
+    "off topic": 33
    }
   },
   {
@@ -149,13 +155,13 @@
    "url": "https://indico.math.cnrs.fr/category/0/",
    "ok": true,
    "found": 0,
-   "events_in_calendar": 789,
-   "upcoming": 499,
+   "events_in_calendar": 776,
+   "upcoming": 488,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 293,
-    "off topic": 56,
-    "seminar or internal meeting": 440
+    "past or undated": 291,
+    "seminar or internal meeting": 428,
+    "off topic": 57
    }
   }
  ],
@@ -641,38 +647,6 @@
    "students": false,
    "funded": true,
    "first_seen": "2026-12-12"
-  },
-  {
-   "type": "phd",
-   "title": "PhD opportunities in cosmology",
-   "host": "Ariel U.",
-   "location": "Ariel U.",
-   "country": "",
-   "region": "Asia",
-   "start": null,
-   "end": null,
-   "deadline": "2027-01-15",
-   "deadline_note": "Application deadline listed on INSPIRE",
-   "eligibility": "Applications are invited for PhD studies with Dr. Tal Adi in the Department of Physics at Ariel University, Israel. Research explores fundamental physics through cosmology, combining analytical theory, numerical…",
-   "topics": [
-    "gw",
-    "early",
-    "modgrav",
-    "dark"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": "Financial support can be provided to suitable candidates; the funding package and starting date will be discussed individually.",
-   "masters": null,
-   "international": "yes",
-   "url": "https://taladi.github.io/research/",
-   "source": "https://inspirehep.net/jobs/3229811",
-   "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
-   "origin": "auto",
-   "id": "taladi.github.io/research",
-   "students": false,
-   "funded": true,
-   "first_seen": "2026-12-11"
   },
   {
    "type": "phd",
@@ -1251,6 +1225,38 @@
   },
   {
    "type": "phd",
+   "title": "PhD opportunities in cosmology",
+   "host": "Ariel U.",
+   "location": "Ariel U.",
+   "country": "",
+   "region": "Asia",
+   "start": null,
+   "end": null,
+   "deadline": "2027-02-28",
+   "deadline_note": "Application deadline listed on INSPIRE",
+   "eligibility": "Applications are invited for PhD studies with Dr. Tal Adi in the Department of Physics at Ariel University, Israel. Research explores fundamental physics through cosmology, combining analytical theory, numerical…",
+   "topics": [
+    "gw",
+    "early",
+    "modgrav",
+    "dark"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": "A PhD scholarship is available.",
+   "masters": null,
+   "international": "yes",
+   "url": "https://taladi.github.io/research/",
+   "source": "https://inspirehep.net/jobs/3229811",
+   "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
+   "origin": "auto",
+   "id": "taladi.github.io/research",
+   "students": false,
+   "funded": true,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "type": "phd",
    "title": "PhD positions @Szczecin Cosmology Group",
    "host": "Szczecin U.",
    "location": "Szczecin U.",
@@ -1675,7 +1681,7 @@
    "end": "2027-02-05",
    "deadline": null,
    "deadline_note": "Check the event page for registration and application dates",
-   "eligibility": "Speakers: Zakaria Belkhadria (IP2I, Université Claude Bernard Lyon 1), Aldo Deandrea (IP2I - Université Lyon 1), Anna Chrysostomou Could black holes reveal where General Relativity reaches its limits? This two-day…",
+   "eligibility": "Speakers: Anna Chrysostomou, Aldo Deandrea (IP2I - Université Lyon 1), Zakaria Belkhadria (IP2I, Université Claude Bernard Lyon 1) Photo by Meg von Haartman on Unsplash Could black holes reveal where General Relativity…",
    "topics": [
     "gw",
     "tests",
@@ -1900,6 +1906,36 @@
    "id": "ozgrav.org/events/lisa-workshop-2027",
    "funded": false,
    "first_seen": "2026-12-15"
+  },
+  {
+   "type": "conference",
+   "title": "1st Sardinian Gravitational Wave Science Focus Week (SGWS-FW27)",
+   "host": "",
+   "location": "Cagliari",
+   "country": "Italy",
+   "region": "Europe",
+   "start": "2027-02-22",
+   "end": "2027-02-26",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and abstract dates",
+   "eligibility": "The SGWS Focus Week 2027 brings together master's students, PhD candidates, and early-career researchers for an intensive 5-day scientific experience in Sardinia. Structured around student…",
+   "topics": [
+    "gw",
+    "mma"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": "yes",
+   "international": null,
+   "students": false,
+   "url": "https://sgwscommunity.pythonanywhere.com/events/focus-week-2027",
+   "source": "https://inspirehep.net/conferences/3243885",
+   "source_name": "INSPIRE conferences",
+   "origin": "auto",
+   "id": "sgwscommunity.pythonanywhere.com/events/focus-week-2027",
+   "funded": false,
+   "first_seen": "2026-12-18"
   },
   {
    "type": "conference",
@@ -2173,6 +2209,35 @@
    "id": "indico.ifca.es/e/DM2027",
    "funded": false,
    "first_seen": "2026-12-11"
+  },
+  {
+   "type": "conference",
+   "title": "The Relativistic Universe",
+   "host": "",
+   "location": "Salle Dugès (Université de Montpellier)",
+   "country": "France",
+   "region": "Europe",
+   "start": "2027-05-31",
+   "end": "2027-06-04",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and application dates",
+   "eligibility": "The current generation of cosmological surveys is mapping vast volumes of the Universe with exquisite precision, delivering high-precision cosmological measurements and constraints. This advance demands a commensurate…",
+   "topics": [
+    "general"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://indico.in2p3.fr/event/41617/",
+   "source": "https://indico.in2p3.fr/event/41617/",
+   "source_name": "IN2P3 France (Indico)",
+   "origin": "auto",
+   "id": "indico.in2p3.fr/event/41617",
+   "funded": false,
+   "first_seen": "2026-12-18"
   },
   {
    "type": "workshop",
