@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-18T05:42:34Z",
+ "updated": "2026-12-19T05:33:20Z",
  "count": 106,
  "sources": [
   {
    "name": "INSPIRE conferences",
    "url": "https://inspirehep.net/conferences",
    "ok": true,
-   "found": 40
+   "found": 41
   },
   {
    "name": "INSPIRE jobs (PhD, master's, undergraduate)",
    "url": "https://inspirehep.net/jobs",
    "ok": true,
-   "found": 10
+   "found": 11
   },
   {
    "name": "Hyperspace conferences (GR community board)",
@@ -45,11 +45,11 @@
    "url": "https://indico.ego-gw.it/category/0/",
    "ok": true,
    "found": 0,
-   "events_in_calendar": 15,
+   "events_in_calendar": 14,
    "upcoming": 8,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 7,
+    "past or undated": 6,
     "seminar or internal meeting": 8
    }
   },
@@ -58,11 +58,11 @@
    "url": "https://events.perimeterinstitute.ca/category/0/",
    "ok": true,
    "found": 1,
-   "events_in_calendar": 148,
+   "events_in_calendar": 144,
    "upcoming": 80,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 68,
+    "past or undated": 64,
     "seminar or internal meeting": 74,
     "off topic": 5
    }
@@ -70,27 +70,21 @@
   {
    "name": "Nikhef (Indico)",
    "url": "https://indico.nikhef.nl/category/0/",
-   "ok": true,
+   "ok": false,
    "found": 0,
-   "events_in_calendar": 37,
-   "upcoming": 23,
-   "looks_like_calendar": true,
-   "dropped": {
-    "past or undated": 14,
-    "seminar or internal meeting": 15,
-    "off topic": 8
-   }
+   "kept_from_before": 0,
+   "error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
   },
   {
    "name": "Nordita (Indico)",
    "url": "https://indico.fysik.su.se/category/0/",
    "ok": true,
    "found": 3,
-   "events_in_calendar": 106,
+   "events_in_calendar": 103,
    "upcoming": 62,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 44,
+    "past or undated": 41,
     "seminar or internal meeting": 50,
     "off topic": 9
    }
@@ -101,11 +95,11 @@
    "ok": true,
    "found": 2,
    "events_in_calendar": 48,
-   "upcoming": 38,
+   "upcoming": 37,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 10,
-    "seminar or internal meeting": 17,
+    "past or undated": 11,
+    "seminar or internal meeting": 16,
     "off topic": 19
    }
   },
@@ -114,11 +108,11 @@
    "url": "https://indico.nbi.ku.dk/category/0/",
    "ok": true,
    "found": 2,
-   "events_in_calendar": 9,
+   "events_in_calendar": 8,
    "upcoming": 4,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 5,
+    "past or undated": 4,
     "off topic": 2
    }
   },
@@ -127,11 +121,11 @@
    "url": "https://indico.ipmu.jp/category/0/",
    "ok": true,
    "found": 0,
-   "events_in_calendar": 6,
+   "events_in_calendar": 5,
    "upcoming": 3,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 3,
+    "past or undated": 2,
     "off topic": 2,
     "seminar or internal meeting": 1
    }
@@ -141,13 +135,13 @@
    "url": "https://indico.in2p3.fr/category/0/",
    "ok": true,
    "found": 6,
-   "events_in_calendar": 286,
+   "events_in_calendar": 283,
    "upcoming": 166,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 122,
-    "seminar or internal meeting": 125,
-    "off topic": 33
+    "past or undated": 119,
+    "off topic": 33,
+    "seminar or internal meeting": 125
    }
   },
   {
@@ -155,47 +149,17 @@
    "url": "https://indico.math.cnrs.fr/category/0/",
    "ok": true,
    "found": 0,
-   "events_in_calendar": 776,
-   "upcoming": 488,
+   "events_in_calendar": 765,
+   "upcoming": 491,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 291,
-    "seminar or internal meeting": 428,
+    "past or undated": 277,
+    "seminar or internal meeting": 431,
     "off topic": 57
    }
   }
  ],
  "items": [
-  {
-   "type": "internship",
-   "title": "ASPIRE Summer Research School 2027 (Anton Pannekoek Institute)",
-   "host": "University of Amsterdam",
-   "location": "Amsterdam",
-   "country": "Netherlands",
-   "region": "Europe",
-   "start": "2027-06-28",
-   "end": "2027-08-06",
-   "deadline": "2026-12-18",
-   "deadline_note": "18 December 2026, 23:59 CET",
-   "eligibility": "For students who have started or finished an MSc in physics or astronomy and are not in a PhD programme; any country. Fully funded, six weeks on site. CV (1 to 3 pages), list of physics and astronomy courses, motivation letter (2 pages max); no reference letters.",
-   "topics": [
-    "ns",
-    "bh"
-   ],
-   "url": "https://aspire.science.uva.nl/apply.html",
-   "format": "in person",
-   "fee": null,
-   "funding": "Fully funded: all expenses covered",
-   "masters": "yes",
-   "international": "yes",
-   "who_note": "MSc students worldwide, not PhD students",
-   "source": null,
-   "origin": "manual",
-   "id": "aspire.science.uva.nl/apply.html",
-   "students": true,
-   "funded": true,
-   "first_seen": "2026-12-12"
-  },
   {
    "type": "conference",
    "title": "Gravity 2027: RESCEU Symposium on Quantum Aspects of Gravity",
@@ -438,6 +402,37 @@
    "students": false,
    "funded": false,
    "first_seen": "2026-12-11"
+  },
+  {
+   "type": "phd",
+   "title": "PhD student - Multi-messenger Cosmology",
+   "host": "U. Zurich (main)",
+   "location": "U. Zurich (main)",
+   "country": "",
+   "region": "Europe",
+   "start": null,
+   "end": null,
+   "deadline": "2027-01-11",
+   "deadline_note": "Application deadline listed on INSPIRE",
+   "eligibility": "The group of Professor Soares-Santos, at the University of Zurich (UZH), invites applications for PhD student positions. The group has long been engaged in state-of-the-art observational cosmology and…",
+   "topics": [
+    "gw",
+    "dark",
+    "mma"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": "PhD positions are fully funded according to the Swiss National Science Foundation salary requirements, and typically last up to four years.",
+   "masters": null,
+   "international": null,
+   "url": "https://academicjobsonline.org/ajo/jobs/33639",
+   "source": "https://inspirehep.net/jobs/3243882",
+   "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
+   "origin": "auto",
+   "id": "academicjobsonline.org/ajo/jobs/33639",
+   "students": false,
+   "funded": true,
+   "first_seen": "2026-12-19"
   },
   {
    "type": "phd",
@@ -1674,18 +1669,17 @@
    "type": "conference",
    "title": "Strong gravity à la Lyonnaise",
    "host": "",
-   "location": "",
+   "location": "Lyon",
    "country": "France",
    "region": "Europe",
    "start": "2027-02-03",
    "end": "2027-02-05",
    "deadline": null,
-   "deadline_note": "Check the event page for registration and application dates",
-   "eligibility": "Speakers: Anna Chrysostomou, Aldo Deandrea (IP2I - Université Lyon 1), Zakaria Belkhadria (IP2I, Université Claude Bernard Lyon 1) Photo by Meg von Haartman on Unsplash Could black holes reveal where General Relativity…",
+   "deadline_note": "Check the event page for registration and abstract dates",
+   "eligibility": "We are pleased to announce the workshop “Strong gravity a la Lyonnaise”, which will take place from 3 to 5 February 2027 at the Institut de Physique des 2 Infinis (IP2I) de Lyon, France. Our two-day…",
    "topics": [
     "gw",
     "tests",
-    "modgrav",
     "bh"
    ],
    "format": null,
@@ -1694,13 +1688,13 @@
    "masters": null,
    "international": null,
    "students": false,
-   "url": "https://indico.in2p3.fr/event/41562/",
-   "source": "https://indico.in2p3.fr/event/41562/",
-   "source_name": "IN2P3 France (Indico)",
+   "url": "https://indico.in2p3.fr/e/bhgw",
+   "source": "https://inspirehep.net/conferences/3244818",
+   "source_name": "INSPIRE conferences",
    "origin": "auto",
-   "id": "indico.in2p3.fr/event/41562",
+   "id": "indico.in2p3.fr/e/bhgw",
    "funded": true,
-   "first_seen": "2026-12-11"
+   "first_seen": "2026-12-19"
   },
   {
    "type": "school",
@@ -2741,7 +2735,7 @@
    "end": "2027-09-03",
    "deadline": null,
    "deadline_note": "Check the event page for registration and application dates",
-   "eligibility": "Speakers: Saskia Demulder, Evita Verheijden (Stockholm University), Pawel Caputa (Stockholm University), Watse Sybesma (Nordita) Venue Nordita, Stockholm, Sweden Scope Understanding quantum gravity in closed universes…",
+   "eligibility": "Speakers: Evita Verheijden (Stockholm University), Saskia Demulder, Pawel Caputa (Stockholm University), Watse Sybesma (Nordita) Venue Nordita, Stockholm, Sweden Scope Understanding quantum gravity in closed universes…",
    "topics": [
     "dark"
    ],
