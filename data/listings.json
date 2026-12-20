@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-19T05:33:20Z",
- "count": 106,
+ "updated": "2026-12-20T05:26:55Z",
+ "count": 107,
  "sources": [
   {
    "name": "INSPIRE conferences",
    "url": "https://inspirehep.net/conferences",
    "ok": true,
-   "found": 41
+   "found": 42
   },
   {
    "name": "INSPIRE jobs (PhD, master's, undergraduate)",
@@ -70,10 +70,16 @@
   {
    "name": "Nikhef (Indico)",
    "url": "https://indico.nikhef.nl/category/0/",
-   "ok": false,
+   "ok": true,
    "found": 0,
-   "kept_from_before": 0,
-   "error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
+   "events_in_calendar": 36,
+   "upcoming": 22,
+   "looks_like_calendar": true,
+   "dropped": {
+    "past or undated": 14,
+    "off topic": 8,
+    "seminar or internal meeting": 14
+   }
   },
   {
    "name": "Nordita (Indico)",
@@ -135,12 +141,12 @@
    "url": "https://indico.in2p3.fr/category/0/",
    "ok": true,
    "found": 6,
-   "events_in_calendar": 283,
-   "upcoming": 166,
+   "events_in_calendar": 282,
+   "upcoming": 165,
    "looks_like_calendar": true,
    "dropped": {
     "past or undated": 119,
-    "off topic": 33,
+    "off topic": 32,
     "seminar or internal meeting": 125
    }
   },
@@ -149,11 +155,11 @@
    "url": "https://indico.math.cnrs.fr/category/0/",
    "ok": true,
    "found": 0,
-   "events_in_calendar": 765,
+   "events_in_calendar": 764,
    "upcoming": 491,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 277,
+    "past or undated": 276,
     "seminar or internal meeting": 431,
     "off topic": 57
    }
@@ -1962,6 +1968,35 @@
   },
   {
    "type": "conference",
+   "title": "Gravitational Physics Group Annual Scientific Meeting 2027",
+   "host": "",
+   "location": "LONDON",
+   "country": "United Kingdom",
+   "region": "Europe",
+   "start": "2027-02-23",
+   "end": "2027-02-23",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and abstract dates",
+   "eligibility": "The Gravitational Physics Group Annual Scientific Meeting 2027, organised by the Institute of Physics (IOP), will focus on quantum gravity, bringing together leading experts, researchers and…",
+   "topics": [
+    "bh"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://iop-gp-asm-2027.eventsairsite.com",
+   "source": "https://inspirehep.net/conferences/3245553",
+   "source_name": "INSPIRE conferences",
+   "origin": "auto",
+   "id": "iop-gp-asm-2027.eventsairsite.com",
+   "funded": false,
+   "first_seen": "2026-12-20"
+  },
+  {
+   "type": "conference",
    "title": "Quantum Fields to Cosmic Signatures: Probing Particle Production in the Early Universe",
    "host": "",
    "location": "Garching",
@@ -2095,7 +2130,7 @@
    "end": "2027-05-21",
    "deadline": null,
    "deadline_note": "Check the event page for registration and application dates",
-   "eligibility": "Speakers: Darach Watson (Niels Bohr Institute, University of Copenhagen), Padraig Dunne (University College Dublin) https://indico.nbi.ku.dk/event/2279/",
+   "eligibility": "Speakers: Padraig Dunne (University College Dublin), Darach Watson (Niels Bohr Institute, University of Copenhagen) https://indico.nbi.ku.dk/event/2279/",
    "topics": [
     "ns",
     "collapse"

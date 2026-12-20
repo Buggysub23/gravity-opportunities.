@@ -6,7 +6,14 @@
 <atom:link href="https://buggysub23.github.io/gravity-opportunities./feed.xml" rel="self" type="application/rss+xml"/>
 <description>New conferences, workshops, schools, PhD positions and internships in gravitational waves, tests of GR, cosmology, black holes and related topics. Updated daily.</description>
 <language>en</language>
-<lastBuildDate>Sat, 19 Dec 2026 05:33:20 +0000</lastBuildDate>
+<lastBuildDate>Sun, 20 Dec 2026 05:26:55 +0000</lastBuildDate>
+<item>
+<title>Conference: Gravitational Physics Group Annual Scientific Meeting 2027</title>
+<link>https://iop-gp-asm-2027.eventsairsite.com</link>
+<guid isPermaLink="false">iop-gp-asm-2027.eventsairsite.com</guid>
+<pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+<description>Conference · LONDON, United Kingdom · 2027-02-23 to 2027-02-23 · Deadline: not stated</description>
+</item>
 <item>
 <title>Conference: Strong gravity à la Lyonnaise</title>
 <link>https://indico.in2p3.fr/e/bhgw</link>
@@ -419,13 +426,6 @@
 <guid isPermaLink="false">indico.global/event/17396</guid>
 <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
 <description>School · La Serena, Chile · 2027-01-11 to 2027-01-22 · Deadline: not stated · Format: in person</description>
-</item>
-<item>
-<title>Conference: GW170817: The Merger Heard and Seen Around the World, 10 Years Later</title>
-<link>https://www.int.washington.edu/programs-and-workshops/int-28</link>
-<guid isPermaLink="false">int.washington.edu/programs-and-workshops/int-28</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Conference · Seattle, WA, USA · 2027-08-16 to 2027-08-20 · Deadline: 2027-02-28</description>
 </item>
 </channel>
 </rss>
