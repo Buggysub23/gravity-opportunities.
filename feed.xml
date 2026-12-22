@@ -6,7 +6,28 @@
 <atom:link href="https://buggysub23.github.io/gravity-opportunities./feed.xml" rel="self" type="application/rss+xml"/>
 <description>New conferences, workshops, schools, PhD positions and internships in gravitational waves, tests of GR, cosmology, black holes and related topics. Updated daily.</description>
 <language>en</language>
-<lastBuildDate>Mon, 21 Dec 2026 06:00:16 +0000</lastBuildDate>
+<lastBuildDate>Tue, 22 Dec 2026 06:55:45 +0000</lastBuildDate>
+<item>
+<title>PhD position: PhD position in cosmology</title>
+<link>https://academicprogramsonline.org/ajo/jobs/33667</link>
+<guid isPermaLink="false">academicprogramsonline.org/ajo/jobs/33667</guid>
+<pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+<description>PhD position · U. Geneva · Dates not stated · Deadline: 2027-01-15</description>
+</item>
+<item>
+<title>PhD position: PhD opportunities in gravitational waves: ”la Caixa” INPhINIT Fellowships</title>
+<link>https://lacaixafoundation.org/en/doctoral-inphinit-fellowships</link>
+<guid isPermaLink="false">lacaixafoundation.org/en/doctoral-inphinit-fellowships</guid>
+<pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+<description>PhD position · Barcelona, IFAE · Dates not stated · Deadline: 2027-01-10</description>
+</item>
+<item>
+<title>PhD position: IOP Gravitational Physics Group Annual Thesis Prize 2026</title>
+<link>https://iopcgp.awardsplatform.com/</link>
+<guid isPermaLink="false">iopcgp.awardsplatform.com</guid>
+<pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+<description>PhD position · IOP, London · Dates not stated · Deadline: 2027-01-15</description>
+</item>
 <item>
 <title>Conference: Gravitational Physics Group Annual Scientific Meeting 2027</title>
 <link>https://iop-gp-asm-2027.eventsairsite.com</link>
@@ -58,8 +79,8 @@
 </item>
 <item>
 <title>Conference: CosmoVerse 2027</title>
-<link>https://hyperspace.uni-frankfurt.de/2026/12/15/cosmoversetrieste-2027/</link>
-<guid isPermaLink="false">hyperspace.uni-frankfurt.de/2026/12/15/cosmoversetrieste-2027</guid>
+<link>https://cosmoversetensions.eu/news/cosmoversetrieste-2027/</link>
+<guid isPermaLink="false">cosmoversetensions.eu/news/cosmoversetrieste-2027</guid>
 <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
 <description>Conference · Trieste, Italy · Dates not stated · Deadline: not stated</description>
 </item>
@@ -274,13 +295,6 @@
 <description>PhD position · Southampton, UK · Dates not stated · Deadline: 2027-01-04</description>
 </item>
 <item>
-<title>PhD position: PhD position in Cosmology</title>
-<link>https://inspirehep.net/jobs/3237211</link>
-<guid isPermaLink="false">inspirehep.net/jobs/3237211</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>PhD position · U. Geneva (main) · Dates not stated · Deadline: 2027-01-15</description>
-</item>
-<item>
 <title>PhD position: PhD opportunities in cosmology</title>
 <link>https://taladi.github.io/research/</link>
 <guid isPermaLink="false">taladi.github.io/research</guid>
@@ -412,20 +426,6 @@
 <guid isPermaLink="false">lacaixafoundation.org/en/becas-doctorado-inphinit</guid>
 <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
 <description>PhD position · Spain or Portugal, Spain / Portugal · Dates not stated · Deadline: 2027-01-12</description>
-</item>
-<item>
-<title>Conference: Gravity 2027: RESCEU Symposium on Quantum Aspects of Gravity</title>
-<link>https://www.resceu.s.u-tokyo.ac.jp/symposium/gravity2027/index.html</link>
-<guid isPermaLink="false">resceu.s.u-tokyo.ac.jp/symposium/gravity2027</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Conference · Hongo Campus, Tokyo, Japan · 2027-02-15 to 2027-02-19 · Deadline: 2026-12-31 · Format: in person · Fee: Amount not stated; payment due 15 Jan 2027</description>
-</item>
-<item>
-<title>School: Gravitational Waves at the Fin del Mundo (4th GW School + conference)</title>
-<link>https://indico.global/event/17396/</link>
-<guid isPermaLink="false">indico.global/event/17396</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>School · La Serena, Chile · 2027-01-11 to 2027-01-22 · Deadline: not stated · Format: in person</description>
 </item>
 </channel>
 </rss>

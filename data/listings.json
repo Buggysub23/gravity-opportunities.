@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-21T06:00:16Z",
- "count": 107,
+ "updated": "2026-12-22T06:55:45Z",
+ "count": 109,
  "sources": [
   {
    "name": "INSPIRE conferences",
    "url": "https://inspirehep.net/conferences",
    "ok": true,
-   "found": 42
+   "found": 43
   },
   {
    "name": "INSPIRE jobs (PhD, master's, undergraduate)",
    "url": "https://inspirehep.net/jobs",
    "ok": true,
-   "found": 11
+   "found": 14
   },
   {
    "name": "Hyperspace conferences (GR community board)",
@@ -46,11 +46,11 @@
    "ok": true,
    "found": 0,
    "events_in_calendar": 14,
-   "upcoming": 8,
+   "upcoming": 7,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 6,
-    "seminar or internal meeting": 8
+    "past or undated": 7,
+    "seminar or internal meeting": 7
    }
   },
   {
@@ -58,11 +58,11 @@
    "url": "https://events.perimeterinstitute.ca/category/0/",
    "ok": true,
    "found": 1,
-   "events_in_calendar": 144,
+   "events_in_calendar": 139,
    "upcoming": 80,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 64,
+    "past or undated": 59,
     "seminar or internal meeting": 74,
     "off topic": 5
    }
@@ -70,50 +70,50 @@
   {
    "name": "Nikhef (Indico)",
    "url": "https://indico.nikhef.nl/category/0/",
-   "ok": false,
+   "ok": true,
    "found": 0,
-   "kept_from_before": 0,
-   "error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
+   "events_in_calendar": 36,
+   "upcoming": 23,
+   "looks_like_calendar": true,
+   "dropped": {
+    "past or undated": 13,
+    "off topic": 8,
+    "seminar or internal meeting": 15
+   }
   },
   {
    "name": "Nordita (Indico)",
    "url": "https://indico.fysik.su.se/category/0/",
    "ok": true,
    "found": 3,
-   "events_in_calendar": 103,
-   "upcoming": 62,
+   "events_in_calendar": 102,
+   "upcoming": 63,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 41,
-    "seminar or internal meeting": 50,
+    "past or undated": 39,
+    "seminar or internal meeting": 51,
     "off topic": 9
    }
   },
   {
    "name": "GSSI L'Aquila (Indico)",
    "url": "https://indico.gssi.it/category/0/",
-   "ok": true,
-   "found": 2,
-   "events_in_calendar": 48,
-   "upcoming": 37,
-   "looks_like_calendar": true,
-   "dropped": {
-    "past or undated": 11,
-    "seminar or internal meeting": 16,
-    "off topic": 19
-   }
+   "ok": false,
+   "found": 0,
+   "kept_from_before": 2,
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "name": "Niels Bohr Institute (Indico)",
    "url": "https://indico.nbi.ku.dk/category/0/",
    "ok": true,
    "found": 2,
-   "events_in_calendar": 8,
-   "upcoming": 4,
+   "events_in_calendar": 9,
+   "upcoming": 5,
    "looks_like_calendar": true,
    "dropped": {
     "past or undated": 4,
-    "off topic": 2
+    "off topic": 3
    }
   },
   {
@@ -135,13 +135,13 @@
    "url": "https://indico.in2p3.fr/category/0/",
    "ok": true,
    "found": 6,
-   "events_in_calendar": 283,
-   "upcoming": 165,
+   "events_in_calendar": 277,
+   "upcoming": 166,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 120,
-    "off topic": 32,
-    "seminar or internal meeting": 125
+    "past or undated": 113,
+    "seminar or internal meeting": 127,
+    "off topic": 31
    }
   },
   {
@@ -149,11 +149,11 @@
    "url": "https://indico.math.cnrs.fr/category/0/",
    "ok": true,
    "found": 0,
-   "events_in_calendar": 785,
+   "events_in_calendar": 780,
    "upcoming": 515,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 273,
+    "past or undated": 268,
     "seminar or internal meeting": 455,
     "off topic": 57
    }
@@ -372,6 +372,35 @@
    "students": false,
    "funded": false,
    "first_seen": "2026-12-11"
+  },
+  {
+   "type": "phd",
+   "title": "PhD opportunities in gravitational waves: ”la Caixa” INPhINIT Fellowships",
+   "host": "Barcelona, IFAE",
+   "location": "Barcelona, IFAE",
+   "country": "",
+   "region": "Europe",
+   "start": null,
+   "end": null,
+   "deadline": "2027-01-10",
+   "deadline_note": "Application deadline listed on INSPIRE",
+   "eligibility": "PhD opportunities in gravitational waves at IFAE: ”la Caixa” INPhINIT Fellowships The Gravitational Wave group at IFAE (Barcelona) ( www.ifae.es ) welcomes applications from motivated candidates who wish to pursue a…",
+   "topics": [
+    "gw"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": "yes",
+   "url": "https://lacaixafoundation.org/en/doctoral-inphinit-fellowships",
+   "source": "https://inspirehep.net/jobs/3246013",
+   "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
+   "origin": "auto",
+   "id": "lacaixafoundation.org/en/doctoral-inphinit-fellowships",
+   "students": false,
+   "funded": false,
+   "first_seen": "2026-12-22"
   },
   {
    "type": "phd",
@@ -614,6 +643,35 @@
   },
   {
    "type": "phd",
+   "title": "IOP Gravitational Physics Group Annual Thesis Prize 2026",
+   "host": "IOP, London",
+   "location": "IOP, London",
+   "country": "",
+   "region": "Europe",
+   "start": null,
+   "end": null,
+   "deadline": "2027-01-15",
+   "deadline_note": "Application deadline listed on INSPIRE",
+   "eligibility": "The IOP Gravitational Physics Group invites applications for its Annual Thesis Prize 2026, carrying a £500 cash award. Eligibility: IOP Gravitational Physics Group members who passed their PhD viva between 30 September…",
+   "topics": [
+    "general"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "url": "https://iopcgp.awardsplatform.com/",
+   "source": "https://inspirehep.net/jobs/3245552",
+   "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
+   "origin": "auto",
+   "id": "iopcgp.awardsplatform.com",
+   "students": false,
+   "funded": false,
+   "first_seen": "2026-12-22"
+  },
+  {
+   "type": "phd",
    "title": "Multiple PhD Positions in Theoretical Particle Physics, Cosmology, and Astroparticle Physics",
    "host": "Astrocent Institute (International Institute for Particle Astrophysics of the Polish Academy of Sciences)",
    "location": "Astrocent Institute (International Institute for Particle Astrophysics of the Polish Academy of Sciences)",
@@ -645,34 +703,35 @@
   },
   {
    "type": "phd",
-   "title": "PhD position in Cosmology",
-   "host": "U. Geneva (main)",
-   "location": "U. Geneva (main)",
+   "title": "PhD position in cosmology",
+   "host": "U. Geneva",
+   "location": "U. Geneva",
    "country": "",
    "region": "Europe",
    "start": null,
    "end": null,
    "deadline": "2027-01-15",
    "deadline_note": "Application deadline listed on INSPIRE",
-   "eligibility": "We invite applications for a PhD position in cosmology and astrophysics at the University of Geneva, starting in April 2027. A later starting date may be agreed upon, but no later than June 2027. The candidate must…",
+   "eligibility": "We invite applications for a PhD position in cosmology at the University of Geneva, starting in March 2027 or as soon as possible thereafter. Applicants must hold a Master’s degree in physics or an equivalent…",
    "topics": [
     "gw",
+    "early",
     "modgrav",
     "dark"
    ],
    "format": null,
    "fee": null,
-   "funding": "The gross salary ranges from CHF 51'000 to CHF 59'000 per annum.",
+   "funding": "The gross annual salary ranges from approximately CHF 51,000 to CHF 59,000.",
    "masters": null,
    "international": null,
-   "url": "https://inspirehep.net/jobs/3237211",
-   "source": "https://inspirehep.net/jobs/3237211",
+   "url": "https://academicprogramsonline.org/ajo/jobs/33667",
+   "source": "https://inspirehep.net/jobs/3246012",
    "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
    "origin": "auto",
-   "id": "inspirehep.net/jobs/3237211",
+   "id": "academicprogramsonline.org/ajo/jobs/33667",
    "students": false,
    "funded": true,
-   "first_seen": "2026-12-11"
+   "first_seen": "2026-12-22"
   },
   {
    "type": "phd",
@@ -1229,7 +1288,7 @@
    "end": null,
    "deadline": "2027-02-28",
    "deadline_note": "Application deadline listed on INSPIRE",
-   "eligibility": "Applications are invited for PhD studies with Dr. Tal Adi in the Department of Physics at Ariel University, Israel. Research explores fundamental physics through cosmology, combining analytical theory, numerical…",
+   "eligibility": "Applications are invited for PhD studies with Dr. Tal Abadi in the Department of Physics at Ariel University, Israel. Research explores fundamental physics through cosmology, combining analytical theory, numerical…",
    "topics": [
     "gw",
     "early",
@@ -1628,11 +1687,11 @@
    "masters": null,
    "international": null,
    "students": false,
-   "url": "https://hyperspace.uni-frankfurt.de/2026/11/30/2nd-international-conference-on-gravitation-and-cosmology-lahore-pakistan/",
+   "url": "https://sites.uol.edu.pk/icgc27/",
    "source": "https://hyperspace.uni-frankfurt.de/2026/11/30/2nd-international-conference-on-gravitation-and-cosmology-lahore-pakistan/",
    "source_name": "Hyperspace conferences (GR community board)",
    "origin": "auto",
-   "id": "hyperspace.uni-frankfurt.de/2026/11/30/2nd-international-conference-on-gravitation-and-cosmology-lahore-pakistan",
+   "id": "sites.uol.edu.pk/icgc27",
    "funded": false,
    "first_seen": "2026-11-30"
   },
@@ -2871,6 +2930,36 @@
    "first_seen": "2026-12-11"
   },
   {
+   "type": "conference",
+   "title": "2nd International Conference on Advances in Gravitation, Astrophysics and Cosmology",
+   "host": "",
+   "location": "Amsterdam",
+   "country": "Netherlands",
+   "region": "Europe",
+   "start": "2027-09-20",
+   "end": "2027-09-21",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and abstract dates",
+   "eligibility": "ICAGAC2027 – Advancing Research in Gravitation, Astrophysics, and Cosmology The 2nd International Conference on Advances in Gravitation, Astrophysics and Cosmology (ICAGAC2027) will be held on…",
+   "topics": [
+    "gw",
+    "dark"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://astrophysics2027.pagesconferences.org/",
+   "source": "https://inspirehep.net/conferences/3246007",
+   "source_name": "INSPIRE conferences",
+   "origin": "auto",
+   "id": "astrophysics2027.pagesconferences.org",
+   "funded": false,
+   "first_seen": "2026-12-11"
+  },
+  {
    "type": "workshop",
    "title": "MITP Scientific Program: \"Phase Transitions from Microscopic to Cosmological Scales\"",
    "host": "",
@@ -2927,43 +3016,6 @@
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "multimessenger-astrophysics.com",
-   "funded": false,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "type": "conference",
-   "title": "2nd International Conference on Advances in Gravitation, Astrophysics and Cosmology",
-   "host": "",
-   "location": "Nice",
-   "country": "France",
-   "region": "Europe",
-   "start": "2027-10-18",
-   "end": "2027-10-19",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and abstract dates",
-   "eligibility": "ICAGAC2027 – Advancing Research in Gravitation, Astrophysics, and Cosmology The 2nd International Conference on Advances in Gravitation, Astrophysics and Cosmology (ICAGAC2027) will be held on…",
-   "topics": [
-    "gw",
-    "waveform",
-    "early",
-    "modgrav",
-    "bh",
-    "dark",
-    "nr",
-    "mma",
-    "ns"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "students": false,
-   "url": "https://astrophysics2027.pagesconferences.org/",
-   "source": "https://inspirehep.net/conferences/3192175",
-   "source_name": "INSPIRE conferences",
-   "origin": "auto",
-   "id": "astrophysics2027.pagesconferences.org",
    "funded": false,
    "first_seen": "2026-12-11"
   },
@@ -3150,11 +3202,11 @@
    "masters": null,
    "international": null,
    "students": false,
-   "url": "https://hyperspace.uni-frankfurt.de/2026/12/07/atomic-molecular-and-optical-amo-systems-as-sensors-of-gravitational-physics/",
+   "url": "https://benasque.org/2027amo/",
    "source": "https://hyperspace.uni-frankfurt.de/2026/12/07/atomic-molecular-and-optical-amo-systems-as-sensors-of-gravitational-physics/",
    "source_name": "Hyperspace conferences (GR community board)",
    "origin": "auto",
-   "id": "hyperspace.uni-frankfurt.de/2026/12/07/atomic-molecular-and-optical-amo-systems-as-sensors-of-gravitational-physics",
+   "id": "benasque.org/2027amo",
    "funded": false,
    "first_seen": "2026-12-07"
   },
@@ -3214,11 +3266,11 @@
    "masters": null,
    "international": null,
    "students": false,
-   "url": "https://hyperspace.uni-frankfurt.de/2026/12/15/cosmoversetrieste-2027/",
+   "url": "https://cosmoversetensions.eu/news/cosmoversetrieste-2027/",
    "source": "https://hyperspace.uni-frankfurt.de/2026/12/15/cosmoversetrieste-2027/",
    "source_name": "Hyperspace conferences (GR community board)",
    "origin": "auto",
-   "id": "hyperspace.uni-frankfurt.de/2026/12/15/cosmoversetrieste-2027",
+   "id": "cosmoversetensions.eu/news/cosmoversetrieste-2027",
    "funded": false,
    "first_seen": "2026-12-15"
   },
@@ -3362,11 +3414,11 @@
    "masters": "yes",
    "international": "yes",
    "students": true,
-   "url": "https://hyperspace.uni-frankfurt.de/2026/10/31/phd-winter-school-on-black-holes-and-gravitational-waves-skeikampen-norway-2/",
+   "url": "https://nordicwinterschool.org/",
    "source": "https://hyperspace.uni-frankfurt.de/2026/10/31/phd-winter-school-on-black-holes-and-gravitational-waves-skeikampen-norway-2/",
    "source_name": "Hyperspace conferences (GR community board)",
    "origin": "auto",
-   "id": "hyperspace.uni-frankfurt.de/2026/10/31/phd-winter-school-on-black-holes-and-gravitational-waves-skeikampen-norway-2",
+   "id": "nordicwinterschool.org",
    "funded": false,
    "first_seen": "2026-10-31"
   },
