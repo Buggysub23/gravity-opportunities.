@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-22T06:55:45Z",
- "count": 109,
+ "updated": "2026-12-23T06:22:50Z",
+ "count": 111,
  "sources": [
   {
    "name": "INSPIRE conferences",
@@ -12,7 +12,7 @@
    "name": "INSPIRE jobs (PhD, master's, undergraduate)",
    "url": "https://inspirehep.net/jobs",
    "ok": true,
-   "found": 14
+   "found": 16
   },
   {
    "name": "Hyperspace conferences (GR community board)",
@@ -58,11 +58,11 @@
    "url": "https://events.perimeterinstitute.ca/category/0/",
    "ok": true,
    "found": 1,
-   "events_in_calendar": 139,
+   "events_in_calendar": 136,
    "upcoming": 80,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 59,
+    "past or undated": 56,
     "seminar or internal meeting": 74,
     "off topic": 5
    }
@@ -70,38 +70,38 @@
   {
    "name": "Nikhef (Indico)",
    "url": "https://indico.nikhef.nl/category/0/",
-   "ok": true,
+   "ok": false,
    "found": 0,
-   "events_in_calendar": 36,
-   "upcoming": 23,
-   "looks_like_calendar": true,
-   "dropped": {
-    "past or undated": 13,
-    "off topic": 8,
-    "seminar or internal meeting": 15
-   }
+   "kept_from_before": 0,
+   "error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
   },
   {
    "name": "Nordita (Indico)",
    "url": "https://indico.fysik.su.se/category/0/",
    "ok": true,
    "found": 3,
-   "events_in_calendar": 102,
-   "upcoming": 63,
+   "events_in_calendar": 99,
+   "upcoming": 62,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 39,
-    "seminar or internal meeting": 51,
-    "off topic": 9
+    "past or undated": 37,
+    "off topic": 9,
+    "seminar or internal meeting": 50
    }
   },
   {
    "name": "GSSI L'Aquila (Indico)",
    "url": "https://indico.gssi.it/category/0/",
-   "ok": false,
-   "found": 0,
-   "kept_from_before": 2,
-   "error": "URLError: <urlopen error timed out>"
+   "ok": true,
+   "found": 2,
+   "events_in_calendar": 49,
+   "upcoming": 38,
+   "looks_like_calendar": true,
+   "dropped": {
+    "past or undated": 11,
+    "seminar or internal meeting": 15,
+    "off topic": 21
+   }
   },
   {
    "name": "Niels Bohr Institute (Indico)",
@@ -135,12 +135,12 @@
    "url": "https://indico.in2p3.fr/category/0/",
    "ok": true,
    "found": 6,
-   "events_in_calendar": 277,
-   "upcoming": 166,
+   "events_in_calendar": 274,
+   "upcoming": 167,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 113,
-    "seminar or internal meeting": 127,
+    "past or undated": 109,
+    "seminar or internal meeting": 128,
     "off topic": 31
    }
   },
@@ -149,12 +149,12 @@
    "url": "https://indico.math.cnrs.fr/category/0/",
    "ok": true,
    "found": 0,
-   "events_in_calendar": 780,
-   "upcoming": 515,
+   "events_in_calendar": 758,
+   "upcoming": 517,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 268,
-    "seminar or internal meeting": 455,
+    "past or undated": 244,
+    "seminar or internal meeting": 457,
     "off topic": 57
    }
   }
@@ -584,6 +584,35 @@
   },
   {
    "type": "conference",
+   "title": "DYNAMIX conference on astrophysical origins of gravitational-wave Sources",
+   "host": "",
+   "location": "Oxford",
+   "country": "",
+   "region": null,
+   "start": "2027-04-12",
+   "end": "2027-04-16",
+   "deadline": "2027-01-15",
+   "deadline_note": "Deadline read automatically from the announcement; check the page",
+   "eligibility": "DYNAMIX II: Dissipation Yields Novel Astrophysical Mechanisms, Interactions, and eXtreme phenomena. The conference will explore the astrophysical origin of gravitational-wave sources, focusing on dynamical channels.…",
+   "topics": [
+    "gw"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://dynamix.site.ox.ac.uk/",
+   "source": "https://www.lisamission.org/dynamix-conference-on-astrophysical-origins-of-gravitational-wave-sources-april-12-16-2027-in-oxford/",
+   "source_name": "LISA Consortium conference news",
+   "origin": "auto",
+   "id": "dynamix.site.ox.ac.uk",
+   "funded": false,
+   "first_seen": "2026-12-22"
+  },
+  {
+   "type": "conference",
    "title": "Cosmology 100 Years After Lemaître (IAU General Assembly Focus Meeting 6)",
    "host": "IAU / Vatican Observatory",
    "location": "Rome",
@@ -974,6 +1003,42 @@
    "first_seen": "2026-12-11"
   },
   {
+   "type": "school",
+   "title": "16th Iberian Gravitational Waves Meeting and 2nd International School on Gravitational-Wave Physics",
+   "host": "",
+   "location": "",
+   "country": "",
+   "region": null,
+   "start": "2027-02-21",
+   "end": "2027-02-27",
+   "deadline": "2027-01-31",
+   "deadline_note": "Deadline read automatically from the announcement; check the page",
+   "eligibility": "The 16th Iberian Gravitational Waves Meeting and 2nd International School on Gravitational-Wave Physics will take place in Palma, on the island of Mallorca, Spain, from 21-27 February 2027. The school, covering current…",
+   "topics": [
+    "gw",
+    "tests",
+    "waveform",
+    "early",
+    "nr",
+    "pta",
+    "mma",
+    "ns"
+   ],
+   "format": "online",
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": true,
+   "url": "https://indico.global/e/igwm2027",
+   "source": "https://hyperspace.uni-frankfurt.de/2026/12/22/16th-iberian-gravitational-waves-meeting-and-2nd-international-school-on-gravitational-wave-physics/",
+   "source_name": "Hyperspace conferences (GR community board)",
+   "origin": "auto",
+   "id": "indico.global/e/igwm2027",
+   "funded": false,
+   "first_seen": "2026-12-22"
+  },
+  {
    "type": "workshop",
    "title": "My Favourite Dark Matter Model II",
    "host": "Universidade dos Açores",
@@ -1214,6 +1279,35 @@
    "students": false,
    "funded": true,
    "first_seen": "2026-12-11"
+  },
+  {
+   "type": "phd",
+   "title": "PhD position in cryogenic microwave engineering and observational cosmology",
+   "host": "Iceland U.",
+   "location": "Iceland U.",
+   "country": "",
+   "region": "Europe",
+   "start": null,
+   "end": null,
+   "deadline": "2027-02-12",
+   "deadline_note": "Application deadline listed on INSPIRE",
+   "eligibility": "Applications are open for a full time PhD student position in observational cosmology with a focus on the cosmic microwave background (CMB). The program will take place within the Physics Department at the University…",
+   "topics": [
+    "early"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "url": "https://english.hi.is/about-ui/working-ui/vacancies",
+   "source": "https://inspirehep.net/jobs/3246527",
+   "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
+   "origin": "auto",
+   "id": "english.hi.is/about-ui/working-ui/vacancies",
+   "students": false,
+   "funded": false,
+   "first_seen": "2026-12-23"
   },
   {
    "type": "school",
@@ -1872,35 +1966,6 @@
    "first_seen": "2026-12-11"
   },
   {
-   "type": "workshop",
-   "title": "2nd ET Workshop for Early Career Researchers",
-   "host": "",
-   "location": "Amsterdam",
-   "country": "",
-   "region": null,
-   "start": "2027-02-15",
-   "end": "2027-02-19",
-   "deadline": null,
-   "deadline_note": "No deadline found in the announcement; check the page",
-   "eligibility": "We are delighted to announce the second edition of the ET Workshop for Early Career Researchers. It will take place in Amsterdam, from 15 to 19 February 2027, at Nikhef. Following the success of the first edition, the…",
-   "topics": [
-    "gw"
-   ],
-   "format": "in person",
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "students": false,
-   "url": "https://indico.ego-gw.it/e/etecw",
-   "source": "https://www.lisamission.org/2nd-et-workshop-for-early-career-researchers-15-to-19-february-2027-amsterdam/",
-   "source_name": "LISA Consortium conference news",
-   "origin": "auto",
-   "id": "indico.ego-gw.it/e/etecw",
-   "funded": false,
-   "first_seen": "2026-11-11"
-  },
-  {
    "type": "conference",
    "title": "BCVSPIN Conference 2027: High Energy Physics and Cosmology in the Pearl of the Indian Ocean 15 Feb - 19 Feb",
    "host": "",
@@ -2082,35 +2147,6 @@
    "first_seen": "2026-12-11"
   },
   {
-   "type": "conference",
-   "title": "SHORT COURSE: Topics in General Relativity",
-   "host": "",
-   "location": "GSSI",
-   "country": "Italy",
-   "region": "Europe",
-   "start": "2027-04-05",
-   "end": "2027-06-30",
-   "deadline": null,
-   "deadline_note": "Check the event page for registration and application dates",
-   "eligibility": "Speakers: Gabriele Benomio (Gran Sasso Science Institute) LecturerGabriele Benomio gabriele.benomio@gssi.itTimetable and workloadLectures: 16 hoursCourse Descriptiont.b.a.Course requirementt.b.a.Referencest.b.a.…",
-   "topics": [
-    "general"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "students": false,
-   "url": "https://indico.gssi.it/event/1064/",
-   "source": "https://indico.gssi.it/event/1064/",
-   "source_name": "GSSI L'Aquila (Indico)",
-   "origin": "auto",
-   "id": "indico.gssi.it/event/1064",
-   "funded": false,
-   "first_seen": "2026-12-11"
-  },
-  {
    "type": "workshop",
    "title": "MAGIC27: Matter, Astrophysics, Gravitation, Ions and Cosmology",
    "host": "MAGIC organisers",
@@ -2139,6 +2175,35 @@
    "origin": "manual",
    "id": "indico.global/event/18561/overview",
    "students": true,
+   "funded": false,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "type": "conference",
+   "title": "SHORT COURSE: Topics in General Relativity",
+   "host": "",
+   "location": "GSSI",
+   "country": "Italy",
+   "region": "Europe",
+   "start": "2027-05-03",
+   "end": "2027-05-21",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and application dates",
+   "eligibility": "Speakers: Gabriele Benomio (Gran Sasso Science Institute) LecturerGabriele Benomio gabriele.benomio@gssi.itTimetable and workloadLectures: 16 hoursCourse Descriptiont.b.a.Course requirementt.b.a.Referencest.b.a.…",
+   "topics": [
+    "general"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://indico.gssi.it/event/1064/",
+   "source": "https://indico.gssi.it/event/1064/",
+   "source_name": "GSSI L'Aquila (Indico)",
+   "origin": "auto",
+   "id": "indico.gssi.it/event/1064",
    "funded": false,
    "first_seen": "2026-12-11"
   },
@@ -2823,7 +2888,7 @@
    "end": "2027-09-03",
    "deadline": null,
    "deadline_note": "Check the event page for registration and application dates",
-   "eligibility": "Speakers: Evita Verheijden (Stockholm University), Saskia Demulder, Pawel Caputa (Stockholm University), Watse Sybesma (Nordita) Venue Nordita, Stockholm, Sweden Scope Understanding quantum gravity in closed universes…",
+   "eligibility": "Speakers: Saskia Demulder, Evita Verheijden (Stockholm University), Pawel Caputa (Stockholm University), Watse Sybesma (Nordita) Venue Nordita, Stockholm, Sweden Scope Understanding quantum gravity in closed universes…",
    "topics": [
     "dark"
    ],
@@ -3183,6 +3248,35 @@
   },
   {
    "type": "conference",
+   "title": "5th LISA Sprint",
+   "host": "",
+   "location": "Vanderbilt University in Nashville",
+   "country": "",
+   "region": null,
+   "start": null,
+   "end": null,
+   "deadline": null,
+   "deadline_note": "No deadline found in the announcement; check the page",
+   "eligibility": "The Laser Interferometer Space Antenna (LISA) is a joint effort of ESA and NASA to develop and operate the first space-based observatory of gravitational waves in the millihertz frequency band. To prepare for LISA…",
+   "topics": [
+    "gw"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://vanderbiltastronomy.github.io/lisa_sprint_2027",
+   "source": "https://www.lisamission.org/5th-lisa-sprint-may-17-19-at-vanderbilt-university-in-nashville/",
+   "source_name": "LISA Consortium conference news",
+   "origin": "auto",
+   "id": "vanderbiltastronomy.github.io/lisa_sprint_2027",
+   "funded": false,
+   "first_seen": "2026-12-22"
+  },
+  {
+   "type": "conference",
    "title": "Atomic, Molecular, and Optical systems as sensors of gravitational physics",
    "host": "",
    "location": "Benasque",
@@ -3273,35 +3367,6 @@
    "id": "cosmoversetensions.eu/news/cosmoversetrieste-2027",
    "funded": false,
    "first_seen": "2026-12-15"
-  },
-  {
-   "type": "conference",
-   "title": "JGRG35",
-   "host": "",
-   "location": "Tokyo",
-   "country": "Japan",
-   "region": "Asia",
-   "start": null,
-   "end": null,
-   "deadline": null,
-   "deadline_note": "No deadline found in the announcement; check the page",
-   "eligibility": "JGRG is a series of workshops held in Japan every year since 1991, which has provided a place where people can exchange ideas and pursue future trends of research. The workshop will cover a wide area of research…",
-   "topics": [
-    "general"
-   ],
-   "format": null,
-   "fee": null,
-   "funding": null,
-   "masters": null,
-   "international": null,
-   "students": false,
-   "url": "https://sites.google.com/view/jgrg35",
-   "source": "https://hyperspace.uni-frankfurt.de/2026/09/07/jgrg35-tokyo-japan/",
-   "source_name": "Hyperspace conferences (GR community board)",
-   "origin": "auto",
-   "id": "sites.google.com/view/jgrg35",
-   "funded": false,
-   "first_seen": "2026-09-07"
   },
   {
    "type": "conference",

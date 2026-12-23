@@ -6,7 +6,14 @@
 <atom:link href="https://buggysub23.github.io/gravity-opportunities./feed.xml" rel="self" type="application/rss+xml"/>
 <description>New conferences, workshops, schools, PhD positions and internships in gravitational waves, tests of GR, cosmology, black holes and related topics. Updated daily.</description>
 <language>en</language>
-<lastBuildDate>Tue, 22 Dec 2026 06:55:45 +0000</lastBuildDate>
+<lastBuildDate>Wed, 23 Dec 2026 06:22:50 +0000</lastBuildDate>
+<item>
+<title>PhD position: PhD position in cryogenic microwave engineering and observational cosmology</title>
+<link>https://english.hi.is/about-ui/working-ui/vacancies</link>
+<guid isPermaLink="false">english.hi.is/about-ui/working-ui/vacancies</guid>
+<pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+<description>PhD position · Iceland U. · Dates not stated · Deadline: 2027-02-12</description>
+</item>
 <item>
 <title>PhD position: PhD position in cosmology</title>
 <link>https://academicprogramsonline.org/ajo/jobs/33667</link>
@@ -27,6 +34,27 @@
 <guid isPermaLink="false">iopcgp.awardsplatform.com</guid>
 <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
 <description>PhD position · IOP, London · Dates not stated · Deadline: 2027-01-15</description>
+</item>
+<item>
+<title>Conference: DYNAMIX conference on astrophysical origins of gravitational-wave Sources</title>
+<link>https://dynamix.site.ox.ac.uk/</link>
+<guid isPermaLink="false">dynamix.site.ox.ac.uk</guid>
+<pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+<description>Conference · Oxford · 2027-04-12 to 2027-04-16 · Deadline: 2027-01-15</description>
+</item>
+<item>
+<title>Conference: 5th LISA Sprint</title>
+<link>https://vanderbiltastronomy.github.io/lisa_sprint_2027</link>
+<guid isPermaLink="false">vanderbiltastronomy.github.io/lisa_sprint_2027</guid>
+<pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+<description>Conference · Vanderbilt University in Nashville · Dates not stated · Deadline: not stated</description>
+</item>
+<item>
+<title>School: 16th Iberian Gravitational Waves Meeting and 2nd International School on Gravitational-Wave Physics</title>
+<link>https://indico.global/e/igwm2027</link>
+<guid isPermaLink="false">indico.global/e/igwm2027</guid>
+<pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+<description>School · Location not stated · 2027-02-21 to 2027-02-27 · Deadline: 2027-01-31 · Format: online</description>
 </item>
 <item>
 <title>Conference: Gravitational Physics Group Annual Scientific Meeting 2027</title>
@@ -201,7 +229,7 @@
 <link>https://indico.gssi.it/event/1064/</link>
 <guid isPermaLink="false">indico.gssi.it/event/1064</guid>
 <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Conference · GSSI, Italy · 2027-04-05 to 2027-06-30 · Deadline: not stated</description>
+<description>Conference · GSSI, Italy · 2027-05-03 to 2027-05-21 · Deadline: not stated</description>
 </item>
 <item>
 <title>Conference: Round Table on New Avenues in Particle Cosmology</title>
@@ -398,34 +426,6 @@
 <guid isPermaLink="false">gw.iucaa.in/ligo-surf-program</guid>
 <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
 <description>Internship · Pasadena, CA, USA · 2027-06-15 to 2027-08-20 · Deadline: 2027-01-05 · Format: in person</description>
-</item>
-<item>
-<title>Workshop: KITP program "Merging Strong-field and Perturbative Gravity for the Precision Gravitational-Wave Era"</title>
-<link>https://www.kitp.ucsb.edu/activities/PERFECTWAVE28</link>
-<guid isPermaLink="false">kitp.ucsb.edu/activities/PERFECTWAVE28</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Workshop · Santa Barbara, United States · 2028-05-08 to 2028-06-22 · Deadline: not stated · Format: online</description>
-</item>
-<item>
-<title>Workshop: KITP program "Horizons in Quantum Gravity"</title>
-<link>https://www.kitp.ucsb.edu/activities/pathintegrals-c27</link>
-<guid isPermaLink="false">kitp.ucsb.edu/activities/pathintegrals-c27</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Workshop · Santa Barbara, United States · 2027-10-25 to 2027-10-28 · Deadline: not stated</description>
-</item>
-<item>
-<title>Conference: KITP conference "Nonlinearities in Strong Gravity: Perturbation Theory, Amplitudes, and Numerics"</title>
-<link>https://www.kitp.ucsb.edu/activities/PERFECTWAVE-C28</link>
-<guid isPermaLink="false">kitp.ucsb.edu/activities/PERFECTWAVE-C28</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Conference · Santa Barbara, United States · 2028-05-30 to 2028-06-02 · Deadline: not stated · Format: online</description>
-</item>
-<item>
-<title>PhD position: INPhINIT Incoming doctoral fellowships 2027 ('la Caixa' Foundation)</title>
-<link>https://lacaixafoundation.org/en/becas-doctorado-inphinit</link>
-<guid isPermaLink="false">lacaixafoundation.org/en/becas-doctorado-inphinit</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>PhD position · Spain or Portugal, Spain / Portugal · Dates not stated · Deadline: 2027-01-12</description>
 </item>
 </channel>
 </rss>
