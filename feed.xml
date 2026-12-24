@@ -6,13 +6,34 @@
 <atom:link href="https://buggysub23.github.io/gravity-opportunities./feed.xml" rel="self" type="application/rss+xml"/>
 <description>New conferences, workshops, schools, PhD positions and internships in gravitational waves, tests of GR, cosmology, black holes and related topics. Updated daily.</description>
 <language>en</language>
-<lastBuildDate>Wed, 23 Dec 2026 06:22:50 +0000</lastBuildDate>
+<lastBuildDate>Thu, 24 Dec 2026 06:31:48 +0000</lastBuildDate>
+<item>
+<title>PhD position: Three PhD Positions in Theoretical Physics</title>
+<link>https://uu.varbi.com/en/what:job/jobID:1001004/</link>
+<guid isPermaLink="false">uu.varbi.com/en/what:job/jobID:1001004</guid>
+<pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+<description>PhD position · Uppsala U. (main) · Dates not stated · Deadline: 2027-02-15</description>
+</item>
+<item>
+<title>PhD position: PhD Positions in Experimental Astroparticle Physics</title>
+<link>https://www.kseta.kit.edu/deutsch/2550.php</link>
+<guid isPermaLink="false">kseta.kit.edu/deutsch/2550.php</guid>
+<pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+<description>PhD position · KIT, Karlsruhe · Dates not stated · Deadline: 2027-01-31</description>
+</item>
 <item>
 <title>PhD position: PhD position in cryogenic microwave engineering and observational cosmology</title>
 <link>https://english.hi.is/about-ui/working-ui/vacancies</link>
 <guid isPermaLink="false">english.hi.is/about-ui/working-ui/vacancies</guid>
 <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
 <description>PhD position · Iceland U. · Dates not stated · Deadline: 2027-02-12</description>
+</item>
+<item>
+<title>Conference: Lluis Bel (1933-2026) and his contributions to General Relativity and Science in Spain</title>
+<link>https://drive.google.com/file/d/159z-TA1iRbR-2_7KQ2EvXWeuJR9IWBtM/view?usp=sharing</link>
+<guid isPermaLink="false">drive.google.com/file/d/159z-TA1iRbR-2_7KQ2EvXWeuJR9IWBtM/view?usp=sharing</guid>
+<pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+<description>Conference · Madrid, Spain · Dates not stated · Deadline: not stated · Fee: Free, according to the announcement</description>
 </item>
 <item>
 <title>PhD position: PhD position in cosmology</title>
@@ -54,7 +75,7 @@
 <link>https://indico.global/e/igwm2027</link>
 <guid isPermaLink="false">indico.global/e/igwm2027</guid>
 <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
-<description>School · Location not stated · 2027-02-21 to 2027-02-27 · Deadline: 2027-01-31 · Format: online</description>
+<description>School · Palma, Spain · 2027-02-21 to 2027-02-27 · Deadline: 2027-01-31 · Format: online</description>
 </item>
 <item>
 <title>Conference: Gravitational Physics Group Annual Scientific Meeting 2027</title>
@@ -405,27 +426,6 @@
 <guid isPermaLink="false">indico.mitp.uni-mainz.de/event/493</guid>
 <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
 <description>Workshop · Mainz, Germany · 2027-08-16 to 2027-09-03 · Deadline: not stated</description>
-</item>
-<item>
-<title>Workshop: MAGIC27: Matter, Astrophysics, Gravitation, Ions and Cosmology</title>
-<link>https://indico.global/event/18561/overview</link>
-<guid isPermaLink="false">indico.global/event/18561/overview</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Workshop · Praia do Rosa, Imbituba, Brazil · 2027-04-12 to 2027-04-15 · Deadline: not stated · Format: in person · Fee: USD 200; students USD 50 (non-Brazilians)</description>
-</item>
-<item>
-<title>School: Les Houches / MaNiTou Summer School: Gravitational Wave Physics and Astronomy</title>
-<link>https://indico.in2p3.fr/event/39154/</link>
-<guid isPermaLink="false">indico.in2p3.fr/event/39154</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>School · Les Houches, France · 2027-07-04 to 2027-07-30 · Deadline: not stated · Format: in person · Fee: EUR 2,200 including 4 weeks of accommodation and meals</description>
-</item>
-<item>
-<title>Internship: LIGO-India Caltech SURF 2027</title>
-<link>https://www.gw.iucaa.in/ligo-surf-program/</link>
-<guid isPermaLink="false">gw.iucaa.in/ligo-surf-program</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Internship · Pasadena, CA, USA · 2027-06-15 to 2027-08-20 · Deadline: 2027-01-05 · Format: in person</description>
 </item>
 </channel>
 </rss>

@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-23T06:22:50Z",
- "count": 111,
+ "updated": "2026-12-24T06:31:48Z",
+ "count": 114,
  "sources": [
   {
    "name": "INSPIRE conferences",
@@ -12,7 +12,7 @@
    "name": "INSPIRE jobs (PhD, master's, undergraduate)",
    "url": "https://inspirehep.net/jobs",
    "ok": true,
-   "found": 16
+   "found": 18
   },
   {
    "name": "Hyperspace conferences (GR community board)",
@@ -58,11 +58,11 @@
    "url": "https://events.perimeterinstitute.ca/category/0/",
    "ok": true,
    "found": 1,
-   "events_in_calendar": 136,
+   "events_in_calendar": 133,
    "upcoming": 80,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 56,
+    "past or undated": 53,
     "seminar or internal meeting": 74,
     "off topic": 5
    }
@@ -80,11 +80,11 @@
    "url": "https://indico.fysik.su.se/category/0/",
    "ok": true,
    "found": 3,
-   "events_in_calendar": 99,
+   "events_in_calendar": 97,
    "upcoming": 62,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 37,
+    "past or undated": 35,
     "off topic": 9,
     "seminar or internal meeting": 50
    }
@@ -135,11 +135,11 @@
    "url": "https://indico.in2p3.fr/category/0/",
    "ok": true,
    "found": 6,
-   "events_in_calendar": 274,
+   "events_in_calendar": 270,
    "upcoming": 167,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 109,
+    "past or undated": 105,
     "seminar or internal meeting": 128,
     "off topic": 31
    }
@@ -149,12 +149,12 @@
    "url": "https://indico.math.cnrs.fr/category/0/",
    "ok": true,
    "found": 0,
-   "events_in_calendar": 758,
-   "upcoming": 517,
+   "events_in_calendar": 757,
+   "upcoming": 518,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 244,
-    "seminar or internal meeting": 457,
+    "past or undated": 242,
+    "seminar or internal meeting": 458,
     "off topic": 57
    }
   }
@@ -1006,9 +1006,9 @@
    "type": "school",
    "title": "16th Iberian Gravitational Waves Meeting and 2nd International School on Gravitational-Wave Physics",
    "host": "",
-   "location": "",
-   "country": "",
-   "region": null,
+   "location": "Palma",
+   "country": "Spain",
+   "region": "Europe",
    "start": "2027-02-21",
    "end": "2027-02-27",
    "deadline": "2027-01-31",
@@ -1190,6 +1190,36 @@
    "first_seen": "2026-12-11"
   },
   {
+   "type": "phd",
+   "title": "PhD Positions in Experimental Astroparticle Physics",
+   "host": "KIT, Karlsruhe",
+   "location": "KIT, Karlsruhe",
+   "country": "",
+   "region": "Europe",
+   "start": null,
+   "end": null,
+   "deadline": "2027-01-31",
+   "deadline_note": "Application deadline listed on INSPIRE",
+   "eligibility": "PhD Positions in Experimental Astroparticle Physics (KSETA Europe, MSCA COFUND) Institution: Karlsruhe Institute of Technology (KIT), Karlsruhe, Germany Position type: PhD / doctoral researcher, 36-month work contract…",
+   "topics": [
+    "gw",
+    "mma"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": "B2) Salary and benefits Gross salary of at least (brutto) €3,400 per month, subject to taxes and social contributions, with health, long-term care,…",
+   "masters": "yes",
+   "international": null,
+   "url": "https://www.kseta.kit.edu/deutsch/2550.php",
+   "source": "https://inspirehep.net/jobs/3247435",
+   "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
+   "origin": "auto",
+   "id": "kseta.kit.edu/deutsch/2550.php",
+   "students": false,
+   "funded": true,
+   "first_seen": "2026-12-24"
+  },
+  {
    "type": "school",
    "title": "The School on Gravity: From Commotion to Locomotion",
    "host": "Center of Gravity, Niels Bohr Institute",
@@ -1308,6 +1338,36 @@
    "students": false,
    "funded": false,
    "first_seen": "2026-12-23"
+  },
+  {
+   "type": "phd",
+   "title": "Three PhD Positions in Theoretical Physics",
+   "host": "Uppsala U. (main)",
+   "location": "Uppsala U. (main)",
+   "country": "",
+   "region": "Europe",
+   "start": null,
+   "end": null,
+   "deadline": "2027-02-15",
+   "deadline_note": "Application deadline listed on INSPIRE",
+   "eligibility": "Three PhD positions in theoretical physics at Uppsala University, Sweden. The PhD positions are within the Division of Theoretical Physics, one of the 10 divisions within the Department of Physics and Astronomy of…",
+   "topics": [
+    "waveform",
+    "bh"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "url": "https://uu.varbi.com/en/what:job/jobID:1001004/",
+   "source": "https://inspirehep.net/jobs/3247476",
+   "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
+   "origin": "auto",
+   "id": "uu.varbi.com/en/what:job/jobID:1001004",
+   "students": false,
+   "funded": false,
+   "first_seen": "2026-12-24"
   },
   {
    "type": "school",
@@ -3367,6 +3427,35 @@
    "id": "cosmoversetensions.eu/news/cosmoversetrieste-2027",
    "funded": false,
    "first_seen": "2026-12-15"
+  },
+  {
+   "type": "conference",
+   "title": "Lluis Bel (1933-2026) and his contributions to General Relativity and Science in Spain",
+   "host": "",
+   "location": "Madrid",
+   "country": "Spain",
+   "region": "Europe",
+   "start": null,
+   "end": null,
+   "deadline": null,
+   "deadline_note": "No deadline found in the announcement; check the page",
+   "eligibility": "This is the first announcement of the conference: “Lluis Bel (1933-2026) and his contributions to General Relativity and Science in Spain” that will celebrate the life and science of the late Prof. Lluis Bel and that…",
+   "topics": [
+    "general"
+   ],
+   "format": null,
+   "fee": "Free, according to the announcement",
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://drive.google.com/file/d/159z-TA1iRbR-2_7KQ2EvXWeuJR9IWBtM/view?usp=sharing",
+   "source": "https://hyperspace.uni-frankfurt.de/2026/12/23/lluis-bel-1933-2026-and-his-contributions-to-general-relativity-and-science-in-spain-madrid-spain/",
+   "source_name": "Hyperspace conferences (GR community board)",
+   "origin": "auto",
+   "id": "drive.google.com/file/d/159z-TA1iRbR-2_7KQ2EvXWeuJR9IWBtM/view?usp=sharing",
+   "funded": true,
+   "first_seen": "2026-12-23"
   },
   {
    "type": "conference",
