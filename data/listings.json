@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T06:31:48Z",
+ "updated": "2026-12-25T06:40:48Z",
  "count": 114,
  "sources": [
   {
@@ -58,11 +58,11 @@
    "url": "https://events.perimeterinstitute.ca/category/0/",
    "ok": true,
    "found": 1,
-   "events_in_calendar": 133,
+   "events_in_calendar": 129,
    "upcoming": 80,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 53,
+    "past or undated": 49,
     "seminar or internal meeting": 74,
     "off topic": 5
    }
@@ -80,11 +80,11 @@
    "url": "https://indico.fysik.su.se/category/0/",
    "ok": true,
    "found": 3,
-   "events_in_calendar": 97,
+   "events_in_calendar": 94,
    "upcoming": 62,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 35,
+    "past or undated": 32,
     "off topic": 9,
     "seminar or internal meeting": 50
    }
@@ -94,11 +94,11 @@
    "url": "https://indico.gssi.it/category/0/",
    "ok": true,
    "found": 2,
-   "events_in_calendar": 49,
+   "events_in_calendar": 48,
    "upcoming": 38,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 11,
+    "past or undated": 10,
     "seminar or internal meeting": 15,
     "off topic": 21
    }
@@ -108,11 +108,11 @@
    "url": "https://indico.nbi.ku.dk/category/0/",
    "ok": true,
    "found": 2,
-   "events_in_calendar": 9,
+   "events_in_calendar": 8,
    "upcoming": 5,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 4,
+    "past or undated": 3,
     "off topic": 3
    }
   },
@@ -135,28 +135,22 @@
    "url": "https://indico.in2p3.fr/category/0/",
    "ok": true,
    "found": 6,
-   "events_in_calendar": 270,
-   "upcoming": 167,
+   "events_in_calendar": 261,
+   "upcoming": 166,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 105,
-    "seminar or internal meeting": 128,
+    "past or undated": 97,
+    "seminar or internal meeting": 127,
     "off topic": 31
    }
   },
   {
    "name": "CNRS mathematics (Indico)",
    "url": "https://indico.math.cnrs.fr/category/0/",
-   "ok": true,
+   "ok": false,
    "found": 0,
-   "events_in_calendar": 757,
-   "upcoming": 518,
-   "looks_like_calendar": true,
-   "dropped": {
-    "past or undated": 242,
-    "seminar or internal meeting": 458,
-    "off topic": 57
-   }
+   "kept_from_before": 0,
+   "error": "URLError: <urlopen error timed out>"
   }
  ],
  "items": [
