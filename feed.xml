@@ -6,7 +6,14 @@
 <atom:link href="https://buggysub23.github.io/gravity-opportunities./feed.xml" rel="self" type="application/rss+xml"/>
 <description>New conferences, workshops, schools, PhD positions and internships in gravitational waves, tests of GR, cosmology, black holes and related topics. Updated daily.</description>
 <language>en</language>
-<lastBuildDate>Fri, 25 Dec 2026 06:40:48 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 06:23:33 +0000</lastBuildDate>
+<item>
+<title>Conference: Quantum Information in Quantum Gravity 2027</title>
+<link>https://www2.yukawa.kyoto-u.ac.jp/~extremeuniverse/en/qiqg2027/</link>
+<guid isPermaLink="false">www2.yukawa.kyoto-u.ac.jp/~extremeuniverse/en/qiqg2027</guid>
+<pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+<description>Conference · Kyoto, Japan · 2027-06-14 to 2027-06-19 · Deadline: not stated</description>
+</item>
 <item>
 <title>PhD position: Three PhD Positions in Theoretical Physics</title>
 <link>https://uu.varbi.com/en/what:job/jobID:1001004/</link>
@@ -419,13 +426,6 @@
 <guid isPermaLink="false">indico.mitp.uni-mainz.de/event/498</guid>
 <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
 <description>Workshop · Mainz, Germany · 2027-09-27 to 2027-10-15 · Deadline: not stated</description>
-</item>
-<item>
-<title>Workshop: MITP Scientific Program: "Bridging the Gap Between Black Holes, Holography and the Swampland"</title>
-<link>https://indico.mitp.uni-mainz.de/event/493/</link>
-<guid isPermaLink="false">indico.mitp.uni-mainz.de/event/493</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Workshop · Mainz, Germany · 2027-08-16 to 2027-09-03 · Deadline: not stated</description>
 </item>
 </channel>
 </rss>

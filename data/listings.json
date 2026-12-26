@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-25T06:40:48Z",
- "count": 114,
+ "updated": "2026-12-26T06:23:33Z",
+ "count": 115,
  "sources": [
   {
    "name": "INSPIRE conferences",
    "url": "https://inspirehep.net/conferences",
    "ok": true,
-   "found": 43
+   "found": 44
   },
   {
    "name": "INSPIRE jobs (PhD, master's, undergraduate)",
@@ -45,11 +45,11 @@
    "url": "https://indico.ego-gw.it/category/0/",
    "ok": true,
    "found": 0,
-   "events_in_calendar": 14,
+   "events_in_calendar": 13,
    "upcoming": 7,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 7,
+    "past or undated": 6,
     "seminar or internal meeting": 7
    }
   },
@@ -58,11 +58,11 @@
    "url": "https://events.perimeterinstitute.ca/category/0/",
    "ok": true,
    "found": 1,
-   "events_in_calendar": 129,
+   "events_in_calendar": 125,
    "upcoming": 80,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 49,
+    "past or undated": 45,
     "seminar or internal meeting": 74,
     "off topic": 5
    }
@@ -70,21 +70,27 @@
   {
    "name": "Nikhef (Indico)",
    "url": "https://indico.nikhef.nl/category/0/",
-   "ok": false,
+   "ok": true,
    "found": 0,
-   "kept_from_before": 0,
-   "error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
+   "events_in_calendar": 34,
+   "upcoming": 22,
+   "looks_like_calendar": true,
+   "dropped": {
+    "past or undated": 12,
+    "seminar or internal meeting": 15,
+    "off topic": 7
+   }
   },
   {
    "name": "Nordita (Indico)",
    "url": "https://indico.fysik.su.se/category/0/",
    "ok": true,
    "found": 3,
-   "events_in_calendar": 94,
+   "events_in_calendar": 93,
    "upcoming": 62,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 32,
+    "past or undated": 31,
     "off topic": 9,
     "seminar or internal meeting": 50
    }
@@ -108,11 +114,11 @@
    "url": "https://indico.nbi.ku.dk/category/0/",
    "ok": true,
    "found": 2,
-   "events_in_calendar": 8,
+   "events_in_calendar": 7,
    "upcoming": 5,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 3,
+    "past or undated": 2,
     "off topic": 3
    }
   },
@@ -135,11 +141,11 @@
    "url": "https://indico.in2p3.fr/category/0/",
    "ok": true,
    "found": 6,
-   "events_in_calendar": 261,
+   "events_in_calendar": 251,
    "upcoming": 166,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 97,
+    "past or undated": 87,
     "seminar or internal meeting": 127,
     "off topic": 31
    }
@@ -2564,6 +2570,35 @@
   },
   {
    "type": "conference",
+   "title": "Quantum Information in Quantum Gravity 2027",
+   "host": "",
+   "location": "Kyoto",
+   "country": "Japan",
+   "region": "Asia",
+   "start": "2027-06-14",
+   "end": "2027-06-19",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and abstract dates",
+   "eligibility": "Quantum information has become a driving force in fundamental physics. Through holography and the gauge/gravity correspondence, ideas such as quantum properties of entanglement, computational…",
+   "topics": [
+    "bh"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://www2.yukawa.kyoto-u.ac.jp/~extremeuniverse/en/qiqg2027/",
+   "source": "https://inspirehep.net/conferences/3248223",
+   "source_name": "INSPIRE conferences",
+   "origin": "auto",
+   "id": "www2.yukawa.kyoto-u.ac.jp/~extremeuniverse/en/qiqg2027",
+   "funded": false,
+   "first_seen": "2026-12-26"
+  },
+  {
+   "type": "conference",
    "title": "17th Amaldi Conference on Gravitational Waves",
    "host": "German Center for Astrophysics (DZA)",
    "location": "Görlitz",
@@ -2787,7 +2822,7 @@
    "end": "2027-08-20",
    "deadline": null,
    "deadline_note": "Check the event page for registration and application dates",
-   "eligibility": "Speakers: Manuel Meyer, Axel Brandenburg (Stockholm University, Nordita), Oindrila Ghosh Venue Nordita, Stockholm, Sweden Scope This is a 3-week-long topical program on cosmic magnetic fields, in particular, the origin…",
+   "eligibility": "Speakers: Axel Brandenburg (Stockholm University, Nordita), Manuel Meyer, Oindrila Ghosh Venue Nordita, Stockholm, Sweden Scope This is a 3-week-long topical program on cosmic magnetic fields, in particular, the origin…",
    "topics": [
     "gw",
     "early"
