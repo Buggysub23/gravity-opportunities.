@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T06:23:33Z",
+ "updated": "2026-12-27T06:12:01Z",
  "count": 115,
  "sources": [
   {
@@ -141,11 +141,11 @@
    "url": "https://indico.in2p3.fr/category/0/",
    "ok": true,
    "found": 6,
-   "events_in_calendar": 251,
+   "events_in_calendar": 250,
    "upcoming": 166,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 87,
+    "past or undated": 86,
     "seminar or internal meeting": 127,
     "off topic": 31
    }
