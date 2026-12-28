@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-27T06:12:01Z",
- "count": 115,
+ "updated": "2026-12-28T07:07:53Z",
+ "count": 116,
  "sources": [
   {
    "name": "INSPIRE conferences",
    "url": "https://inspirehep.net/conferences",
    "ok": true,
-   "found": 44
+   "found": 45
   },
   {
    "name": "INSPIRE jobs (PhD, master's, undergraduate)",
@@ -2358,6 +2358,35 @@
    "id": "inspirehep.net/conferences/3213858",
    "funded": false,
    "first_seen": "2026-12-11"
+  },
+  {
+   "type": "conference",
+   "title": "ALPS IV: Modern perspectives on quantum dynamics: open systems, black holes and measurements",
+   "host": "",
+   "location": "Les Diablerets",
+   "country": "Switzerland",
+   "region": "Europe",
+   "start": "2027-05-23",
+   "end": "2027-05-28",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and abstract dates",
+   "eligibility": "This edition will focus on the quantum dynamics of many-body systems , employing recent theoretical frameworks such as quantum circuits, channels, and measurements. The program will be divided into…",
+   "topics": [
+    "bh"
+   ],
+   "format": null,
+   "fee": "cceptance will be communicated shortly after the registration deadline, where a registration fee (300 CHF) will be asked for",
+   "funding": "Childcare or financial support can be asked for.",
+   "masters": null,
+   "international": null,
+   "students": true,
+   "url": "https://indico.global/event/16858/",
+   "source": "https://inspirehep.net/conferences/3248231",
+   "source_name": "INSPIRE conferences",
+   "origin": "auto",
+   "id": "indico.global/event/16858",
+   "funded": true,
+   "first_seen": "2026-12-28"
   },
   {
    "type": "conference",
