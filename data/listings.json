@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-29T07:32:01Z",
- "count": 116,
+ "updated": "2026-12-30T06:58:07Z",
+ "count": 118,
  "sources": [
   {
    "name": "INSPIRE conferences",
    "url": "https://inspirehep.net/conferences",
    "ok": true,
-   "found": 45
+   "found": 46
   },
   {
    "name": "INSPIRE jobs (PhD, master's, undergraduate)",
    "url": "https://inspirehep.net/jobs",
    "ok": true,
-   "found": 18
+   "found": 19
   },
   {
    "name": "Hyperspace conferences (GR community board)",
@@ -58,11 +58,11 @@
    "url": "https://events.perimeterinstitute.ca/category/0/",
    "ok": true,
    "found": 1,
-   "events_in_calendar": 120,
+   "events_in_calendar": 116,
    "upcoming": 80,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 40,
+    "past or undated": 36,
     "seminar or internal meeting": 74,
     "off topic": 5
    }
@@ -80,11 +80,11 @@
    "url": "https://indico.fysik.su.se/category/0/",
    "ok": true,
    "found": 3,
-   "events_in_calendar": 93,
+   "events_in_calendar": 87,
    "upcoming": 62,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 31,
+    "past or undated": 25,
     "off topic": 9,
     "seminar or internal meeting": 50
    }
@@ -135,13 +135,13 @@
    "url": "https://indico.in2p3.fr/category/0/",
    "ok": true,
    "found": 6,
-   "events_in_calendar": 246,
+   "events_in_calendar": 244,
    "upcoming": 165,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 83,
-    "seminar or internal meeting": 126,
-    "off topic": 31
+    "past or undated": 81,
+    "seminar or internal meeting": 125,
+    "off topic": 32
    }
   },
   {
@@ -149,11 +149,11 @@
    "url": "https://indico.math.cnrs.fr/category/0/",
    "ok": true,
    "found": 0,
-   "events_in_calendar": 717,
+   "events_in_calendar": 694,
    "upcoming": 518,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 202,
+    "past or undated": 179,
     "seminar or internal meeting": 458,
     "off topic": 57
    }
@@ -729,6 +729,36 @@
    "students": false,
    "funded": true,
    "first_seen": "2026-12-12"
+  },
+  {
+   "type": "phd",
+   "title": "Ph.D. Positions in Particle Physics, Astrophysics & Cosmology",
+   "host": "Southern Methodist U. (main)",
+   "location": "Southern Methodist U. (main)",
+   "country": "",
+   "region": "North America",
+   "start": null,
+   "end": null,
+   "deadline": "2027-01-15",
+   "deadline_note": "Application deadline listed on INSPIRE",
+   "eligibility": "The Department of Physics at Southern Methodist University (SMU) invites applications to its Ph.D. program for Fall 2027. We are a research-driven department focused on high-energy particle physics and…",
+   "topics": [
+    "early",
+    "dark"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": "student Health insurance through SMU's Student Health Insurance Program Consideration for university fellowships that raise the stipend (Moody Fellowship,…",
+   "masters": null,
+   "international": null,
+   "url": "https://www.smu.edu/dedman/academics/departments/physics/graduate",
+   "source": "https://inspirehep.net/jobs/3248224",
+   "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
+   "origin": "auto",
+   "id": "smu.edu/dedman/academics/departments/physics/graduate",
+   "students": false,
+   "funded": true,
+   "first_seen": "2026-12-30"
   },
   {
    "type": "phd",
@@ -2419,6 +2449,39 @@
   },
   {
    "type": "conference",
+   "title": "Black Holes & Cosmology 2027",
+   "host": "",
+   "location": "Venice",
+   "country": "Italy",
+   "region": "Europe",
+   "start": "2027-05-31",
+   "end": "2027-06-04",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and abstract dates",
+   "eligibility": "The fourth meeting in the international Black Holes & Cosmology series will take place on the island of San Servolo in the Venetian Lagoon from the 31st of May to the 4th of June 2027. The meeting…",
+   "topics": [
+    "gw",
+    "early",
+    "bh",
+    "dark",
+    "collapse"
+   ],
+   "format": null,
+   "fee": "The early-bird fee of €380 applies to registrations received by the 31st of January 2027",
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://indico.mpp.mpg.de/e/BHCos27",
+   "source": "https://inspirehep.net/conferences/3248575",
+   "source_name": "INSPIRE conferences",
+   "origin": "auto",
+   "id": "indico.mpp.mpg.de/e/BHCos27",
+   "funded": false,
+   "first_seen": "2026-12-30"
+  },
+  {
+   "type": "conference",
    "title": "Dark Matter 2027: From the Smallest to the Largest Scales",
    "host": "",
    "location": "Santander",
@@ -2851,7 +2914,7 @@
    "end": "2027-08-20",
    "deadline": null,
    "deadline_note": "Check the event page for registration and application dates",
-   "eligibility": "Speakers: Axel Brandenburg (Stockholm University, Nordita), Manuel Meyer, Oindrila Ghosh Venue Nordita, Stockholm, Sweden Scope This is a 3-week-long topical program on cosmic magnetic fields, in particular, the origin…",
+   "eligibility": "Speakers: Manuel Meyer, Axel Brandenburg (Stockholm University, Nordita), Oindrila Ghosh Venue Nordita, Stockholm, Sweden Scope This is a 3-week-long topical program on cosmic magnetic fields, in particular, the origin…",
    "topics": [
     "gw",
     "early"

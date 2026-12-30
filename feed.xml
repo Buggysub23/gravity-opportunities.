@@ -6,7 +6,21 @@
 <atom:link href="https://buggysub23.github.io/gravity-opportunities./feed.xml" rel="self" type="application/rss+xml"/>
 <description>New conferences, workshops, schools, PhD positions and internships in gravitational waves, tests of GR, cosmology, black holes and related topics. Updated daily.</description>
 <language>en</language>
-<lastBuildDate>Tue, 29 Dec 2026 07:32:01 +0000</lastBuildDate>
+<lastBuildDate>Wed, 30 Dec 2026 06:58:07 +0000</lastBuildDate>
+<item>
+<title>PhD position: Ph.D. Positions in Particle Physics, Astrophysics &amp; Cosmology</title>
+<link>https://www.smu.edu/dedman/academics/departments/physics/graduate</link>
+<guid isPermaLink="false">smu.edu/dedman/academics/departments/physics/graduate</guid>
+<pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+<description>PhD position · Southern Methodist U. (main) · Dates not stated · Deadline: 2027-01-15</description>
+</item>
+<item>
+<title>Conference: Black Holes &amp; Cosmology 2027</title>
+<link>https://indico.mpp.mpg.de/e/BHCos27</link>
+<guid isPermaLink="false">indico.mpp.mpg.de/e/BHCos27</guid>
+<pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+<description>Conference · Venice, Italy · 2027-05-31 to 2027-06-04 · Deadline: not stated · Fee: The early-bird fee of €380 applies to registrations received by the 31st of January 2027</description>
+</item>
 <item>
 <title>Conference: ALPS IV: Modern perspectives on quantum dynamics: open systems, black holes and measurements</title>
 <link>https://indico.global/event/16858/</link>
@@ -412,20 +426,6 @@
 <guid isPermaLink="false">indico.cern.ch/event/1747734</guid>
 <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
 <description>Workshop · Angra do Heroísmo, Terceira, Azores, Portugal · 2027-03-22 to 2027-03-25 · Deadline: 2027-01-31 · Format: in person · Fee: EUR 200; students EUR 150 until 1 Mar 2027, then EUR 250 / 200</description>
-</item>
-<item>
-<title>Conference: Mechanical Quantum Sensors for New Physics Searches</title>
-<link>https://indico.mitp.uni-mainz.de/event/472/</link>
-<guid isPermaLink="false">indico.mitp.uni-mainz.de/event/472</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Conference · Mainz, Germany · 2027-01-18 to 2027-01-22 · Deadline: not stated</description>
-</item>
-<item>
-<title>Workshop: MITP Topical Workshop: "The Emerging Nanohertz Gravitational-Wave Sky: From Massive Black Holes to New Physics"</title>
-<link>https://indico.mitp.uni-mainz.de/event/491/</link>
-<guid isPermaLink="false">indico.mitp.uni-mainz.de/event/491</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Workshop · Mainz, Germany · 2027-08-09 to 2027-08-13 · Deadline: not stated</description>
 </item>
 </channel>
 </rss>
