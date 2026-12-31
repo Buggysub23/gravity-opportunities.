@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T06:58:07Z",
+ "updated": "2026-12-31T07:00:14Z",
  "count": 118,
  "sources": [
   {
@@ -35,10 +35,14 @@
   {
    "name": "ICTP Trieste (Indico)",
    "url": "https://indico.ictp.it/category/2l131/",
-   "ok": false,
+   "ok": true,
    "found": 0,
-   "kept_from_before": 0,
-   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+   "events_in_calendar": 1000,
+   "upcoming": 0,
+   "looks_like_calendar": true,
+   "dropped": {
+    "past or undated": 1000
+   }
   },
   {
    "name": "EGO / Virgo / Einstein Telescope (Indico)",
@@ -58,11 +62,11 @@
    "url": "https://events.perimeterinstitute.ca/category/0/",
    "ok": true,
    "found": 1,
-   "events_in_calendar": 116,
+   "events_in_calendar": 111,
    "upcoming": 80,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 36,
+    "past or undated": 31,
     "seminar or internal meeting": 74,
     "off topic": 5
    }
@@ -80,11 +84,11 @@
    "url": "https://indico.fysik.su.se/category/0/",
    "ok": true,
    "found": 3,
-   "events_in_calendar": 87,
+   "events_in_calendar": 86,
    "upcoming": 62,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 25,
+    "past or undated": 24,
     "off topic": 9,
     "seminar or internal meeting": 50
    }
@@ -135,11 +139,11 @@
    "url": "https://indico.in2p3.fr/category/0/",
    "ok": true,
    "found": 6,
-   "events_in_calendar": 244,
+   "events_in_calendar": 239,
    "upcoming": 165,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 81,
+    "past or undated": 76,
     "seminar or internal meeting": 125,
     "off topic": 32
    }
@@ -149,11 +153,11 @@
    "url": "https://indico.math.cnrs.fr/category/0/",
    "ok": true,
    "found": 0,
-   "events_in_calendar": 694,
+   "events_in_calendar": 681,
    "upcoming": 518,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 179,
+    "past or undated": 166,
     "seminar or internal meeting": 458,
     "off topic": 57
    }
