@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-31T07:00:14Z",
- "count": 118,
+ "updated": "2027-01-01T07:25:14Z",
+ "count": 119,
  "sources": [
   {
    "name": "INSPIRE conferences",
@@ -12,7 +12,7 @@
    "name": "INSPIRE jobs (PhD, master's, undergraduate)",
    "url": "https://inspirehep.net/jobs",
    "ok": true,
-   "found": 19
+   "found": 20
   },
   {
    "name": "Hyperspace conferences (GR community board)",
@@ -35,14 +35,10 @@
   {
    "name": "ICTP Trieste (Indico)",
    "url": "https://indico.ictp.it/category/2l131/",
-   "ok": true,
+   "ok": false,
    "found": 0,
-   "events_in_calendar": 1000,
-   "upcoming": 0,
-   "looks_like_calendar": true,
-   "dropped": {
-    "past or undated": 1000
-   }
+   "kept_from_before": 0,
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
   },
   {
    "name": "EGO / Virgo / Einstein Telescope (Indico)",
@@ -62,11 +58,11 @@
    "url": "https://events.perimeterinstitute.ca/category/0/",
    "ok": true,
    "found": 1,
-   "events_in_calendar": 111,
+   "events_in_calendar": 105,
    "upcoming": 80,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 31,
+    "past or undated": 25,
     "seminar or internal meeting": 74,
     "off topic": 5
    }
@@ -74,21 +70,27 @@
   {
    "name": "Nikhef (Indico)",
    "url": "https://indico.nikhef.nl/category/0/",
-   "ok": false,
+   "ok": true,
    "found": 0,
-   "kept_from_before": 0,
-   "error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
+   "events_in_calendar": 32,
+   "upcoming": 22,
+   "looks_like_calendar": true,
+   "dropped": {
+    "past or undated": 10,
+    "seminar or internal meeting": 15,
+    "off topic": 7
+   }
   },
   {
    "name": "Nordita (Indico)",
    "url": "https://indico.fysik.su.se/category/0/",
    "ok": true,
    "found": 3,
-   "events_in_calendar": 86,
+   "events_in_calendar": 83,
    "upcoming": 62,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 24,
+    "past or undated": 21,
     "off topic": 9,
     "seminar or internal meeting": 50
    }
@@ -139,60 +141,25 @@
    "url": "https://indico.in2p3.fr/category/0/",
    "ok": true,
    "found": 6,
-   "events_in_calendar": 239,
-   "upcoming": 165,
+   "events_in_calendar": 233,
+   "upcoming": 164,
    "looks_like_calendar": true,
    "dropped": {
-    "past or undated": 76,
-    "seminar or internal meeting": 125,
+    "past or undated": 71,
+    "seminar or internal meeting": 124,
     "off topic": 32
    }
   },
   {
    "name": "CNRS mathematics (Indico)",
    "url": "https://indico.math.cnrs.fr/category/0/",
-   "ok": true,
+   "ok": false,
    "found": 0,
-   "events_in_calendar": 681,
-   "upcoming": 518,
-   "looks_like_calendar": true,
-   "dropped": {
-    "past or undated": 166,
-    "seminar or internal meeting": 458,
-    "off topic": 57
-   }
+   "kept_from_before": 0,
+   "error": "URLError: <urlopen error timed out>"
   }
  ],
  "items": [
-  {
-   "type": "conference",
-   "title": "Gravity 2027: RESCEU Symposium on Quantum Aspects of Gravity",
-   "host": "RESCEU, University of Tokyo",
-   "location": "Hongo Campus, Tokyo",
-   "country": "Japan",
-   "region": "Asia",
-   "start": "2027-02-15",
-   "end": "2027-02-19",
-   "deadline": "2026-12-31",
-   "deadline_note": "Registration for participation only (talk and visa-support registration has closed)",
-   "eligibility": "Open registration; payment due 15 Jan 2027.",
-   "topics": [
-    "early",
-    "general"
-   ],
-   "url": "https://www.resceu.s.u-tokyo.ac.jp/symposium/gravity2027/index.html",
-   "format": "in person",
-   "fee": "Amount not stated; payment due 15 Jan 2027",
-   "funding": null,
-   "masters": "open",
-   "international": "open",
-   "source": null,
-   "origin": "manual",
-   "id": "resceu.s.u-tokyo.ac.jp/symposium/gravity2027",
-   "students": false,
-   "funded": false,
-   "first_seen": "2026-12-11"
-  },
   {
    "type": "phd",
    "title": "Fully Funded 4-Year PhD Studentship in Cosmology, Particle Theory, AI, and Beyond",
@@ -1590,6 +1557,36 @@
   },
   {
    "type": "phd",
+   "title": "PhD Positions in Cosmology, Astrophysics, and Particle Physics",
+   "host": "GTIIT, Shantou",
+   "location": "GTIIT, Shantou",
+   "country": "",
+   "region": "Asia",
+   "start": null,
+   "end": null,
+   "deadline": "2027-05-01",
+   "deadline_note": "Application deadline listed on INSPIRE",
+   "eligibility": "The Guangdong Technion -- Israel Institute of Technology (GTIIT) in Shantou, China and the Technion -- Israel Institute of Technology in Haifa, Israel, invite applications for jointly supervised PhD positions. The PhD…",
+   "topics": [
+    "waveform",
+    "dark"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": "Cosmology: Prabhakar Tiwari (prabhakar.tiwari@gtiit.edu.cn) Astrophysics: Sina Chen (sina.chen@gtiit.edu.cn) Particle physics: Hongkai Liu…",
+   "masters": null,
+   "international": null,
+   "url": "https://inspirehep.net/jobs/3249265",
+   "source": "https://inspirehep.net/jobs/3249265",
+   "source_name": "INSPIRE jobs (PhD, master's, undergraduate)",
+   "origin": "auto",
+   "id": "inspirehep.net/jobs/3249265",
+   "students": false,
+   "funded": false,
+   "first_seen": "2027-01-01"
+  },
+  {
+   "type": "phd",
    "title": "The Center of Gravity: Exchange of researchers working on gravitational physics, Copenhagen",
    "host": "",
    "location": "Denmark and Potsdam",
@@ -2087,6 +2084,36 @@
    "source_name": "INSPIRE conferences",
    "origin": "auto",
    "id": "indico.global/event/16857",
+   "funded": false,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "type": "conference",
+   "title": "Gravity 2027: RESCEU International Symposium on Quantum Aspects of Gravity",
+   "host": "",
+   "location": "Tokyo",
+   "country": "Japan",
+   "region": "Asia",
+   "start": "2027-02-15",
+   "end": "2027-02-19",
+   "deadline": null,
+   "deadline_note": "Check the event page for registration and abstract dates",
+   "eligibility": "Dear Colleagues, We are pleased to announce the international symposium \"Gravity 2027: RESCEU International Symposium on Quantum Aspects of Gravity,\" which will be held on February 15–19, 2027, at…",
+   "topics": [
+    "gw",
+    "early"
+   ],
+   "format": null,
+   "fee": null,
+   "funding": null,
+   "masters": null,
+   "international": null,
+   "students": false,
+   "url": "https://www.resceu.s.u-tokyo.ac.jp/symposium/gravity2027/index.html",
+   "source": "https://inspirehep.net/conferences/3202656",
+   "source_name": "INSPIRE conferences",
+   "origin": "auto",
+   "id": "resceu.s.u-tokyo.ac.jp/symposium/gravity2027",
    "funded": false,
    "first_seen": "2026-12-11"
   },

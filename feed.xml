@@ -6,7 +6,14 @@
 <atom:link href="https://buggysub23.github.io/gravity-opportunities./feed.xml" rel="self" type="application/rss+xml"/>
 <description>New conferences, workshops, schools, PhD positions and internships in gravitational waves, tests of GR, cosmology, black holes and related topics. Updated daily.</description>
 <language>en</language>
-<lastBuildDate>Thu, 31 Dec 2026 07:00:14 +0000</lastBuildDate>
+<lastBuildDate>Fri, 01 Jan 2027 07:25:14 +0000</lastBuildDate>
+<item>
+<title>PhD position: PhD Positions in Cosmology, Astrophysics, and Particle Physics</title>
+<link>https://inspirehep.net/jobs/3249265</link>
+<guid isPermaLink="false">inspirehep.net/jobs/3249265</guid>
+<pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+<description>PhD position · GTIIT, Shantou · Dates not stated · Deadline: 2027-05-01</description>
+</item>
 <item>
 <title>PhD position: Ph.D. Positions in Particle Physics, Astrophysics &amp; Cosmology</title>
 <link>https://www.smu.edu/dedman/academics/departments/physics/graduate</link>
@@ -419,13 +426,6 @@
 <guid isPermaLink="false">indico.global/event/17503</guid>
 <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
 <description>Conference · Patras, Greece · 2027-06-14 to 2027-06-18 · Deadline: not stated · Format: in person · Fee: EUR 300 (includes lunches and social dinner)</description>
-</item>
-<item>
-<title>Workshop: My Favourite Dark Matter Model II</title>
-<link>https://indico.cern.ch/event/1747734/</link>
-<guid isPermaLink="false">indico.cern.ch/event/1747734</guid>
-<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-<description>Workshop · Angra do Heroísmo, Terceira, Azores, Portugal · 2027-03-22 to 2027-03-25 · Deadline: 2027-01-31 · Format: in person · Fee: EUR 200; students EUR 150 until 1 Mar 2027, then EUR 250 / 200</description>
 </item>
 </channel>
 </rss>
